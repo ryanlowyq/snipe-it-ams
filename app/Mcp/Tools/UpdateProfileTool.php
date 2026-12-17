@@ -3,8 +3,8 @@
 namespace App\Mcp\Tools;
 
 use App\Enums\McpScope;
+use App\Mcp\Traits\AmsMcpTool;
 use App\Mcp\Traits\ResolvesForeignKeyByName;
-use App\Mcp\Traits\SnipeMcpTool;
 use App\Models\Location;
 use App\Models\Setting;
 use Illuminate\Contracts\JsonSchema\JsonSchema;
@@ -26,8 +26,8 @@ use Laravel\Mcp\Server\Tools\Annotations\IsIdempotent;
 #[IsIdempotent]
 class UpdateProfileTool extends Tool
 {
+    use AmsMcpTool;
     use ResolvesForeignKeyByName;
-    use SnipeMcpTool;
 
     /**
      * @var list<array{0: string, 1: string, 2: class-string<\Illuminate\Database\Eloquent\Model>}>

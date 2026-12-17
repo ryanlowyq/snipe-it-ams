@@ -16,6 +16,7 @@ use Illuminate\Support\Collection;
 
 /**
  * @property \App\Enums\CheckoutRequestState $state
+ *
  * @mixin IdeHelperCheckoutRequest
  */
 class CheckoutRequest extends Model
@@ -106,7 +107,7 @@ class CheckoutRequest extends Model
      * at. Reused by CalendarEventsTransformer, which falls back to
      * these methods when a source model isn't wired through the
      * Presenter/Presentable chain (which CheckoutRequest isn't - it
-     * extends the plain Eloquent Model, not SnipeModel).
+     * extends the plain Eloquent Model, not AmsModel).
      *
      * Reservations link to the checkout confirmation screen with a
      * `request_id` query hint, so an admin clicking a today-widget

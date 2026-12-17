@@ -25,6 +25,6 @@
         data-page-size="50"
         data-height="600"
         data-buttons="labelButtons"
-        class="table table-striped snipe-table"
+        class="table table-striped ams-table"
         data-sticky-header="false"
 ></table>

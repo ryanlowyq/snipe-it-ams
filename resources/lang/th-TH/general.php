@@ -412,7 +412,7 @@ return [
     'integration_settings' => 'Integration Settings',
     'integration_settings_help' => 'Configure webhook settings for this company.',
     'webhook_msg_note' => 'การแจ้งเตือนจะถูกส่งด้วย webhook',
-    'webhook_test_msg' => 'ประยุกต์ใช้ :app กับ Snipe-IT สำเร็จ',
+    'webhook_test_msg' => 'ประยุกต์ใช้ :app กับ AMS สำเร็จ',
     'some_features_disabled' => 'DEMO MODE: คุณลักษณะบางอย่างถูกปิดใช้งานสำหรับการติดตั้งนี้',
     'site_name' => 'ชื่อไซต์',
     'state' => 'รัฐ',

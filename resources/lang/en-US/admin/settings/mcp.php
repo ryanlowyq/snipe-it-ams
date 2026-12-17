@@ -53,7 +53,7 @@ return [
     'client_not_approved_title' => 'OAuth Client Not Approved',
     'client_not_approved_name' => 'Client name:',
     'client_not_approved_redirect' => 'Redirect URI:',
-    'client_pending_message' => 'This OAuth client is awaiting administrator approval. Contact your Snipe-IT administrator if you expected this app to be approved.',
+    'client_pending_message' => 'This OAuth client is awaiting administrator approval. Contact your AMS administrator if you expected this app to be approved.',
     'client_rejected_message' => 'This OAuth client has been rejected by the administrator and can no longer be used.',
 
     // MCP consent screen callout + REST API rejection message.

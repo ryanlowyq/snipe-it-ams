@@ -24,7 +24,7 @@ class FixupAssignedToAssignedTypeTest extends TestCase
             ->where('id', $asset->id)
             ->update(['assigned_type' => null]);
 
-        $this->artisan('snipeit:assigned-to-fixup --debug')->assertExitCode(0);
+        $this->artisan('ams:assigned-to-fixup --debug')->assertExitCode(0);
 
         $this->assertEquals(User::class, $asset->fresh()->assigned_type);
     }
@@ -44,7 +44,7 @@ class FixupAssignedToAssignedTypeTest extends TestCase
         $asset->assigned_to = $user->id; // incorrectly mark asset as partially checked-out
         $asset->saveOrFail();
 
-        $this->artisan('snipeit:assigned-to-fixup --debug')->assertExitCode(0);
+        $this->artisan('ams:assigned-to-fixup --debug')->assertExitCode(0);
 
         $this->assertNull($asset->fresh()->assigned_to);
     }

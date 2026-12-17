@@ -3,7 +3,7 @@
 namespace App\Mcp\Tools;
 
 use App\Enums\McpScope;
-use App\Mcp\Traits\SnipeMcpTool;
+use App\Mcp\Traits\AmsMcpTool;
 use App\Models\Accessory;
 use App\Models\Actionlog;
 use App\Models\CalendarEvent;
@@ -21,11 +21,11 @@ use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
 #[Name('get_activity_log')]
 #[Title('Get Activity Log')]
-#[Description('Retrieve the Snipe-IT activity log with optional filtering by item type, item ID, user, and action type')]
+#[Description('Retrieve the AMS activity log with optional filtering by item type, item ID, user, and action type')]
 #[IsReadOnly]
 class GetActivityLogTool extends Tool
 {
-    use SnipeMcpTool;
+    use AmsMcpTool;
 
     public function handle(Request $request): ResponseFactory
     {

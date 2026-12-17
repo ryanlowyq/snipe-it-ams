@@ -62,8 +62,8 @@
   <violation rule="PHPMD\Rule\UnusedFormalParameter" file="app/Models/License.php"/>
   <violation rule="PHPMD\Rule\UnusedLocalVariable" file="app/Models/License.php"/>
   <violation rule="PHPMD\Rule\UnusedFormalParameter" file="app/Models/LicenseSeat.php"/>
-  <violation rule="PHPMD\Rule\UnusedFormalParameter" file="app/Models/SnipeModel.php"/>
-  <violation rule="PHPMD\Rule\UnusedFormalParameter" file="app/Models/SnipeSCIMConfig.php"/>
+  <violation rule="PHPMD\Rule\UnusedFormalParameter" file="app/Models/AmsModel.php"/>
+  <violation rule="PHPMD\Rule\UnusedFormalParameter" file="app/Models/AmsSCIMConfig.php"/>
   <violation rule="PHPMD\Rule\UnusedFormalParameter" file="app/Models/Traits/Acceptable.php"/>
   <violation rule="PHPMD\Rule\UnusedFormalParameter" file="app/Models/Traits/Searchable.php"/>
   <violation rule="PHPMD\Rule\UnusedPrivateMethod" file="app/Models/User.php" method="revokeAssociatedPassportTokens"/>
@@ -92,7 +92,7 @@
   <violation rule="PHPMD\Rule\UnusedFormalParameter" file="app/Policies/LicensePolicy.php"/>
   <violation rule="PHPMD\Rule\UnusedFormalParameter" file="app/Policies/MaintenancePolicy.php"/>
   <violation rule="PHPMD\Rule\UnusedFormalParameter" file="app/Policies/SavedSearchPolicy.php"/>
-  <violation rule="PHPMD\Rule\UnusedFormalParameter" file="app/Policies/SnipePermissionsPolicy.php"/>
+  <violation rule="PHPMD\Rule\UnusedFormalParameter" file="app/Policies/AmsPermissionsPolicy.php"/>
   <violation rule="PHPMD\Rule\UnusedFormalParameter" file="app/Providers/BreadcrumbsServiceProvider.php"/>
   <violation rule="PHPMD\Rule\UnusedFormalParameter" file="app/Providers/RouteServiceProvider.php"/>
   <violation rule="PHPMD\Rule\UnusedFormalParameter" file="app/Providers/ValidationServiceProvider.php"/>

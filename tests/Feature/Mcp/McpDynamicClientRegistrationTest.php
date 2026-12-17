@@ -50,7 +50,7 @@ class McpDynamicClientRegistrationTest extends TestCase
     public function test_first_party_mobile_scheme_auto_approves(): void
     {
         $response = $this->postJson('/oauth/register', [
-            'client_name' => 'Snipe-IT Mobile',
+            'client_name' => 'AMS Mobile',
             'redirect_uris' => ['com.grokability.snipeitmobile://home'],
         ])->assertCreated();
 

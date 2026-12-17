@@ -27,8 +27,8 @@ use Illuminate\Support\Facades\Log;
  *
  * Push is not implemented. Action1's PATCH surface exposes `name`
  * (hostname) and `comment` (free-form notes), and `name` would overwrite
- * the discovery hostname with whatever Snipe-IT stored. Snipe's push
- * flow targets fields that admins actively curate in Snipe-IT, which
+ * the discovery hostname with whatever AMS stored. Ams's push
+ * flow targets fields that admins actively curate in AMS, which
  * does not fit the discovery-first Action1 shape yet. Revisit if there
  * is demand for pushing composed notes to `comment`.
  */
@@ -129,7 +129,7 @@ class Action1Adapter extends SyncAdapter
 
     /**
      * Extras this adapter extracts from well-known Action1 endpoint
-     * fields. Admins route each to a Snipe-IT destination (native or
+     * fields. Admins route each to a AMS destination (native or
      * custom field) through the mapping table.
      */
     public function presetExtraFields(): array

@@ -412,7 +412,7 @@ return [
     'integration_settings' => 'Integration Settings',
     'integration_settings_help' => 'Configure webhook settings for this company.',
     'webhook_msg_note' => 'Una notifica verrà inviata tramite webhook',
-    'webhook_test_msg' => 'Ciao! Sembra che l\'integrazione di :app su Snipe-IT funzioni!',
+    'webhook_test_msg' => 'Ciao! Sembra che l\'integrazione di :app su AMS funzioni!',
     'some_features_disabled' => 'DEMO: Alcune caratteristiche sono disabilitate in questa modalità.',
     'site_name' => 'Nome sito',
     'state' => 'Provincia',

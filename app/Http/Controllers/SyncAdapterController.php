@@ -192,7 +192,7 @@ class SyncAdapterController extends Controller
         }
 
         // Canonicalize the submitted URL before validation
-        $urlField = $instance->slug . '_url';
+        $urlField = $instance->slug.'_url';
         if ($request->filled($urlField)) {
             $request->merge([$urlField => rtrim(trim((string) $request->input($urlField)), '/')]);
         }
@@ -451,11 +451,11 @@ class SyncAdapterController extends Controller
     }
 
     /**
-     * Push Snipe-IT-authoritative fields to the vendor for every asset
+     * Push AMS-authoritative fields to the vendor for every asset
      * already linked to this adapter instance. Only meaningful for
      * adapters that implement PushableSyncAdapter. Iterates the instance's
      * asset_external_sources rows so we only touch assets the vendor
-     * actually knows about. A fresh Snipe-IT asset that's never been
+     * actually knows about. A fresh AMS asset that's never been
      * synced from this instance gets no push (we'd have no vendor id
      * to write against). Errors on individual assets are logged and
      * counted, so a single bad asset doesn't abort the whole run.

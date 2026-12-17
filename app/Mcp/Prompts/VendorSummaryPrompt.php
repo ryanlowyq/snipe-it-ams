@@ -12,7 +12,7 @@ use Laravel\Mcp\Server\Prompts\Argument;
 #[Name('vendor_summary')]
 #[Title('Vendor Summary')]
 #[Description('Produce a procurement-focused summary of everything acquired from a given supplier or manufacturer: counts across asset types, total spend, deployed vs available breakdown, warranty coverage, and open maintenance / service history')]
-class VendorSummaryPrompt extends SnipePrompt
+class VendorSummaryPrompt extends AmsPrompt
 {
     public function handle(Request $request): Response
     {
@@ -20,7 +20,7 @@ class VendorSummaryPrompt extends SnipePrompt
         $vendorType = $request->get('vendor_type', 'supplier');
 
         $prompt = <<<TEXT
-        You are producing a procurement-focused summary of everything in the Snipe-IT inventory tied to a single vendor.
+        You are producing a procurement-focused summary of everything in the AMS inventory tied to a single vendor.
 
         Vendor name: {$vendorName}
         Vendor type: {$vendorType} (either "supplier" or "manufacturer")

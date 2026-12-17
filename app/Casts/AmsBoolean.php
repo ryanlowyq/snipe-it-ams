@@ -5,7 +5,7 @@ namespace App\Casts;
 use Illuminate\Contracts\Database\Eloquent\CastsAttributes;
 use Illuminate\Database\Eloquent\Model;
 
-class SnipeFlattenArray implements CastsAttributes
+class AmsBoolean implements CastsAttributes
 {
     /**
      * Cast the given value.
@@ -17,6 +17,8 @@ class SnipeFlattenArray implements CastsAttributes
      */
     public function get(Model $model, string $key, mixed $value, array $attributes): mixed
     {
+        // TODO: we _could_ coerce this back into a 'real' boolean, but I think a lot of our code
+        // assumes 0 or 1 in a lot of places - so we don't do that yet
         return $value;
     }
 
@@ -30,6 +32,6 @@ class SnipeFlattenArray implements CastsAttributes
      */
     public function set(Model $model, string $key, mixed $value, array $attributes): mixed
     {
-        return is_array($value) ? implode(', ', $value) : $value;
+        return filter_var($value, FILTER_VALIDATE_BOOLEAN);
     }
 }

@@ -313,7 +313,7 @@
                 data-sort-order="asc"
                 data-sort-name="asset_tag"
                 id="userAssets"
-                class="table table-striped snipe-table"
+                class="table table-striped ams-table"
                 data-url="{{ route('api.account.assets', $selectedUserId === auth()->id() ? [] : ['user_id' => $selectedUserId]) }}"
                 data-export-options='{
                 "fileName": "my-assets-{{ date('Y-m-d') }}",
@@ -366,7 +366,7 @@
                       data-show-refresh="false"
                       data-sort-order="asc"
                       id="userLicenses"
-                      class="table table-striped snipe-table"
+                      class="table table-striped ams-table"
                       data-export-options='{
                     "fileName": "my-licenses-{{ date('Y-m-d') }}",
                     "ignoreColumn": ["actions","image","change","checkbox","checkincheckout","icon"]
@@ -431,7 +431,7 @@
                       data-show-refresh="false"
                       data-sort-order="asc"
                       data-sort-name="name"
-                      class="table table-striped snipe-table table-hover"
+                      class="table table-striped ams-table table-hover"
                       data-export-options='{
                     "fileName": "export-accessory-{{ str_slug($user->username) }}-{{ date('Y-m-d') }}",
                     "ignoreColumn": ["actions","image","change","checkbox","checkincheckout","delete","download","icon"]
@@ -477,7 +477,7 @@
                       data-show-refresh="false"
                       data-sort-order="asc"
                       data-sort-name="name"
-                      class="table table-striped snipe-table table-hover"
+                      class="table table-striped ams-table table-hover"
                       data-export-options='{
                     "fileName": "export-consumable-{{ str_slug($user->username) }}-{{ date('Y-m-d') }}",
                     "ignoreColumn": ["actions","image","change","checkbox","checkincheckout","delete","download","icon"]
@@ -524,7 +524,7 @@
                     data-show-refresh="false"
                     data-sort-order="asc"
                     data-sort-name="name"
-                    class="table table-striped snipe-table table-hover"
+                    class="table table-striped ams-table table-hover"
                     data-url="{{ route('api.self.eulas', ['user_id' => e(request('user_id'))]) }}"
                     data-export-options='{
                     "fileName": "export-eula-{{ str_slug($user->username) }}-{{ date('Y-m-d') }}",

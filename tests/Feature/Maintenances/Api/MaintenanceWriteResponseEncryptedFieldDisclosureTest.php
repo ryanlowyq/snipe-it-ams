@@ -13,7 +13,7 @@ use Tests\TestCase;
 
 /**
  * Maintenance API store / update / destroy responses must not serialize
- * the raw `asset` relation on write. The SnipeCrypt cast on encrypted
+ * the raw `asset` relation on write. The AmsCrypt cast on encrypted
  * custom field columns decrypts during serialization, so any path that
  * returns the Maintenance model directly leaks the plaintext to callers
  * who lack `assets.view.encrypted_custom_fields`.

@@ -16,7 +16,7 @@ class CreateGroupWithMembersTest extends TestCase
         // POST /scim/v2/Groups body that carries `members` alongside
         // displayName used to write pivot rows with a NULL group_id
         // and blow up with an integrity-constraint violation. The
-        // SnipeMutableCollection::add override saves the parent first.
+        // AmsMutableCollection::add override saves the parent first.
         $this->actingAsForApi(User::factory()->superuser()->create());
 
         $memberOne = User::factory()->create();
@@ -72,8 +72,8 @@ class CreateGroupWithMembersTest extends TestCase
         // per-member `required` rule on `value` caused Laravel to allocate
         // one rule stack per member entry in the flattened payload, so a
         // 101k-member group sync blew a 256MB PHP process before any code
-        // ran. Rule was dropped from SnipeSCIMConfig::getGroupConfig and
-        // the check moved into SnipeMutableCollection::add so the validator
+        // ran. Rule was dropped from AmsSCIMConfig::getGroupConfig and
+        // the check moved into AmsMutableCollection::add so the validator
         // does O(1) work on the members array regardless of size.
         //
         // 25 members here is a proxy for the customer's much larger sync.
@@ -101,10 +101,10 @@ class CreateGroupWithMembersTest extends TestCase
     {
         // Regression for the parent library's 500 with an empty
         // "One or more members are unknown: " message when a members entry
-        // arrives without its `value` field. SnipeMutableCollection::add
+        // arrives without its `value` field. AmsMutableCollection::add
         // now catches this at attach time with a 400 that names the
         // offending indices, matching how bad request bodies are surfaced
-        // elsewhere in the SCIM stack (SnipeRootComplex::add/replace also
+        // elsewhere in the SCIM stack (AmsRootComplex::add/replace also
         // route malformed keys through 400s).
         $this->actingAsForApi(User::factory()->superuser()->create());
 

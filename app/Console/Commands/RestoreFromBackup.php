@@ -177,7 +177,7 @@ class RestoreFromBackup extends Command
      *
      * @var string
      */
-    protected $signature = 'snipeit:restore
+    protected $signature = 'ams:restore
                                             {--force : Skip the danger prompt; assuming you enter "y"} 
                                             {filename : The zip file to be migrated}
                                             {--no-progress : Don\'t show a progress bar}
@@ -190,7 +190,7 @@ class RestoreFromBackup extends Command
      *
      * @var string
      */
-    protected $description = 'Restore from a previously created Snipe-IT backup file';
+    protected $description = 'Restore from a previously created AMS backup file';
 
     /**
      * File-path patterns under public/uploads that the restore should extract
@@ -434,8 +434,8 @@ class RestoreFromBackup extends Command
 
         if (strpos($sqlfiles[0], 'db-dumps') === false) {
             // return $this->error("SQL backup file is missing 'db-dumps' component of full pathname: ".$sqlfiles[0]);
-            // older Snipe-IT installs don't have the db-dumps subdirectory component
-            $this->warn("Did not find the 'db-dumps' directory - is this really a Snipe-IT backup file? Continuing anyways...");
+            // older AMS installs don't have the db-dumps subdirectory component
+            $this->warn("Did not find the 'db-dumps' directory - is this really a AMS backup file? Continuing anyways...");
         }
 
         $sql_stat = $za->statIndex($sqlfile_indices[0]);
@@ -617,7 +617,7 @@ class RestoreFromBackup extends Command
      * Clear every file out of each upload directory the restore is
      * about to extract into. `.gitkeep` is preserved so the empty
      * directory still exists post-restore. Nested subdirectories are
-     * left alone (Snipe-IT's upload dirs are flat per-resource today,
+     * left alone (AMS's upload dirs are flat per-resource today,
      * but this is defensive against future directory/subdir structures).
      *
      * Accepts the directory lists as parameters rather than reading

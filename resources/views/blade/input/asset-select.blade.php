@@ -50,7 +50,7 @@
         </select>
     </div>
 
-    @if ($snipeSettings->full_multiple_companies_support == '1')
+    @if ($amsSettings->full_multiple_companies_support == '1')
         @cannot('superuser')
             <div class="col-md-7 col-md-offset-3">
                 <p class="help-block"><x-icon type="tip" /> {{ trans('general.fmcs_select_note') }}</p>

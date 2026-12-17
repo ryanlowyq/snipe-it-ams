@@ -12,7 +12,7 @@ use Laravel\Mcp\Server\Prompts\Argument;
 #[Name('maintenance_summary')]
 #[Title('Maintenance Summary')]
 #[Description('Summarize maintenance activity for a user, location, asset model, manufacturer, or supplier. For a single asset, call show_asset directly - the response includes maintenance aggregates.')]
-class MaintenanceSummaryPrompt extends SnipePrompt
+class MaintenanceSummaryPrompt extends AmsPrompt
 {
     public function handle(Request $request): Response
     {

@@ -4,7 +4,7 @@ namespace App\Mcp\Tools;
 
 use App\Enums\McpScope;
 use App\Enums\StatusLabelType;
-use App\Mcp\Traits\SnipeMcpTool;
+use App\Mcp\Traits\AmsMcpTool;
 use App\Models\Statuslabel;
 use Illuminate\Contracts\JsonSchema\JsonSchema;
 use Illuminate\Support\Facades\Gate;
@@ -22,11 +22,11 @@ use Laravel\Mcp\Server\Tools\Annotations\IsIdempotent;
 
 #[Name('update_status_label')]
 #[Title('Update Status Label')]
-#[Description('Update fields on a Snipe-IT status label identified by numeric ID or name')]
+#[Description('Update fields on a AMS status label identified by numeric ID or name')]
 #[IsIdempotent]
 class UpdateStatusLabelTool extends Tool
 {
-    use SnipeMcpTool;
+    use AmsMcpTool;
 
     public function handle(Request $request): ResponseFactory
     {

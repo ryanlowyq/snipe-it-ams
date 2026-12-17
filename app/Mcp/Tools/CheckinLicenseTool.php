@@ -5,7 +5,7 @@ namespace App\Mcp\Tools;
 use App\Enums\ActionType;
 use App\Enums\McpScope;
 use App\Events\CheckoutableCheckedIn;
-use App\Mcp\Traits\SnipeMcpTool;
+use App\Mcp\Traits\AmsMcpTool;
 use App\Models\Asset;
 use App\Models\LicenseSeat;
 use App\Models\User;
@@ -21,10 +21,10 @@ use Laravel\Mcp\Server\Tool;
 
 #[Name('checkin_license')]
 #[Title('Checkin License')]
-#[Description('Check in a Snipe-IT license seat by its seat ID, returning it to the available pool')]
+#[Description('Check in a AMS license seat by its seat ID, returning it to the available pool')]
 class CheckinLicenseTool extends Tool
 {
-    use SnipeMcpTool;
+    use AmsMcpTool;
 
     public function handle(Request $request): ResponseFactory
     {

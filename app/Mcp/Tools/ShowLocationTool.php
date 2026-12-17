@@ -3,7 +3,7 @@
 namespace App\Mcp\Tools;
 
 use App\Enums\McpScope;
-use App\Mcp\Traits\SnipeMcpTool;
+use App\Mcp\Traits\AmsMcpTool;
 use App\Models\Location;
 use Illuminate\Contracts\JsonSchema\JsonSchema;
 use Illuminate\Support\Facades\Gate;
@@ -18,11 +18,11 @@ use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
 #[Name('show_location')]
 #[Title('Show Location Details')]
-#[Description('Look up a single Snipe-IT location by numeric ID or name and return its full details')]
+#[Description('Look up a single AMS location by numeric ID or name and return its full details')]
 #[IsReadOnly]
 class ShowLocationTool extends Tool
 {
-    use SnipeMcpTool;
+    use AmsMcpTool;
 
     public function handle(Request $request): ResponseFactory
     {

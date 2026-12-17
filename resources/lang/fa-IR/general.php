@@ -432,7 +432,7 @@ return [
     'integration_settings' => 'تنظیمات یکپارچه‌سازی',
     'integration_settings_help' => 'تنظیمات وب‌هوک را برای این شرکت پیکربندی کنید.',
     'webhook_msg_note' => 'یک اعلان توسط وب هوک ارسال می‌گردد',
-    'webhook_test_msg' => 'اوه هی! به نظر می رسد ادغام :app شما با Snipe-IT کار می کند!',
+    'webhook_test_msg' => 'اوه هی! به نظر می رسد ادغام :app شما با AMS کار می کند!',
     'some_features_disabled' => 'MODE DEMO: برخی از ویژگی ها برای این نصب غیر فعال هستند.',
     'site_name' => 'نام سایت',
     'state' => 'وضعیت',

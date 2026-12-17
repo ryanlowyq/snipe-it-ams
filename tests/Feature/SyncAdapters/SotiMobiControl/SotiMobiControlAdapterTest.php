@@ -188,7 +188,7 @@ class SotiMobiControlAdapterTest extends TestCase
         $adapter = new SotiMobiControlAdapter($instance->fresh());
         $this->assertFalse($adapter->canPush());
 
-        SyncAdapterConfig::put($instance->id, 'push_custom_attribute', 'SnipeAssetTag');
+        SyncAdapterConfig::put($instance->id, 'push_custom_attribute', 'AmsAssetTag');
         $adapter = new SotiMobiControlAdapter($instance->fresh());
         $this->assertTrue($adapter->canPush());
     }
@@ -197,7 +197,7 @@ class SotiMobiControlAdapterTest extends TestCase
     {
         $instance = SyncAdapterInstance::where('slug', 'soti_mobicontrol')->firstOrFail();
         $this->seedCredentials($instance);
-        SyncAdapterConfig::put($instance->id, 'push_custom_attribute', 'SnipeAssetTag');
+        SyncAdapterConfig::put($instance->id, 'push_custom_attribute', 'AmsAssetTag');
         SyncAdapterConfig::put($instance->id, 'direction.asset_tag', 'push');
 
         $adapter = new SotiMobiControlAdapter($instance->fresh());
@@ -215,7 +215,7 @@ class SotiMobiControlAdapterTest extends TestCase
 
         Http::fake([
             '*/MobiControl/api/token' => Http::response(['access_token' => 'tok', 'expires_in' => 3600]),
-            '*/MobiControl/api/devices/d-push-1/customAttributes/SnipeAssetTag*' => Http::response(['Value' => 'SNIPE-9001']),
+            '*/MobiControl/api/devices/d-push-1/customAttributes/AmsAssetTag*' => Http::response(['Value' => 'SNIPE-9001']),
         ]);
 
         $this->assertTrue($adapter->push($asset, ['asset_tag']));
@@ -224,7 +224,7 @@ class SotiMobiControlAdapterTest extends TestCase
             if ($request->method() !== 'PUT') {
                 return false;
             }
-            if (! str_contains($request->url(), '/devices/d-push-1/customAttributes/SnipeAssetTag')) {
+            if (! str_contains($request->url(), '/devices/d-push-1/customAttributes/AmsAssetTag')) {
                 return false;
             }
             $body = json_decode($request->body(), true);
@@ -247,7 +247,7 @@ class SotiMobiControlAdapterTest extends TestCase
         SyncAdapterConfig::put($instance->id, 'url', 'https://tenant.mobicontrolcloud.com');
         SyncAdapterConfig::put($instance->id, 'client_id', 'fake-client-id');
         SyncAdapterConfig::put($instance->id, 'client_secret', Crypt::encrypt('fake-client-secret'));
-        SyncAdapterConfig::put($instance->id, 'service_account_username', 'svc-snipeit');
+        SyncAdapterConfig::put($instance->id, 'service_account_username', 'svc-ams');
         SyncAdapterConfig::put($instance->id, 'service_account_password', Crypt::encrypt('svc-password'));
     }
 

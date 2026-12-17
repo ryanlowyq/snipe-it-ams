@@ -6,7 +6,7 @@ use App\Http\Middleware\CheckUserIsActivated;
 use App\Http\Middleware\EnforceApiTwoFactorEnrollment;
 use App\Http\Middleware\ForceJsonAcceptableOnMcp;
 use App\Http\Middleware\SetMcpActionContext;
-use App\Mcp\Servers\SnipeMCPServer;
+use App\Mcp\Servers\AmsMCPServer;
 use Illuminate\Support\Facades\Route;
 use Laravel\Mcp\Facades\Mcp;
 
@@ -23,8 +23,8 @@ use Laravel\Mcp\Facades\Mcp;
 //   /.well-known/oauth-protected-resource/{path}
 //
 // The nested `{path}` variants matter because clients discovering a
-// specific MCP endpoint (e.g. /mcp/snipe-it) fetch
-// /.well-known/oauth-protected-resource/mcp/snipe-it to get metadata
+// specific MCP endpoint (e.g. /mcp/ams) fetch
+// /.well-known/oauth-protected-resource/mcp/ams to get metadata
 // scoped to that endpoint, including a resource identifier that
 // matches the endpoint URL. All four need to advertise our scopes.
 //
@@ -71,7 +71,7 @@ $protectedResourceMetadata = function (string $path = ''): array {
 // even for the nested routes that Laravel MCP would otherwise own.
 Mcp::oauthRoutes();
 
-// Override laravel/mcp's POST /oauth/register with Snipe-IT's
+// Override laravel/mcp's POST /oauth/register with AMS's
 // approval-aware controller. Router matches last-registered-wins for
 // the same URI pattern, so this takes precedence over the vendor
 // registration above. Our controller accepts the same request shape
@@ -122,7 +122,7 @@ Route::get('/.well-known/oauth-protected-resource/{path}', fn (string $path) => 
 //                                  re-initiate authorization with the
 //                                  needed scopes.
 //   api-throttle:api               Sets JSON response headers + rate limits.
-Mcp::web('/mcp/snipe-it', SnipeMCPServer::class)->middleware([
+Mcp::web('/mcp/ams', AmsMCPServer::class)->middleware([
     ForceJsonAcceptableOnMcp::class,
     'auth:api',
     CheckUserIsActivated::class,

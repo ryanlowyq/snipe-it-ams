@@ -30,7 +30,7 @@ use Watson\Validating\ValidatingTrait;
 /**
  * @mixin IdeHelperConsumable
  */
-class Consumable extends SnipeModel implements Checkoutable, Importable
+class Consumable extends AmsModel implements Checkoutable, Importable
 {
     /**
      * Passthrough to the child.
@@ -303,7 +303,7 @@ class Consumable extends SnipeModel implements Checkoutable, Importable
     protected function applyCustomFilter(\Illuminate\Database\Eloquent\Builder $query, string $filterKey, string $filterValue, string $boolean = 'and'): ?\Illuminate\Database\Eloquent\Builder
     {
         if ($filterKey === 'purchase_date') {
-            if (!preg_match('/^(\d{4}-\d{2}-\d{2})?\.\.(\d{4}-\d{2}-\d{2})?$/', trim($filterValue), $m)) {
+            if (! preg_match('/^(\d{4}-\d{2}-\d{2})?\.\.(\d{4}-\d{2}-\d{2})?$/', trim($filterValue), $m)) {
                 return null;
             }
             $start = $m[1] !== '' ? $m[1] : null;
@@ -412,7 +412,7 @@ class Consumable extends SnipeModel implements Checkoutable, Importable
             // Pivot rows + uploads + image hold the item's lifecycle
             // state. Keep them intact across soft-delete + restore,
             // and only tear them down when the parent is actually
-            // being destroyed. Direct DB purge (snipeit:purge)
+            // being destroyed. Direct DB purge (ams:purge)
             // bypasses Eloquent, so the Purge command carries the
             // same cleanup for consumables_users in its childTables
             // map.

@@ -412,7 +412,7 @@ return [
     'integration_settings' => 'Integration Settings',
     'integration_settings_help' => 'Configure webhook settings for this company.',
     'webhook_msg_note' => 'תישלח התראה דרך התליית רשת',
-    'webhook_test_msg' => 'Oh hai! It looks like your :app integration with Snipe-IT is working!',
+    'webhook_test_msg' => 'Oh hai! It looks like your :app integration with AMS is working!',
     'some_features_disabled' => 'DEMO MODE: תכונות מסוימות מושבתות עבור התקנה זו.',
     'site_name' => 'שם אתר',
     'state' => 'מדינה',

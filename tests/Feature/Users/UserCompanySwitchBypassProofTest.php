@@ -128,7 +128,7 @@ class UserCompanySwitchBypassProofTest extends TestCase
         $target = User::factory()->forCompany($companyA)->create();
 
         $accessory = Accessory::factory()->create(['company_id' => $companyA->id, 'qty' => 5]);
-        // The accessories_checkout pivot is Snipe-IT custom shape, so
+        // The accessories_checkout pivot is AMS custom shape, so
         // we insert directly rather than letting the BelongsToMany
         // pivot inference drive the column list.
         DB::table('accessories_checkout')->insert([
@@ -213,7 +213,7 @@ class UserCompanySwitchBypassProofTest extends TestCase
             ->where('user_id', $user->id)
             ->orderBy('company_id')
             ->pluck('company_id')
-            ->map(fn($id) => (int) $id)
+            ->map(fn ($id) => (int) $id)
             ->all();
     }
 }

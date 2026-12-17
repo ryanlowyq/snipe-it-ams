@@ -3,7 +3,7 @@
 
 {{ trans('mail.the_following_item') }}
 
-@if (($snipeSettings->show_images_in_email =='1') && $item->getImageUrl())
+@if (($amsSettings->show_images_in_email =='1') && $item->getImageUrl())
     {{-- @formatter:off --}}
 <img src="{{ $item->getImageUrl() }}" alt="Asset" style="display:block; height:auto; max-width:100%; max-height:400px; margin:0 auto;">
 {{-- @formatter:on --}}
@@ -62,6 +62,6 @@
 
 {{ trans('mail.best_regards') }}
 
-{{ $snipeSettings->site_name }}
+{{ $amsSettings->site_name }}
 
 @endcomponent

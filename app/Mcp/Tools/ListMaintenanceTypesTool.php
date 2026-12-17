@@ -3,7 +3,7 @@
 namespace App\Mcp\Tools;
 
 use App\Enums\McpScope;
-use App\Mcp\Traits\SnipeMcpTool;
+use App\Mcp\Traits\AmsMcpTool;
 use App\Models\Asset;
 use App\Models\MaintenanceType;
 use Illuminate\Contracts\JsonSchema\JsonSchema;
@@ -23,7 +23,7 @@ use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 #[IsReadOnly]
 class ListMaintenanceTypesTool extends Tool
 {
-    use SnipeMcpTool;
+    use AmsMcpTool;
 
     public function handle(Request $request): ResponseFactory
     {
@@ -34,7 +34,7 @@ class ListMaintenanceTypesTool extends Tool
         // Maintenance types are viewed in the context of asset
         // maintenances, so this inherits the assets.view gate rather
         // than looking up a maintenances.view permission that does not
-        // exist in Snipe-IT. Matches how MaintenancePolicy::index gates.
+        // exist in AMS. Matches how MaintenancePolicy::index gates.
         if (! Gate::allows('view', Asset::class)) {
             return Response::make(Response::error(trans('mcp.unauthorized')));
         }

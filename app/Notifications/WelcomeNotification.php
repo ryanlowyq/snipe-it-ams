@@ -15,6 +15,7 @@ class WelcomeNotification extends Notification implements ShouldQueue
     use Queueable;
 
     public $expire_date;
+
     public $token;
 
     /**
@@ -24,8 +25,7 @@ class WelcomeNotification extends Notification implements ShouldQueue
      */
     public function __construct(
         public User $user
-    )
-    {
+    ) {
         // Password::broker() is typed to return the interface
         // Illuminate\Contracts\Auth\PasswordBroker, which doesn't
         // declare createToken(). The concrete Illuminate\Auth\Passwords\
@@ -65,7 +65,7 @@ class WelcomeNotification extends Notification implements ShouldQueue
                 ])
             ->withSymfonyMessage(function (Email $message) {
                 $message->getHeaders()->addTextHeader(
-                    'X-System-Sender', 'Snipe-IT'
+                    'X-System-Sender', 'AMS'
                 );
             });
     }

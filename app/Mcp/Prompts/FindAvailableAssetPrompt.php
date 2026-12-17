@@ -12,7 +12,7 @@ use Laravel\Mcp\Server\Prompts\Argument;
 #[Name('find_available_asset')]
 #[Title('Find Available Asset')]
 #[Description('Find an undeployed asset by category or model and optionally check it out to a user')]
-class FindAvailableAssetPrompt extends SnipePrompt
+class FindAvailableAssetPrompt extends AmsPrompt
 {
     public function handle(Request $request): Response
     {

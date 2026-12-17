@@ -14,7 +14,7 @@ use Illuminate\Support\Facades\Storage;
  * @property \App\Models\Asset $model Concrete-typed override of the base
  *                                    Presenter's $model so PHPStan can resolve Asset-specific
  *                                    properties (supplier, model relation, tag_color, etc)
- *                                    without falling back to SnipeModel and flagging every
+ *                                    without falling back to AmsModel and flagging every
  *                                    access as property.notFound.
  */
 class AssetPresenter extends Presenter

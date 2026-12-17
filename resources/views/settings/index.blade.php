@@ -366,7 +366,7 @@
           <!-- row -->
           <div class="row">
             <div class="col-md-2">
-              <strong>{{ trans('admin/settings/general.snipe_version') }}:</strong>
+              <strong>{{ trans('admin/settings/general.ams_version') }}:</strong>
             </div>
             <div class="col-md-4">
               {{ config('version.app_version') }}  build {{ config('version.build_version') }} ({{ config('version.hash_version') }})
@@ -396,7 +396,7 @@
               <strong>{{ trans('admin/settings/general.laravel') }}:</strong>
             </div>
             <div class="col-md-4">
-              {{ $snipeSettings->lar_ver() }}
+              {{ $amsSettings->lar_ver() }}
             </div>
           </div>
 

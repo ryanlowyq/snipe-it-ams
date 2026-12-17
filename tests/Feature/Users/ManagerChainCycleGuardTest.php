@@ -130,7 +130,7 @@ class ManagerChainCycleGuardTest extends TestCase
         // ~17 to 20 seconds then 500'd with "Allowed memory size
         // exhausted". Post-fix it must return in bounded time with the
         // normal error envelope. The caller is a self.api-only user
-        // (the default permission set for every Snipe-IT user), which
+        // (the default permission set for every AMS user), which
         // is what makes the issue reachable from a routine account.
         Setting::getSettings()->update(['manager_view_enabled' => 1]);
 

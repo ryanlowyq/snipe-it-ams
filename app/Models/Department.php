@@ -22,7 +22,7 @@ use Watson\Validating\ValidatingTrait;
 /**
  * @mixin IdeHelperDepartment
  */
-class Department extends SnipeModel
+class Department extends AmsModel
 {
     use CompanyableTrait;
     use HasFactory;
@@ -189,15 +189,15 @@ class Department extends SnipeModel
 
     public function isDeletable()
     {
-        if (!Gate::allows('delete', $this)) {
+        if (! Gate::allows('delete', $this)) {
             return false;
         }
 
         if (isset($this->attributes['has_any_users'])) {
-            return !$this->getAttribute('has_any_users');
+            return ! $this->getAttribute('has_any_users');
         }
 
-        return !$this->users()->withoutGlobalScope(CompanyableScope::class)->exists();
+        return ! $this->users()->withoutGlobalScope(CompanyableScope::class)->exists();
     }
 
     /**

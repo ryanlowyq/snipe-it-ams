@@ -415,7 +415,7 @@ Context | Request Context
     'integration_settings' => 'Entegrasyon Ayarları',
     'integration_settings_help' => 'Bu şirket için webhook ayarlarını yapılandırın.',
     'webhook_msg_note' => 'Webhook üzerinden bir ileti gönderilecek',
-    'webhook_test_msg' => 'Selam! Görünüşe göre Snipe-IT ile olan :app entegrasyonunuz çalışıyor!',
+    'webhook_test_msg' => 'Selam! Görünüşe göre AMS ile olan :app entegrasyonunuz çalışıyor!',
     'some_features_disabled' => 'DEMO modu: Bu yükleme için bazı özellikleri devre dışı bırakılır.',
     'site_name' => 'Site Adı',
     'state' => 'İlçe',

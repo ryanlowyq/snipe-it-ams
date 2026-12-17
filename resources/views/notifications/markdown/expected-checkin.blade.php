@@ -22,6 +22,6 @@
 
 {{ trans('mail.best_regards') }}
 
-{{ $snipeSettings->site_name }}
+{{ $amsSettings->site_name }}
 
 @endcomponent

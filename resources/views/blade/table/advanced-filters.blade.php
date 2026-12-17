@@ -55,7 +55,7 @@
                     <div class="form-group row">
                         <label class="col-sm-4 control-label" for="{{ $tableId }}_{{ $widget['field'] }}_adv">{{ $widget['label'] }}</label>
                         <div class="col-sm-6">
-                            {{-- Static select2-checkboxes with no data-endpoint. snipeit.js
+                            {{-- Static select2-checkboxes with no data-endpoint. ams.js
                                  falls back to reading option tags from the DOM when the
                                  endpoint attribute is missing, so this becomes a native
                                  multi-select picker without the AJAX pagination path.
@@ -116,7 +116,7 @@
             // Scoped by tableId so each advanced-filter modal remembers
             // its own user preference. '1' means on, anything else means
             // off (including a missing key).
-            var showAllStorageKey = 'snipeAdvancedFilterShowAll:' + tableId;
+            var showAllStorageKey = 'amsAdvancedFilterShowAll:' + tableId;
 
             function readShowAllPreference() {
                 try {
@@ -144,8 +144,8 @@
                 return $(this).data('advanced-filter-widget');
             }).get();
 
-            window.snipeAdvancedFilterLabels = window.snipeAdvancedFilterLabels || {};
-            window.snipeAdvancedFilterLabels[tableId] = window.snipeAdvancedFilterLabels[tableId] || {};
+            window.amsAdvancedFilterLabels = window.amsAdvancedFilterLabels || {};
+            window.amsAdvancedFilterLabels[tableId] = window.amsAdvancedFilterLabels[tableId] || {};
 
             // Per-field widget type registry. The pill renderer in
             // partials/bootstrap-table.blade.php reads this to decide
@@ -153,20 +153,20 @@
             // chip (boolean), a date-range chip, or the default
             // single-value / per-term chip. Populated once at
             // page-load from the stashed widgets' data-advanced-filter-type.
-            window.snipeAdvancedFilterFieldTypes = window.snipeAdvancedFilterFieldTypes || {};
-            window.snipeAdvancedFilterFieldTypes[tableId] = window.snipeAdvancedFilterFieldTypes[tableId] || {};
+            window.amsAdvancedFilterFieldTypes = window.amsAdvancedFilterFieldTypes || {};
+            window.amsAdvancedFilterFieldTypes[tableId] = window.amsAdvancedFilterFieldTypes[tableId] || {};
             $stash.find('[data-advanced-filter-widget]').each(function () {
                 var $slot = $(this);
                 var field = $slot.data('advanced-filter-widget');
                 var type = $slot.data('advanced-filter-type') || 'select2-checkboxes';
-                window.snipeAdvancedFilterFieldTypes[tableId][field] = type;
+                window.amsAdvancedFilterFieldTypes[tableId][field] = type;
                 // FK dropdown: seed the label registry so the pill
                 // reads "No value" rather than the raw "null"
                 // sentinel. The dropdown row itself is prepended
                 // server-side via the includeNull prop on the
                 // select2-checkboxes input component, which puts
                 // the data-include-null attribute on the select
-                // element before snipeit.js runs select2 init.
+                // element before ams.js runs select2 init.
                 if (type === 'select2-checkboxes') {
                     recordLabel(field, 'null', noValueLabel);
                 }
@@ -189,7 +189,7 @@
                 if (!id) {
                     return;
                 }
-                var fieldMap = window.snipeAdvancedFilterLabels[tableId][field] = window.snipeAdvancedFilterLabels[tableId][field] || {};
+                var fieldMap = window.amsAdvancedFilterLabels[tableId][field] = window.amsAdvancedFilterLabels[tableId][field] || {};
                 fieldMap[String(id)] = name || String(id);
             }
 
@@ -298,8 +298,8 @@
                 nudgePillRender();
             }
 
-            // Mirror of snipeit.js's initDateRangeLinking, scoped to
-            // a single widget. snipeit.js only runs the global pass
+            // Mirror of ams.js's initDateRangeLinking, scoped to
+            // a single widget. ams.js only runs the global pass
             // once at page-load. After we move a date-range widget
             // into the modal we need to wire the min/max cross-link
             // here so picking a start date caps the end picker and
@@ -440,7 +440,7 @@
                 var ids = currentCsv === '' ? [] : currentCsv.split(',').filter(Boolean);
                 ids.forEach(function (id) {
                     if ($select.find('option[value="' + id + '"]').length === 0) {
-                        var cachedName = (window.snipeAdvancedFilterLabels[tableId][field] || {})[String(id)] || id;
+                        var cachedName = (window.amsAdvancedFilterLabels[tableId][field] || {})[String(id)] || id;
                         $select.append($('<option>').val(id).text(cachedName));
                     }
                 });
@@ -502,7 +502,7 @@
                 $endInput.val(end);
 
                 // The datetimepicker was already initialized on page
-                // load (snipeit.js's global pass walks all
+                // load (ams.js's global pass walks all
                 // [data-provide="datetimepicker"] elements, including
                 // ones in the stashed widget). Pushing the input value
                 // via jQuery does NOT update the picker's internal
@@ -548,7 +548,7 @@
                     if (!csv) {
                         return;
                     }
-                    var map = window.snipeAdvancedFilterLabels[tableId][field] || {};
+                    var map = window.amsAdvancedFilterLabels[tableId][field] || {};
                     var missing = csv.split(',').map(function (v) {
                         return v.trim();
                     }).filter(function (id) {
@@ -575,7 +575,7 @@
                         method: 'GET',
                         dataType: 'json',
                         // X-Requested-With + CSRF match the headers
-                        // every other selectlist caller in snipeit.js
+                        // every other selectlist caller in ams.js
                         // sends. The API middleware falls back to
                         // session auth for XHR requests only when
                         // these two are present. Without them the
@@ -597,7 +597,7 @@
                         // in flight. Walk them now and swap text to
                         // the registry name so the modal's select2
                         // chips show names instead of ids.
-                        var fieldMap = window.snipeAdvancedFilterLabels[tableId][field] || {};
+                        var fieldMap = window.amsAdvancedFilterLabels[tableId][field] || {};
                         $('[data-advanced-filter-widget="' + field + '"]').find('select.js-select2-checkboxes option').each(function () {
                             var val = String($(this).val());
                             if (fieldMap[val]) {
@@ -659,7 +659,7 @@
             }
 
             // Wraps a widget in the row-container shape the modal expects:
-            //   .snipe-advanced-filter-row[data-field][data-source]
+            //   .ams-advanced-filter-row[data-field][data-source]
             //     └── <widget form-group with × column appended>
             // × fires the delegated remove handler attached to the form
             // in the shown.bs.modal hook.
@@ -672,7 +672,7 @@
                 $removeBtn.appendTo($removeCol);
                 // Append × as third column (label col-sm-4 + control col-sm-6 + × col-sm-1 = 11/12).
                 $widget.find('.form-group.row').first().append($removeCol);
-                var $row = $('<div class="snipe-advanced-filter-row"></div>')
+                var $row = $('<div class="ams-advanced-filter-row"></div>')
                     .attr('data-field', field)
                     .attr('data-source', source)
                     .append($widget);
@@ -694,7 +694,7 @@
                 // picker's refresh pass hides used fields, but the
                 // guard makes the "same field twice" case a no-op
                 // instead of a duplicate row.
-                if ($rowsContainer.find('.snipe-advanced-filter-row').filter(function () {
+                if ($rowsContainer.find('.ams-advanced-filter-row').filter(function () {
                     return $(this).attr('data-field') === field;
                 }).length) {
                     return;
@@ -813,7 +813,7 @@
             // syncs with the backing <option> set at init time.
             function refreshPickerOptions($picker, $rowsContainer, registry, $modal) {
                 var active = {};
-                $rowsContainer.find('.snipe-advanced-filter-row').each(function () {
+                $rowsContainer.find('.ams-advanced-filter-row').each(function () {
                     active[$(this).attr('data-field')] = true;
                 });
 
@@ -890,13 +890,13 @@
 
                 var registry = buildFieldRegistry(bsTable);
 
-                var $rowsContainer = $('<div class="snipe-advanced-filter-rows"></div>');
+                var $rowsContainer = $('<div class="ams-advanced-filter-rows"></div>');
 
                 // Show/hide toggle lives in its own row with an empty
                 // label slot so the button aligns with the picker's
                 // select beneath it.
                 var $toggleRow = $(
-                    '<div class="form-group row snipe-advanced-filter-toggle-row">' +
+                    '<div class="form-group row ams-advanced-filter-toggle-row">' +
                     '<label class="col-sm-4 control-label">&nbsp;</label>' +
                     '<div class="col-sm-7">' +
                     '<button type="button" class="btn btn-theme btn-sm js-advanced-filter-show-all" aria-pressed="false" autocomplete="off"></button>' +
@@ -906,7 +906,7 @@
                 $toggleRow.find('.js-advanced-filter-show-all').text(showAllLabel);
 
                 var $pickerRow = $(
-                    '<div class="form-group row snipe-advanced-filter-picker-row">' +
+                    '<div class="form-group row ams-advanced-filter-picker-row">' +
                         '<label class="col-sm-4 control-label" for="' + tableId + 'AdvancedFilterPicker"></label>' +
                         '<div class="col-sm-7">' +
                             '<select class="js-advanced-filter-picker" id="' + tableId + 'AdvancedFilterPicker" style="width:100%;"></select>' +
@@ -929,7 +929,7 @@
                 var $picker = $pickerRow.find('.js-advanced-filter-picker');
                 refreshPickerOptions($picker, $rowsContainer, registry, $modal);
 
-                $picker.off('change.snipeAdvancedFilterPicker').on('change.snipeAdvancedFilterPicker', function () {
+                $picker.off('change.amsAdvancedFilterPicker').on('change.amsAdvancedFilterPicker', function () {
                     var field = $(this).val();
                     if (!field) {
                         return;
@@ -938,9 +938,9 @@
                     refreshPickerOptions($picker, $rowsContainer, registry, $modal);
                 });
 
-                $form.off('click.snipeAdvancedFilterRemove').on('click.snipeAdvancedFilterRemove', '.js-advanced-filter-row-remove', function (e) {
+                $form.off('click.amsAdvancedFilterRemove').on('click.amsAdvancedFilterRemove', '.js-advanced-filter-row-remove', function (e) {
                     e.preventDefault();
-                    var $row = $(this).closest('.snipe-advanced-filter-row');
+                    var $row = $(this).closest('.ams-advanced-filter-row');
                     removeFilterRow($row, $modal);
                     refreshPickerOptions($picker, $rowsContainer, registry, $modal);
                 });
@@ -962,7 +962,7 @@
                 // rows survive so toggling off does not silently throw
                 // away a user's in-progress search.
                 function removeEmptyRegistryFields() {
-                    $rowsContainer.find('.snipe-advanced-filter-row').each(function () {
+                    $rowsContainer.find('.ams-advanced-filter-row').each(function () {
                         var $row = $(this);
                         var field = $row.attr('data-field');
                         var $carrier = $row.find('input[name="' + field + '"]').first();
@@ -993,7 +993,7 @@
                     fillAllRegistryFields();
                 }
 
-                $showAllToggle.off('click.snipeAdvancedFilterShowAll').on('click.snipeAdvancedFilterShowAll', function (e) {
+                $showAllToggle.off('click.amsAdvancedFilterShowAll').on('click.amsAdvancedFilterShowAll', function (e) {
                     e.preventDefault();
                     var on = !$(this).hasClass('active');
                     setShowAllToggleState(on);
@@ -1015,7 +1015,7 @@
                 // widgets we tear down handlers, strip the × column +
                 // carrier, and return the widget to its slot. For text
                 // widgets there is no slot, so we just discard the row.
-                $modal.find('.snipe-advanced-filter-row').each(function () {
+                $modal.find('.ams-advanced-filter-row').each(function () {
                     var $row = $(this);
                     var field = $row.attr('data-field');
                     var source = $row.attr('data-source');

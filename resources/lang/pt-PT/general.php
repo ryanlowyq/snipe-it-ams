@@ -412,7 +412,7 @@ return [
     'integration_settings' => 'Integration Settings',
     'integration_settings_help' => 'Configure webhook settings for this company.',
     'webhook_msg_note' => 'Uma notificação será enviada via webhook',
-    'webhook_test_msg' => 'Oh hai! It looks like your :app integration with Snipe-IT is working!',
+    'webhook_test_msg' => 'Oh hai! It looks like your :app integration with AMS is working!',
     'some_features_disabled' => 'MODO DE DEMONSTRAÇÃO: Algumas funcionalidades estão desativadas para esta instalação.',
     'site_name' => 'Nome do site',
     'state' => 'Distrito',

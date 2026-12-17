@@ -3,8 +3,8 @@
 namespace App\Mcp\Tools;
 
 use App\Enums\McpScope;
+use App\Mcp\Traits\AmsMcpTool;
 use App\Mcp\Traits\ResolvesForeignKeyByName;
-use App\Mcp\Traits\SnipeMcpTool;
 use App\Models\Company;
 use App\Models\Department;
 use App\Models\Group;
@@ -26,12 +26,12 @@ use Laravel\Mcp\Server\Tools\Annotations\IsIdempotent;
 
 #[Name('update_user')]
 #[Title('Update User')]
-#[Description('Update fields on a Snipe-IT user identified by numeric ID, username, or email address')]
+#[Description('Update fields on a AMS user identified by numeric ID, username, or email address')]
 #[IsIdempotent]
 class UpdateUserTool extends Tool
 {
+    use AmsMcpTool;
     use ResolvesForeignKeyByName;
-    use SnipeMcpTool;
 
     /**
      * @var list<array{0: string, 1: string, 2: class-string<\Illuminate\Database\Eloquent\Model>}>
@@ -145,7 +145,7 @@ class UpdateUserTool extends Tool
         // failing the whole update, matching Api\UsersController::update
         // which silently skips the group sync on non-superusers.
         $groupSyncSkippedReason = null;
-        if ($request->filled('group_ids') && !auth()->user()->isSuperUser()) {
+        if ($request->filled('group_ids') && ! auth()->user()->isSuperUser()) {
             $groupSyncSkippedReason = trans('mcp.superadmin_required_for_groups');
         }
 
@@ -162,7 +162,7 @@ class UpdateUserTool extends Tool
             &$errorMessage,
             &$groupIds,
         ) {
-            if (!$user->save()) {
+            if (! $user->save()) {
                 $saveFailed = true;
                 $errorMessage = $user->getErrors()->first();
 
@@ -187,7 +187,7 @@ class UpdateUserTool extends Tool
         $warnings = [];
         if ($groupSyncSkippedReason !== null) {
             $warnings[] = $groupSyncSkippedReason;
-            $message .= ' ' . $groupSyncSkippedReason;
+            $message .= ' '.$groupSyncSkippedReason;
         }
 
         $content = [

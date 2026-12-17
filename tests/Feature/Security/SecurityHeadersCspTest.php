@@ -47,7 +47,7 @@ class SecurityHeadersCspTest extends TestCase
     public function test_csp_omits_frame_ancestors_when_iframing_allowed(): void
     {
         // When ALLOW_IFRAMING is on, admins intentionally embed
-        // Snipe-IT in a parent portal. Emitting frame-ancestors here
+        // AMS in a parent portal. Emitting frame-ancestors here
         // would re-break the intentional iframe.
         config(['app.allow_iframing' => true]);
 

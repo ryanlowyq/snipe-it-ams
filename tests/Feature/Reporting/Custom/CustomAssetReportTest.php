@@ -407,7 +407,7 @@ class CustomAssetReportTest extends TestCase
     public function test_custom_report_hides_values_for_custom_fields_not_in_the_assets_model_fieldset()
     {
         // Two custom fields exist, each attached to a different fieldset. Both
-        // physical `_snipeit_` columns still hold values on both assets
+        // physical `_ams_` columns still hold values on both assets
         // (simulating the customer scenario where a field was removed from a
         // fieldset after values had already been written). The custom report
         // used to expose those orphaned values because it read the column

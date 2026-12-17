@@ -1,1 +1,1 @@
-See https://snipe-it.readme.io/docs/docker for Docker information
+See the [AMS setup instructions](../README.md#run-locally-with-docker-compose) to build this fork from source. The [upstream Docker guide](https://snipe-it.readme.io/docs/docker) describes the original image.

@@ -88,7 +88,7 @@ class CheckoutAssetNotification extends Notification implements ShouldQueue
         $admin = $this->admin;
         $item = $this->item;
         $note = $this->note;
-        $botname = ($this->webhookSource->webhook_botname) ?: 'Snipe-Bot';
+        $botname = ($this->webhookSource->webhook_botname) ?: 'AMS-Bot';
         $channel = ($this->webhookSource->webhook_channel) ? $this->webhookSource->webhook_channel : '';
 
         $fields = [

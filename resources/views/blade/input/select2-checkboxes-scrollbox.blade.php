@@ -1,6 +1,6 @@
 {{-- Always-open scrolling checkbox list backed by an AJAX selectlist
      endpoint. Behavior lives in the .js-select2-checkboxes-scrollbox init in
-     snipeit.js. Styling in overrides.less under the same name.
+     ams.js. Styling in overrides.less under the same name.
 
      Submits as a single hidden input containing a comma-separated
      list of selected ids, sidestepping max_input_vars for very large

@@ -13,15 +13,13 @@ use Symfony\Component\Mime\Email;
 class ExpectedCheckinNotification extends Notification implements ShouldQueue
 {
     use Queueable;
-    
+
     /**
      * Create a new notification instance.
      */
     public function __construct(
         public $params
-    )
-    {
-    }
+    ) {}
 
     /**
      * Get the notification's delivery channels.
@@ -63,7 +61,7 @@ class ExpectedCheckinNotification extends Notification implements ShouldQueue
             ->subject('⏰'.$subjectText)
             ->withSymfonyMessage(function (Email $message) {
                 $message->getHeaders()->addTextHeader(
-                    'X-System-Sender', 'Snipe-IT'
+                    'X-System-Sender', 'AMS'
                 );
             });
 

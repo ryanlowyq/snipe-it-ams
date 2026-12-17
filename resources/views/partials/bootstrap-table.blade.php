@@ -6,15 +6,15 @@
          tag-remove pills, we want the label chip's white text to stay
          white on hover (they already carry a colored background). --}}
     <style>
-        .snipe-advanced-search-tags .snipe-advanced-search-tags-clear-all,
-        .snipe-advanced-search-tags .snipe-advanced-search-tags-clear-all:hover,
-        .snipe-advanced-search-tags .snipe-advanced-search-tags-clear-all:focus,
-        .snipe-advanced-search-tags .snipe-advanced-search-tag-remove,
-        .snipe-advanced-search-tags .snipe-advanced-search-tag-remove:hover,
-        .snipe-advanced-search-tags .snipe-advanced-search-tag-remove:focus,
-        .snipe-advanced-search-tags .snipe-advanced-search-tag-more,
-        .snipe-advanced-search-tags .snipe-advanced-search-tag-more:hover,
-        .snipe-advanced-search-tags .snipe-advanced-search-tag-more:focus {
+        .ams-advanced-search-tags .ams-advanced-search-tags-clear-all,
+        .ams-advanced-search-tags .ams-advanced-search-tags-clear-all:hover,
+        .ams-advanced-search-tags .ams-advanced-search-tags-clear-all:focus,
+        .ams-advanced-search-tags .ams-advanced-search-tag-remove,
+        .ams-advanced-search-tags .ams-advanced-search-tag-remove:hover,
+        .ams-advanced-search-tags .ams-advanced-search-tag-remove:focus,
+        .ams-advanced-search-tags .ams-advanced-search-tag-more,
+        .ams-advanced-search-tags .ams-advanced-search-tag-more:hover,
+        .ams-advanced-search-tags .ams-advanced-search-tag-more:focus {
             color: #fff !important;
             text-decoration: none !important;
         }
@@ -43,11 +43,11 @@
 <script nonce="{{ csrf_token() }}">
     $(function () {
 
-        if (!$.fn.bootstrapTable || $.fn.bootstrapTable.__snipeAdvancedSearchPatched) {
+        if (!$.fn.bootstrapTable || $.fn.bootstrapTable.__amsAdvancedSearchPatched) {
             return;
         }
 
-        $.fn.bootstrapTable.__snipeAdvancedSearchPatched = true;
+        $.fn.bootstrapTable.__amsAdvancedSearchPatched = true;
 
         var BootstrapTable = $.BootstrapTable;
         var baseBootstrapTablePrototype = Object.getPrototypeOf(BootstrapTable.prototype);
@@ -79,7 +79,7 @@
         if (typeof BootstrapTable.prototype.initHeader === 'function') {
             var originalInitHeaderForReorder = BootstrapTable.prototype.initHeader;
             BootstrapTable.prototype.initHeader = function () {
-                snipeApplySavedColumnOrder(this);
+                amsApplySavedColumnOrder(this);
                 return originalInitHeaderForReorder.apply(this, arguments);
             };
         }
@@ -88,7 +88,7 @@
         // Second monkey-patch, tackles the column-toggle case specifically.
         // Flow: user selects a hidden column in the column picker, _toggleColumn
         // fires, super.initHeader builds the thead (in the interpolated
-        // order we set up in snipeApplySavedColumnOrder below), then the
+        // order we set up in amsApplySavedColumnOrder below), then the
         // reorder-columns extension calls makeColumnsReorderable, which
         // gives dragtable a restoreState object loaded from localStorage.
         // That localStorage copy pre-dates the just-shown column and so
@@ -117,7 +117,7 @@
             };
         }
 
-        function snipeApplySavedColumnOrder(that) {
+        function amsApplySavedColumnOrder(that) {
             if (!that.options || !that.options.reorderableColumns || !that.options.cookie) {
                 return;
             }
@@ -160,16 +160,16 @@
             // column toggles, pagination re-renders, etc.) and using
             // its current indexes as "presenter positions" would feed
             // the interpolation garbage.
-            if (!that._snipePresenterOrderByField) {
+            if (!that._amsPresenterOrderByField) {
                 var snapshot = {};
                 currentColumns.forEach(function (col, i) {
                     if (col && col.field) {
                         snapshot[col.field] = i;
                     }
                 });
-                that._snipePresenterOrderByField = snapshot;
+                that._amsPresenterOrderByField = snapshot;
             }
-            var presenterOrderByField = that._snipePresenterOrderByField;
+            var presenterOrderByField = that._amsPresenterOrderByField;
 
             function presenterIndexFor(col) {
                 if (!col || !col.field) {
@@ -284,7 +284,7 @@
         var advancedSearchYesText = @json(trans('general.yes'));
         var advancedSearchNoText = @json(trans('general.no'));
         var advancedSearchMoreTemplate = @json(trans('general.count_more'));
-        var advancedSearchOperatorStorageKey = 'snipeit.bs.table.advancedSearchOperator';
+        var advancedSearchOperatorStorageKey = 'ams.bs.table.advancedSearchOperator';
 
         // Per-field cap on the per-term pill fan under the advanced search
         // strip. A 400-term filter (e.g. select-all against a big category
@@ -330,7 +330,7 @@
             // Insert below the advanced-search pill container if it's present
             // (populated by an active filter), otherwise below the toolbar.
             // Either way the banner ends up above .fixed-table-container.
-            var $tagContainer = $wrap.children('.snipe-advanced-search-tags');
+            var $tagContainer = $wrap.children('.ams-advanced-search-tags');
             var $anchor = $tagContainer.length && $tagContainer.children().length
                 ? $tagContainer
                 : $wrap.find('.fixed-table-toolbar').first();
@@ -476,10 +476,10 @@
                     return $();
                 }
 
-                var $container = $tableWrapper.children('.snipe-advanced-search-tags');
+                var $container = $tableWrapper.children('.ams-advanced-search-tags');
 
                 if (!$container.length) {
-                    $container = $('<div class="snipe-advanced-search-tags" style="margin: 8px 0;"></div>');
+                    $container = $('<div class="ams-advanced-search-tags" style="margin: 8px 0;"></div>');
 
                     if ($tableWrapper.children('.fixed-table-container').length) {
                         $container.insertBefore($tableWrapper.children('.fixed-table-container').first());
@@ -539,13 +539,13 @@
                 // injects compact multi-select widgets into the modal
                 // (see accessories/index.blade.php for the first user)
                 // writes an {id: name} map to
-                // window.snipeAdvancedFilterLabels[idTable][field] on
+                // window.amsAdvancedFilterLabels[idTable][field] on
                 // every widget change. The pill renderer resolves each
                 // CSV of ids back to names via this registry so the
                 // operator sees "Supplier: Batz LLC, Thompson Group"
                 // instead of "Supplier: 10, 42". Unknown ids fall back
                 // to their raw value.
-                var labelRegistry = (window.snipeAdvancedFilterLabels || {})[this.options.idTable] || {};
+                var labelRegistry = (window.amsAdvancedFilterLabels || {})[this.options.idTable] || {};
                 var resolveFilterLabel = function (field, value) {
                     var map = labelRegistry[field];
                     if (!map || typeof value !== 'string' || value === '') { return value; }
@@ -602,14 +602,14 @@
                     // value is normalized to a yes/no display label
                     // instead of the "1"/"0" that gets sent on the
                     // wire.
-                    var fieldTypes = (window.snipeAdvancedFilterFieldTypes || {})[this.options.idTable] || {};
+                    var fieldTypes = (window.amsAdvancedFilterFieldTypes || {})[this.options.idTable] || {};
                     var isBoolean = fieldTypes[f] === 'boolean';
 
                     if (isBoolean) {
                         var boolDisplay = /^(1|true|yes)$/i.test(rawValue) ? advancedSearchYesText : advancedSearchNoText;
                         html += '<span class="label label-primary" style="font-size: 12px; margin-right:6px;display:inline-block;margin-bottom:6px; padding: 4px;"><b>' +
                             safeLabel + ':</b> ' + escapeAdvancedSearchValue(boolDisplay) +
-                            ' <a href="javascript:void(0)" class="snipe-advanced-search-tag-remove" data-field="' + safeField +
+                            ' <a href="javascript:void(0)" class="ams-advanced-search-tag-remove" data-field="' + safeField +
                             '" style="font-size: 12px; margin-right:6px;display:inline-block;color:#fff;text-decoration:none;">&times;</a></span>';
                     } else if (isNumericRange) {
                         var numericBits = [];
@@ -617,7 +617,7 @@
                         if (numericLt !== null) { numericBits.push('< ' + numericLt); }
                         html += '<span class="label label-primary" style="font-size: 12px; margin-right:6px;display:inline-block;margin-bottom:6px; padding: 4px;"><b>' +
                             safeLabel + ':</b> ' + escapeAdvancedSearchValue(numericBits.join(', ')) +
-                            ' <a href="javascript:void(0)" class="snipe-advanced-search-tag-remove" data-field="' + safeField +
+                            ' <a href="javascript:void(0)" class="ams-advanced-search-tag-remove" data-field="' + safeField +
                             '" style="font-size: 12px; margin-right:6px;display:inline-block;color:#fff;text-decoration:none;">&times;</a></span>';
                     } else if (dateRangeMatch) {
                         var startDate = dateRangeMatch[1] || '…';
@@ -625,7 +625,7 @@
                         var dateRangeDisplay = startDate + ' – ' + endDate;
                         html += '<span class="label label-primary" style="font-size: 12px; margin-right:6px;display:inline-block;margin-bottom:6px; padding: 4px;"><b>' +
                             safeLabel + ':</b> ' + escapeAdvancedSearchValue(dateRangeDisplay) +
-                            ' <a href="javascript:void(0)" class="snipe-advanced-search-tag-remove" data-field="' + safeField +
+                            ' <a href="javascript:void(0)" class="ams-advanced-search-tag-remove" data-field="' + safeField +
                             '" style="font-size: 12px; margin-right:6px;display:inline-block;color:#fff;text-decoration:none;">&times;</a></span>';
                     } else if (isMultiTerm) {
                         var pillCap = parseInt(_this.$el.data('advanced-search-pill-cap'), 10);
@@ -640,13 +640,13 @@
                             var safeTermIdAttr = escapeAdvancedSearchAttr(id);
                             inner += '<span class="label label-primary" style="font-size:12px;font-weight:normal;margin:2px;padding:3px 6px;display:inline-flex;align-items:center;">' +
                                 safeTermText +
-                                ' <a href="javascript:void(0)" class="snipe-advanced-search-term-remove" data-field="' + safeField + '" data-term-id="' + safeTermIdAttr + '" style="color:#fff;text-decoration:none;margin-left:6px;">&times;</a>' +
+                                ' <a href="javascript:void(0)" class="ams-advanced-search-term-remove" data-field="' + safeField + '" data-term-id="' + safeTermIdAttr + '" style="color:#fff;text-decoration:none;margin-left:6px;">&times;</a>' +
                                 '</span>';
                         });
                         if (parts.length > pillCap) {
                             var moreCount = parts.length - pillCap;
                             var moreText = advancedSearchMoreTemplate.replace(':count', String(moreCount));
-                            inner += '<a href="javascript:void(0)" class="label label-info snipe-advanced-search-tag-more" data-field="' + safeField +
+                            inner += '<a href="javascript:void(0)" class="label label-info ams-advanced-search-tag-more" data-field="' + safeField +
                                 '" style="font-size:12px;font-weight:normal;margin:2px;padding:3px 6px;display:inline-flex;align-items:center;color:#fff;text-decoration:none;cursor:pointer;">' +
                                 escapeAdvancedSearchValue(moreText) +
                                 '</a>';
@@ -656,7 +656,7 @@
                         var displayValue = resolveFilterLabel(f, filters[f]);
                         html += '<span class="label label-primary" style="font-size: 12px; margin-right:6px;display:inline-block;margin-bottom:6px; padding: 4px;"><b>' +
                             safeLabel + ':</b> ' + escapeAdvancedSearchValue(displayValue) +
-                            ' <a href="javascript:void(0)" class="snipe-advanced-search-tag-remove" data-field="' + safeField +
+                            ' <a href="javascript:void(0)" class="ams-advanced-search-tag-remove" data-field="' + safeField +
                             '" style="font-size: 12px; margin-right:6px;display:inline-block;color:#fff;text-decoration:none;">&times;</a></span>';
                     }
                 });
@@ -665,7 +665,7 @@
                 // the cancel button, but done from the tags row so the user doesn't
                 // have to open the modal just to wipe every filter.
                 var safeClearAllLabel = escapeAdvancedSearchValue(advancedSearchClearAllText);
-                html += '<a href="javascript:void(0)" class="label label-danger snipe-advanced-search-tags-clear-all"' +
+                html += '<a href="javascript:void(0)" class="label label-danger ams-advanced-search-tags-clear-all"' +
                     ' title="' + safeClearAllLabel + '"' +
                     ' aria-label="' + safeClearAllLabel + '"' +
                     ' style="font-size: 12px; margin-right:6px; display:inline-block; margin-bottom:6px; color:#fff; text-decoration:none; cursor:pointer; padding: 4px;">' +
@@ -674,8 +674,8 @@
 
                 $tagContainer
                     .html(html)
-                    .off('click.snipeAdvancedSearchTags')
-                    .on('click.snipeAdvancedSearchTags', '.snipe-advanced-search-tag-remove', function (e) {
+                    .off('click.amsAdvancedSearchTags')
+                    .on('click.amsAdvancedSearchTags', '.ams-advanced-search-tag-remove', function (e) {
                         e.preventDefault();
                         var field = $(this).data('field');
                         if (field && _this.filterColumnsPartial) {
@@ -688,7 +688,7 @@
                             _this.renderAdvancedSearchTags();
                         }
                     })
-                    .on('click.snipeAdvancedSearchTags', '.snipe-advanced-search-term-remove', function (e) {
+                    .on('click.amsAdvancedSearchTags', '.ams-advanced-search-term-remove', function (e) {
                         // Per-term × on multi-id filters. Removes the one
                         // clicked id from the CSV, leaves the rest of the
                         // column's filter intact. When the removal
@@ -715,7 +715,7 @@
                         _this.trigger('column-advanced-search', _this.filterColumnsPartial, _this.getAdvancedSearchOperator());
                         _this.renderAdvancedSearchTags();
                     })
-                    .on('click.snipeAdvancedSearchTags', '.snipe-advanced-search-tag-more', function (e) {
+                    .on('click.amsAdvancedSearchTags', '.ams-advanced-search-tag-more', function (e) {
                         // +N more chip: opens the advanced-search modal so
                         // the admin can review / edit the full selection in
                         // the select2 widget for that field.
@@ -725,7 +725,7 @@
                             $button.trigger('click');
                         }
                     })
-                    .on('click.snipeAdvancedSearchTags', '.snipe-advanced-search-tags-clear-all', function (e) {
+                    .on('click.amsAdvancedSearchTags', '.ams-advanced-search-tags-clear-all', function (e) {
                         e.preventDefault();
                         // Reuse cancelAdvancedSearch: it already wipes filterColumnsPartial,
                         // resets the modal's inputs (in case the user opens it later), fires
@@ -918,8 +918,8 @@
 
                 // Let Enter keypresses reuse the same submit path so keyboard users can apply filters quickly.
                 this.$toolbarModal.find('.toolbar-model-form')
-                    .off('keydown.snipeAdvancedSearch')
-                    .on('keydown.snipeAdvancedSearch', ':input', function (event) {
+                    .off('keydown.amsAdvancedSearch')
+                    .on('keydown.amsAdvancedSearch', ':input', function (event) {
                         if (event.key !== 'Enter' || $(event.target).is('textarea')) {
                             return;
                         }
@@ -1081,7 +1081,7 @@
             });
         };
 
-        $('.snipe-table').bootstrapTable('destroy').each(function () {
+        $('.ams-table').bootstrapTable('destroy').each(function () {
 
             data_export_options = $(this).attr('data-export-options');
             export_options = data_export_options ? JSON.parse(data_export_options) : {};
@@ -1174,8 +1174,8 @@
             // display formatting from the cell style on open.
             export_options['numbers'] = {
                 html: {
-                    decimalMark: "{{ $snipeSettings->digit_separator == '1.234,56' ? ',' : '.' }}",
-                    thousandsSeparator: "{{ $snipeSettings->digit_separator == '1.234,56' ? '.' : ',' }}"
+                    decimalMark: "{{ $amsSettings->digit_separator == '1.234,56' ? ',' : '.' }}",
+                    thousandsSeparator: "{{ $amsSettings->digit_separator == '1.234,56' ? '.' : ',' }}"
                 },
                 output: {
                     decimalMark: ".",
@@ -1208,7 +1208,7 @@
 
             // Pin sticky columns out of the drag-to-reorder set. Sticky
             // columns are positioned via CSS nth-child on the <table>
-            // (snipe-table--sticky-left-N / --sticky-right-N): their DOM
+            // (ams-table--sticky-left-N / --sticky-right-N): their DOM
             // slot is their sticky anchor, so letting them drag would
             // break the pinning. We tag the non-sticky columns with a
             // marker class and hand that class to dragtable's dragaccept
@@ -1216,8 +1216,8 @@
             // set and the drop-target set down to just those.
             var dragacceptSelector = null;
             var tableClasses = this.className || '';
-            var leftStickyMatch = tableClasses.match(/snipe-table--sticky-left-(\d+)/);
-            var rightStickyMatch = tableClasses.match(/snipe-table--sticky-right-(\d+)/);
+            var leftStickyMatch = tableClasses.match(/ams-table--sticky-left-(\d+)/);
+            var rightStickyMatch = tableClasses.match(/ams-table--sticky-right-(\d+)/);
             var leftStickyCount = leftStickyMatch ? parseInt(leftStickyMatch[1], 10) : 0;
             var rightStickyCount = rightStickyMatch ? parseInt(rightStickyMatch[1], 10) : 0;
             if (leftStickyCount > 0 || rightStickyCount > 0) {
@@ -1229,11 +1229,11 @@
                         parsedColumns.forEach(function (col, idx) {
                             var isSticky = (idx < leftStickyCount) || (idx >= totalColumns - rightStickyCount);
                             if (!isSticky) {
-                                col.class = ((col.class || '') + ' snipe-reorderable-col').trim();
+                                col.class = ((col.class || '') + ' ams-reorderable-col').trim();
                             }
                         });
                         $bootstrapTableEl.attr('data-columns', JSON.stringify(parsedColumns));
-                        dragacceptSelector = '.snipe-reorderable-col';
+                        dragacceptSelector = '.ams-reorderable-col';
                     } catch (e) {
                         // data-columns is not JSON. Leave reordering unconstrained.
                     }
@@ -1273,7 +1273,7 @@
                     'btnAddMaintenance',
                     'advancedSearch',
                 ],
-                classes: 'table table-responsive table-striped snipe-table table-no-bordered',
+                classes: 'table table-responsive table-striped ams-table table-no-bordered',
                 clickToSelect: data_with_default('click-to-select', true),
                 cookie: true,
                 cookieExpire: '2y',
@@ -1308,7 +1308,7 @@
                 stickyHeader: data_with_default('sticky-header', true),
                 // Push the sticky-header clone down by the top-scrollbar
                 // mirror's height (14px) plus its padding-bottom (4px)
-                // so the .snipe-top-scrollbar (position: sticky top: 0)
+                // so the .ams-top-scrollbar (position: sticky top: 0)
                 // can sit above the sticky thead without overlapping it,
                 // matching the natural unscrolled order where the mirror
                 // reads immediately above the thead (#19484 follow-up).
@@ -1318,7 +1318,7 @@
                 trimOnSearch: false,
                 undefinedText: '',
                 pageList: ['10', '20', '30', '50', '100', '150', '200'{!! ((config('app.max_results') > 200) ? ",'500'" : '') !!}{!! ((config('app.max_results') > 500) ? ",'".config('app.max_results')."'" : '') !!}],
-                pageSize: {{  (($snipeSettings->per_page!='') && ($snipeSettings->per_page > 0)) ? $snipeSettings->per_page : 20 }},
+                pageSize: {{  (($amsSettings->per_page!='') && ($amsSettings->per_page > 0)) ? $amsSettings->per_page : 20 }},
                 paginationVAlign: 'both',
                 queryParams: function (params) {
                     var newParams = {};
@@ -1400,7 +1400,7 @@
                 },
                 onLoadError: function (status, jqXHR) {
                     // Fires on any real transport-level failure (500, 502, 504, network
-                    // error, 419 CSRF expiry, 401 unauthenticated, etc). Snipe's API
+                    // error, 419 CSRF expiry, 401 unauthenticated, etc). Ams's API
                     // convention is to return {status: "error"} at HTTP 200 for
                     // validation/business errors, so anything reaching this callback
                     // is a genuine "the request itself failed" case that would
@@ -1545,7 +1545,7 @@
                     // is a happy path, not an error).
                     var customEmpty = data_with_default('empty-message', null);
                     if (customEmpty) {
-                        return '<span class="snipe-table-empty-state">' + customEmpty + '</span>';
+                        return '<span class="ams-table-empty-state">' + customEmpty + '</span>';
                     }
                     return '{{ trans('table.no_matching_records') }}';
                 }
@@ -1569,7 +1569,7 @@
             //
             // Two interacting quirks make this non-trivial:
             //
-            // 1. Snipe's override of applyAdvancedSearch (this file, line ~220)
+            // 1. Ams's override of applyAdvancedSearch (this file, line ~220)
             //    is a no-op for sidePagination='server' beyond setting state
             //    and rendering pills — it never refetches, and never fires the
             //    `column-advanced-search` event. So a `on('column-advanced-search')`
@@ -1583,7 +1583,7 @@
             //
             // Fix: patch two methods on this specific plugin instance.
             //
-            //   - applyAdvancedSearch: after Snipe's version runs, force a
+            //   - applyAdvancedSearch: after Ams's version runs, force a
             //     refetch + fire the event on server-side. That triggers the
             //     addrbar → updateHistoryState path, which we've also patched.
             //
@@ -1766,7 +1766,7 @@
             attributes: {
                 title: '{{ trans('general.create') }}',
                 class: 'btn-warning',
-                @if ($snipeSettings->shortcuts_enabled == 1)
+                @if ($amsSettings->shortcuts_enabled == 1)
                 accesskey: 'n'
                 @endif
             }
@@ -1839,7 +1839,7 @@
             attributes: {
                 title: '{{ trans('general.create') }}',
                 class: 'btn-warning',
-                @if ($snipeSettings->shortcuts_enabled == 1)
+                @if ($amsSettings->shortcuts_enabled == 1)
                 accesskey: 'n'
                 @endif
             },
@@ -1874,7 +1874,7 @@
             attributes: {
                 class: 'btn-warning',
                 title: '{{ trans('general.create') }}',
-                @if ($snipeSettings->shortcuts_enabled == 1)
+                @if ($amsSettings->shortcuts_enabled == 1)
                 accesskey: 'n'
                 @endif
             }
@@ -1896,7 +1896,7 @@
             attributes: {
                 class: 'btn-warning',
                 title: '{{ trans('general.create') }}',
-                @if ($snipeSettings->shortcuts_enabled == 1)
+                @if ($amsSettings->shortcuts_enabled == 1)
                 accesskey: 'n'
                 @endif
             }
@@ -1918,7 +1918,7 @@
             attributes: {
                 title: '{{ trans('general.create') }}',
                 class: 'btn-warning',
-                @if ($snipeSettings->shortcuts_enabled == 1)
+                @if ($amsSettings->shortcuts_enabled == 1)
                 accesskey: 'n'
                 @endif
             }
@@ -1976,7 +1976,7 @@
             attributes: {
                 class: 'btn-warning',
                 title: '{{ trans('general.create') }}',
-                @if ($snipeSettings->shortcuts_enabled == 1)
+                @if ($amsSettings->shortcuts_enabled == 1)
                 accesskey: 'n'
                 @endif
             }
@@ -2009,7 +2009,7 @@
             attributes: {
                 class: 'btn-warning',
                 title: '{{ trans('general.create') }}',
-                @if ($snipeSettings->shortcuts_enabled == 1)
+                @if ($amsSettings->shortcuts_enabled == 1)
                 accesskey: 'n'
                 @endif
             }
@@ -2053,7 +2053,7 @@
             attributes: {
                 class: 'btn-warning',
                 title: '{{ trans('general.create') }}',
-                @if ($snipeSettings->shortcuts_enabled == 1)
+                @if ($amsSettings->shortcuts_enabled == 1)
                 accesskey: 'n'
                 @endif
             }
@@ -2073,7 +2073,7 @@
             attributes: {
                 class: 'btn-warning',
                 title: '{{ trans('general.create') }}',
-                @if ($snipeSettings->shortcuts_enabled == 1)
+                @if ($amsSettings->shortcuts_enabled == 1)
                 accesskey: 'n'
                 @endif
             }
@@ -2094,7 +2094,7 @@
             attributes: {
                 class: 'btn-warning',
                 title: '{{ trans('general.create') }}',
-                @if ($snipeSettings->shortcuts_enabled == 1)
+                @if ($amsSettings->shortcuts_enabled == 1)
                 accesskey: 'n'
                 @endif
             }
@@ -2114,7 +2114,7 @@
             attributes: {
                 class: 'btn-warning',
                 title: '{{ trans('general.create') }}',
-                @if ($snipeSettings->shortcuts_enabled == 1)
+                @if ($amsSettings->shortcuts_enabled == 1)
                 accesskey: 'n'
                 @endif
             }
@@ -2168,7 +2168,7 @@
             attributes: {
                 class: 'btn-warning',
                 title: '{{ trans('general.create') }}',
-                @if ($snipeSettings->shortcuts_enabled == 1)
+                @if ($amsSettings->shortcuts_enabled == 1)
                 accesskey: 'n'
                 @endif
             }
@@ -2212,7 +2212,7 @@
             attributes: {
                 class: 'btn-warning',
                 title: '{{ trans('general.create') }}',
-                @if ($snipeSettings->shortcuts_enabled == 1)
+                @if ($amsSettings->shortcuts_enabled == 1)
                 accesskey: 'n'
                 @endif
             },
@@ -2245,7 +2245,7 @@
             attributes: {
                 class: 'btn-warning',
                 title: '{{ trans('general.create') }}',
-                @if ($snipeSettings->shortcuts_enabled == 1)
+                @if ($amsSettings->shortcuts_enabled == 1)
                 accesskey: 'n'
                 @endif
             }
@@ -2265,7 +2265,7 @@
             attributes: {
                 class: 'btn-warning',
                 title: '{{ trans('general.create') }}',
-                @if ($snipeSettings->shortcuts_enabled == 1)
+                @if ($amsSettings->shortcuts_enabled == 1)
                 accesskey: 'n'
                 @endif
             }
@@ -2285,7 +2285,7 @@
             attributes: {
                 class: 'btn-warning',
                 title: '{{ trans('general.create') }}',
-                @if ($snipeSettings->shortcuts_enabled == 1)
+                @if ($amsSettings->shortcuts_enabled == 1)
                 accesskey: 'n'
                 @endif
             }
@@ -2305,7 +2305,7 @@
             attributes: {
                 class: 'btn-warning',
                 title: '{{ trans('general.create') }}',
-                @if ($snipeSettings->shortcuts_enabled == 1)
+                @if ($amsSettings->shortcuts_enabled == 1)
                 accesskey: 'n'
                 @endif
             }
@@ -2325,7 +2325,7 @@
             attributes: {
                 class: 'btn-warning',
                 title: '{{ trans('button.add_maintenance') }}',
-                @if ($snipeSettings->shortcuts_enabled == 1)
+                @if ($amsSettings->shortcuts_enabled == 1)
                 accesskey: 'n'
                 @endif
             }
@@ -2383,7 +2383,7 @@
             attributes: {
                 class: 'btn-warning',
                 title: '{{ trans('general.create') }}',
-                @if ($snipeSettings->shortcuts_enabled == 1)
+                @if ($amsSettings->shortcuts_enabled == 1)
                 accesskey: 'n'
                 @endif
             }
@@ -2403,7 +2403,7 @@
             attributes: {
                 class: 'btn-warning',
                 title: '{{ trans('general.create') }}',
-                @if ($snipeSettings->shortcuts_enabled == 1)
+                @if ($amsSettings->shortcuts_enabled == 1)
                 accesskey: 'n'
                 @endif
             }
@@ -2423,7 +2423,7 @@
             attributes: {
                 class: 'btn-warning',
                 title: '{{ trans('general.create') }}',
-                @if ($snipeSettings->shortcuts_enabled == 1)
+                @if ($amsSettings->shortcuts_enabled == 1)
                 accesskey: 'n'
                 @endif
             }
@@ -2481,7 +2481,7 @@
             attributes: {
                 class: 'btn-info',
                 title: '{{ trans('general.create') }}',
-                @if ($snipeSettings->shortcuts_enabled == 1)
+                @if ($amsSettings->shortcuts_enabled == 1)
                 accesskey: 'n'
                 @endif
             }
@@ -2502,7 +2502,7 @@
             attributes: {
                 class: 'btn-warning',
                 title: '{{ trans('general.create') }}',
-                @if ($snipeSettings->shortcuts_enabled == 1)
+                @if ($amsSettings->shortcuts_enabled == 1)
                 accesskey: 'n'
                 @endif
             },
@@ -2552,7 +2552,7 @@
 
 
     function dateRowCheckStyle(value) {
-        if ((value.days_to_next_audit) && (value.days_to_next_audit < {{ $snipeSettings->audit_warning_days ?: 0 }})) {
+        if ((value.days_to_next_audit) && (value.days_to_next_audit < {{ $amsSettings->audit_warning_days ?: 0 }})) {
             return { classes : "danger" }
         }
         return {};
@@ -2583,7 +2583,7 @@
         }
     }
 
-    $('.snipe-table').on('post-body.bs.table', function () {
+    $('.ams-table').on('post-body.bs.table', function () {
         var countId = $(this).data('selected-count-id');
         if (!countId) return;
         var $form = $($(this).data('bulk-form-id'));
@@ -2899,7 +2899,7 @@
     // sort, filter, search). Re-apply the action-dependent styling
     // after every body render so the visual state survives those
     // interactions.
-    $('.snipe-table').on('post-body.bs.table', function () {
+    $('.ams-table').on('post-body.bs.table', function () {
         var $table = $(this);
         var formId = $table.data('bulk-form-id');
         if (!formId) return;
@@ -2920,7 +2920,7 @@
         var formEl = $select.closest('form')[0];
         if (!formEl) return;
 
-        var $table = $('.snipe-table').filter(function () {
+        var $table = $('.ams-table').filter(function () {
             var formId = $(this).data('bulk-form-id');
             return formId && $(formId)[0] === formEl;
         });
@@ -2935,7 +2935,7 @@
         }
     });
     // Restore previously selected rows when navigating between pages.
-    $('.snipe-table').on('post-body.bs.table', function () {
+    $('.ams-table').on('post-body.bs.table', function () {
         var $table = $(this);
         var $form = $($table.data('bulk-form-id'));
         if (!$form.length) return;
@@ -2971,7 +2971,7 @@
     });
 
     // These methods dynamically add/remove hidden input values in the bulk actions form
-    $('.snipe-table').on('check.bs.table .btSelectItem', function (row, $element) {
+    $('.ams-table').on('check.bs.table .btSelectItem', function (row, $element) {
         var buttonName =  $(this).data('bulk-button-id');
         var tableId =  $(this).data('id-table');
 
@@ -3016,7 +3016,7 @@
         reapplyAutoUncheckForTable(this);
     });
 
-    $('.snipe-table').on('check-all.bs.table', function (event, rowsAfter) {
+    $('.ams-table').on('check-all.bs.table', function (event, rowsAfter) {
 
         var buttonName =  $(this).data('bulk-button-id');
         var tableId =  $(this).data('id-table');
@@ -3050,7 +3050,7 @@
     });
 
 
-    $('.snipe-table').on('uncheck.bs.table .btSelectItem', function (row, $element) {
+    $('.ams-table').on('uncheck.bs.table .btSelectItem', function (row, $element) {
         var tableId =  $(this).data('id-table');
         $( "#" + tableId + "_checkbox_" + $element.id).remove();
         updateSelectedCount(this);
@@ -3076,7 +3076,7 @@
 
 
     // Handle whether the edit button should be disabled
-    $('.snipe-table').on('uncheck.bs.table', function () {
+    $('.ams-table').on('uncheck.bs.table', function () {
         // Short-circuit while a batch auto-uncheck/re-check pass is
         // mid-flight. Same reason as the sibling check/uncheck
         // handlers above: our own programmatic uncheck calls bubble
@@ -3096,7 +3096,7 @@
         refreshDynamicBulkActions(this);
     });
 
-    $('.snipe-table').on('uncheck-all.bs.table', function (event, rowsAfter, rowsBefore) {
+    $('.ams-table').on('uncheck-all.bs.table', function (event, rowsAfter, rowsBefore) {
 
         // Uncheck-all is an explicit "clear everything" from the user,
         // so the auto-uncheck tracking resets too. Otherwise a prior
@@ -3116,8 +3116,8 @@
         refreshDynamicBulkActions(this);
     });
 
-    // Initialize sort-order for bulk actions (label-generation) for snipe-tables
-    $('.snipe-table').each(function (i, table) {
+    // Initialize sort-order for bulk actions (label-generation) for ams-tables
+    $('.ams-table').each(function (i, table) {
         table_cookie_segment = $(table).data('cookie-id-table');
         sort = '';
         order = '';
@@ -3142,7 +3142,7 @@
     });
 
     // If sort order changes, update the sort-order for bulk-actions (for label-generation)
-    $('.snipe-table').on('sort.bs.table', function (event, name, order) {
+    $('.ams-table').on('sort.bs.table', function (event, name, order) {
        domnode = $($(this).data('bulk-form-id')).get(0);
        // make safe in case there isn't a bulk-form-id, or it's not found, or has no 'sort' element
        if ( domnode && domnode.elements && domnode.elements.sort ) {
@@ -3438,7 +3438,7 @@
             // Plus-minus button opens the shared adjust-quantity modal.
             // Only rendered when the row's transformer set
             // available_actions.adjust_quantity (accessories, consumables,
-            // components). The click handler in snipeit.js reads the
+            // components). The click handler in ams.js reads the
             // data-* attrs and shows blade/modals/adjust-quantity.
             // Archived components keep the button rendered but
             // disabled so admins see the control is unavailable
@@ -3663,7 +3663,7 @@
         // them there). A second $('<div/>').text().html() escape
         // would double-escape.
         var altName = row.requestable.name || '';
-        return '<a href="' + value + '" data-toggle="lightbox" data-type="image"><img src="' + value + '" style="max-height: {{ $snipeSettings->thumbnail_max_h }}px; width: auto;" class="img-responsive" alt="' + altName + '"></a>';
+        return '<a href="' + value + '" data-toggle="lightbox" data-type="image"><img src="' + value + '" style="max-height: {{ $amsSettings->thumbnail_max_h }}px; width: auto;" class="img-responsive" alt="' + altName + '"></a>';
     }
 
     function requestableNameFormatter(value, row) {
@@ -3679,7 +3679,7 @@
         // Sourced from the transformer via IconHelper so the icon
         // stays consistent with the rest of the app's per-type
         // iconography. Sits INSIDE the anchor to match how the
-        // rest of Snipe-IT renders icon+text links.
+        // rest of AMS renders icon+text links.
         var icon = row.requestable.icon
             ? '<i class="' + row.requestable.icon + ' fa-fw" aria-hidden="true" title="' + (row.requestable.type || '') + '"></i> '
             : '';
@@ -3922,7 +3922,7 @@
         }
 
         // Replenish button opens the shared adjust-quantity modal
-        // (via the .adjust-quantity class + snipeit.js handler) so
+        // (via the .adjust-quantity class + ams.js handler) so
         // an admin can top up stock straight from the request queue
         // instead of hopping to the item's own page. Only rendered
         // for qty-tracked types with update permission - the
@@ -4266,7 +4266,7 @@
             // optional reservation dates that landed with the
             // start_date / end_date columns on checkout_requests).
             // data-active-tab is a defensive belt with the closest
-            // .tab-pane walk in snipeit.js: bs-tables re-renders rows
+            // .tab-pane walk in ams.js: bs-tables re-renders rows
             // into detached DOM during redraws, and the explicit attr
             // survives that where the DOM-tree walk would fall short.
             // Name / asset_tag are already e()'d by the transformer,
@@ -4528,7 +4528,7 @@
     // inside the formatter doesn't work either. See issue #19595.
     function customFieldsCellStyle() {
         return {
-            classes: 'snipeit-custom-field-cell',
+            classes: 'ams-custom-field-cell',
         };
     }
 
@@ -4544,7 +4544,7 @@
         if (!$table || !$table.length) {
             return;
         }
-        $table.find('td.snipeit-custom-field-cell').each(function () {
+        $table.find('td.ams-custom-field-cell').each(function () {
             this.setAttribute('data-tableexport-cellformat', '');
             this.setAttribute('data-tableexport-xlsxformatid', '49');
         });
@@ -4618,8 +4618,8 @@
 
 
                 // Check if it's a custom field
-                if (index.startsWith('_snipeit_')) {
-                    pretty_index = index.replace("_snipeit_", "Custom:_");
+                if (index.startsWith('_ams_') || index.startsWith('_snipeit_')) {
+                    pretty_index = index.replace(/^_(ams|snipeit)_/, "Custom:_");
                 } else {
                     pretty_index = index;
                 }
@@ -4926,7 +4926,7 @@
 
     function auditImageFormatter(value, row) {
         if ((row) && (row.file) && (row.file.url)) {
-            return '<a href="' + row.file.url + '" data-toggle="lightbox" data-type="image"><img src="' + row.file.url + '" style="max-height: {{ $snipeSettings->thumbnail_max_h }}px; width: auto;" class="img-responsive" alt=""></a>'
+            return '<a href="' + row.file.url + '" data-toggle="lightbox" data-type="image"><img src="' + row.file.url + '" style="max-height: {{ $amsSettings->thumbnail_max_h }}px; width: auto;" class="img-responsive" alt=""></a>'
         }
     }
 
@@ -4945,7 +4945,7 @@
             else if ((row) && (row.model)) {
                 var altName = row.model.name;
            }
-            return '<a href="' + value + '" data-toggle="lightbox" data-type="image"><img src="' + value + '" style="max-height: {{ $snipeSettings->thumbnail_max_h }}px; width: auto;" class="img-responsive" alt="' + altName + '"></a>';
+            return '<a href="' + value + '" data-toggle="lightbox" data-type="image"><img src="' + value + '" style="max-height: {{ $amsSettings->thumbnail_max_h }}px; width: auto;" class="img-responsive" alt="' + altName + '"></a>';
         }
     }
 
@@ -5003,9 +5003,9 @@
         if ((row) && (row.url) && (row.inlineable)) {
 
             if (row.mediatype == 'image') {
-                return '<a href="' + row.url + '?inline=true" data-toggle="lightbox" data-type="image"><img src="' + row.url + '" style="max-height: {{ $snipeSettings->thumbnail_max_h }}px; width: auto;" class="img-responsive" alt=""></a>';
+                return '<a href="' + row.url + '?inline=true" data-toggle="lightbox" data-type="image"><img src="' + row.url + '" style="max-height: {{ $amsSettings->thumbnail_max_h }}px; width: auto;" class="img-responsive" alt=""></a>';
             } else if (row.mediatype == 'video') {
-                return '<a href="' + row.url + '?inline=true" data-toggle="lightbox" data-type="video"><video style="max-height: {{ $snipeSettings->thumbnail_max_h }}px; width: auto;" class="img-responsive"><source src="' + row.url + '?inline=true"></video></a>';
+                return '<a href="' + row.url + '?inline=true" data-toggle="lightbox" data-type="video"><video style="max-height: {{ $amsSettings->thumbnail_max_h }}px; width: auto;" class="img-responsive"><source src="' + row.url + '?inline=true"></video></a>';
             } else if (row.mediatype == 'audio') {
                 return '<audio controls><source src="' + row.url + '?inline=true" type="audio/mp3">Your browser does not support the audio element.</audio>';
             }
@@ -5230,7 +5230,7 @@
 
     function labelRadioFormatter(value, row, index, field) {
         if (row) {
-            return row.name == '{{ str_replace("\\", "\\\\", $snipeSettings->label2_template) }}';
+            return row.name == '{{ str_replace("\\", "\\\\", $amsSettings->label2_template) }}';
         }
     }
 
@@ -5244,7 +5244,7 @@
         if(!number) { // in a JavaScript context, meaning, if it's null or zero or unset
             return 0.0;
         }
-        if ("{{$snipeSettings->digit_separator}}" == "1.234,56") {
+        if ("{{$amsSettings->digit_separator}}" == "1.234,56") {
             // yank periods, change commas to periods
             periodless = number.toString().replace(/\./g,"");
             decimalfixed = periodless.replace(/,/g,".");
@@ -5283,7 +5283,7 @@
 
     function numberWithCommas(value) {
         
-        if ((value) && ("{{$snipeSettings->digit_separator}}" == "1.234,56")){
+        if ((value) && ("{{$amsSettings->digit_separator}}" == "1.234,56")){
             var parts = value.toString().split(".");
              parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ".");
              return parts.join(",");
@@ -5297,7 +5297,7 @@
 
     function bindBulkEditSelectionHandler() {
         $('#bulkEdit').click(function () {
-            var selectedIds = $('.snipe-table').bootstrapTable('getSelections');
+            var selectedIds = $('.ams-table').bootstrapTable('getSelections');
             $.each(selectedIds, function(key,value) {
                 $( "#bulkForm" ).append($('<input type="hidden" name="ids[' + value.id + ']" value="' + value.id + '">' ));
             });
@@ -5345,10 +5345,10 @@
         // wenzhixin/bootstrap-table formatters. The measurement handlers
         // (post-body + shown.bs.tab) are registered at script parse time
         // below, outside this ready wrapper, so they're active before
-        // snipeit.js's URL-hash-driven .tab('show') fires. This tooltip
+        // ams.js's URL-hash-driven .tab('show') fires. This tooltip
         // hook can stay in the ready wrapper because it doesn't depend on
         // handler-timing.
-        $(document).on('post-body.bs.table', '.snipe-table', function () {
+        $(document).on('post-body.bs.table', '.ams-table', function () {
             $('[data-tooltip="true"]').tooltip({
                 container: 'body'
             });
@@ -5360,8 +5360,8 @@
     //
     // Both function definitions AND both delegated handlers below are
     // deliberately at script parse time (outside the $(function () { })
-    // wrapper). Reason: snipeit.js's URL-hash-to-tab logic
-    // (assets/js/snipeit.js) calls .tab('show') from its own
+    // wrapper). Reason: ams.js's URL-hash-to-tab logic
+    // (assets/js/ams.js) calls .tab('show') from its own
     // document.ready, which fires 'shown.bs.tab' synchronously. If our
     // handler is registered inside a later document.ready callback, we
     // miss that first firing and the top-scrollbar's inner width stays at
@@ -5372,14 +5372,14 @@
     // document.ready callback runs anywhere.
     // -----------------------------------------------------------------
 
-    // Tables that carry a snipe-table--sticky-right-N or -left-N class
+    // Tables that carry a ams-table--sticky-right-N or -left-N class
     // pin those columns via position:sticky. Each pinned column needs a
     // right/left offset equal to the cumulative outerWidth of the
     // pinned columns outside it, otherwise they all stack at the edge.
     // The offsets are per-column and can change on column-toggle and
     // window resize, so recompute after every render + resize.
     function updateStickyColumnOffsets(root) {
-        var $targets = root ? $(root).filter('.snipe-table') : $('.snipe-table');
+        var $targets = root ? $(root).filter('.ams-table') : $('.ams-table');
         $targets.each(function () {
             var el = this;
             var $t = $(this);
@@ -5387,7 +5387,7 @@
             var $ths = $t.find('> thead > tr').first().children('th');
             var count = $ths.length;
 
-            var mR = /\bsnipe-table--sticky-right-(\d+)\b/.exec(cls);
+            var mR = /\bams-table--sticky-right-(\d+)\b/.exec(cls);
             if (mR) {
                 var nR = Math.min(parseInt(mR[1], 10), count);
                 var offR = 0;
@@ -5397,7 +5397,7 @@
                 }
             }
 
-            var mL = /\bsnipe-table--sticky-left-(\d+)\b/.exec(cls);
+            var mL = /\bams-table--sticky-left-(\d+)\b/.exec(cls);
             if (mL) {
                 var nL = Math.min(parseInt(mL[1], 10), count);
                 var offL = 0;
@@ -5417,12 +5417,12 @@
     // table actually overflows horizontally, so tables that fit in their
     // container get no extra chrome.
     function updateTopScrollbar(root) {
-        var $targets = root ? $(root).filter('.snipe-table') : $('.snipe-table');
+        var $targets = root ? $(root).filter('.ams-table') : $('.ams-table');
         // Track which outer .bootstrap-table wrappers have already been
         // processed this pass. Bootstrap-table's fixed-columns extension
         // (and some other add-ons) clone the table into extra inner
         // wrappers inside a single .bootstrap-table container. Iterating
-        // .snipe-table naively then produced one top scrollbar per clone
+        // .ams-table naively then produced one top scrollbar per clone
         // stacked above the same table, and none of them tracked the
         // primary .fixed-table-body's actual scroll width — visible on
         // /hardware and /locations as two mis-sized top scrollbars.
@@ -5448,7 +5448,7 @@
             var $primaryBody = $primaryContainer.find('.fixed-table-body').first();
             if (! $primaryBody.length) return;
             var primaryBody = $primaryBody[0];
-            var $primaryTable = $primaryBody.find('table.snipe-table').first();
+            var $primaryTable = $primaryBody.find('table.ams-table').first();
             if (! $primaryTable.length) return;
             var primaryTable = $primaryTable[0];
 
@@ -5459,13 +5459,13 @@
             // page scrolls (sticky broken by the container's
             // overflow: hidden) and would double-render with the new
             // one on wide tables.
-            $primaryContainer.children('.snipe-top-scrollbar').remove();
+            $primaryContainer.children('.ams-top-scrollbar').remove();
 
             // Fixed-height tables (data-height, e.g. dashboard widgets)
             // already show their bottom scrollbar within the box they
             // live in, so the top scrollbar adds noise without benefit.
             if ($(tbl).is('[data-height]')) {
-                $btWrapper.children('.snipe-top-scrollbar').remove();
+                $btWrapper.children('.ams-top-scrollbar').remove();
                 return;
             }
 
@@ -5484,7 +5484,7 @@
             // to the outer page scroll and stay pinned at viewport top
             // when the user scrolls past the natural table position
             // (#19484 follow-up: bleed-through above sticky-clone thead).
-            var $topScroll = $btWrapper.children('.snipe-top-scrollbar');
+            var $topScroll = $btWrapper.children('.ams-top-scrollbar');
 
             // Sort re-renders can measure momentarily-wrong widths while
             // bootstrap-table is settling the sticky-header clone and
@@ -5501,7 +5501,7 @@
             }
 
             if (! $topScroll.length) {
-                $topScroll = $('<div class="snipe-top-scrollbar" aria-hidden="true"><div class="snipe-top-scrollbar-inner"></div></div>');
+                $topScroll = $('<div class="ams-top-scrollbar" aria-hidden="true"><div class="ams-top-scrollbar-inner"></div></div>');
                 $primaryContainer.before($topScroll);
             } else {
                 $topScroll.show();
@@ -5514,20 +5514,20 @@
             // we may have attached before; .on() reattaches.
             var top = $topScroll[0];
             var syncing = false;
-            $topScroll.off('scroll.snipeScrollSync').on('scroll.snipeScrollSync', function () {
+            $topScroll.off('scroll.amsScrollSync').on('scroll.amsScrollSync', function () {
                 if (syncing) return;
                 syncing = true;
                 primaryBody.scrollLeft = top.scrollLeft;
                 syncing = false;
             });
-            $primaryBody.off('scroll.snipeScrollSync').on('scroll.snipeScrollSync', function () {
+            $primaryBody.off('scroll.amsScrollSync').on('scroll.amsScrollSync', function () {
                 if (syncing) return;
                 syncing = true;
                 top.scrollLeft = primaryBody.scrollLeft;
                 syncing = false;
             });
 
-            $topScroll.children('.snipe-top-scrollbar-inner').css('width', primaryTable.scrollWidth + 'px');
+            $topScroll.children('.ams-top-scrollbar-inner').css('width', primaryTable.scrollWidth + 'px');
 
             // Re-evaluate pinning immediately so a table that was
             // scrolled past before this render (e.g. the user sorted
@@ -5594,7 +5594,7 @@
         var raf = window.requestAnimationFrame || function (cb) { return window.setTimeout(cb, 16); };
         raf(function () {
             pinRafPending = false;
-            $('.snipe-top-scrollbar').each(function () {
+            $('.ams-top-scrollbar').each(function () {
                 var $ts = $(this);
                 var $btWrap = $ts.parent('.bootstrap-table');
                 if (! $btWrap.length) return;
@@ -5603,7 +5603,7 @@
             });
         });
     }
-    $(window).on('scroll.snipeTopScrollbarPin resize.snipeTopScrollbarPin', schedulePinRecompute);
+    $(window).on('scroll.amsTopScrollbarPin resize.amsTopScrollbarPin', schedulePinRecompute);
 
     // Helper: run the given callback after enough layout has settled that
     // clientWidth / scrollWidth reads on newly-visible tables are stable.
@@ -5613,7 +5613,7 @@
     // against both:
     //   - browsers where RAF fires before the paint that finalizes layout
     //     of a just-un-hidden pane, and
-    //   - the resetView path in snipeit.js that runs on the same tick as
+    //   - the resetView path in ams.js that runs on the same tick as
     //     shown.bs.tab and adjusts column widths after us.
     function deferAfterLayout(fn) {
         var raf = window.requestAnimationFrame || function (cb) { return window.setTimeout(cb, 0); };
@@ -5628,13 +5628,13 @@
     // A page remembered from another view can be past the end of this result.
     // bootstrap-table clamps pageNumber to 1 but keeps the empty response, so
     // fetch page 1 once.
-    $(document).on('load-success.bs.table', '.snipe-table', function (e, res) {
+    $(document).on('load-success.bs.table', '.ams-table', function (e, res) {
         var instance = $(this).data('bootstrap.table');
-        if (instance && res && res.total > 0 && Array.isArray(res.rows) && res.rows.length === 0 && !instance.snipeRefetchedEmptyPage) {
-            instance.snipeRefetchedEmptyPage = true;
+        if (instance && res && res.total > 0 && Array.isArray(res.rows) && res.rows.length === 0 && !instance.amsRefetchedEmptyPage) {
+            instance.amsRefetchedEmptyPage = true;
             instance.updatePagination();
         } else if (instance) {
-            instance.snipeRefetchedEmptyPage = false;
+            instance.amsRefetchedEmptyPage = false;
         }
     });
 
@@ -5648,7 +5648,7 @@
     // though the table actually overflows once layout settles. The
     // delayed re-check catches that transient state without needing
     // a full-blown ResizeObserver (#19484).
-    $(document).on('post-body.bs.table', '.snipe-table', function () {
+    $(document).on('post-body.bs.table', '.ams-table', function () {
         var tbl = this;
         deferAfterLayout(function () {
             updateStickyColumnOffsets(tbl);
@@ -5663,11 +5663,11 @@
     // .tab-pane elements with display:none, so any bootstrap-table that was
     // rendered inside a hidden tab measured its container width as 0 at
     // post-body time. shown.bs.tab fires on the tab trigger after the pane
-    // has been made visible; a zero-arg call re-measures all snipe-tables
+    // has been made visible; a zero-arg call re-measures all ams-tables
     // on the page.
     //
     // Also listen for reset-view.bs.table, which bootstrap-table fires
-    // when snipeit.js calls `.bootstrapTable('resetView')` from its own
+    // when ams.js calls `.bootstrapTable('resetView')` from its own
     // shown.bs.tab handler (that path recomputes column widths after us
     // and can leave scrollWidth stale if we measured on the same tick).
     $(document).on('shown.bs.tab', function () {
@@ -5677,7 +5677,7 @@
         });
     });
 
-    $(document).on('reset-view.bs.table', '.snipe-table', function () {
+    $(document).on('reset-view.bs.table', '.ams-table', function () {
         var tbl = this;
         deferAfterLayout(function () {
             updateStickyColumnOffsets(tbl);

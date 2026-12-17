@@ -75,7 +75,7 @@ class LevelioClient
 
     /**
      * List every group in the Level.io tenant. Used by the adapter's
-     * fetchGroups() so admins can map Level groups to Snipe-IT
+     * fetchGroups() so admins can map Level groups to AMS
      * companies. Level.io's groups endpoint uses the same cursor
      * pagination style as devices.
      *

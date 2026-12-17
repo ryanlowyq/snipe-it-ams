@@ -42,7 +42,7 @@ use function Laravel\Prompts\warning;
 
 class BulkDelete extends Command
 {
-    protected $signature = 'snipeit:checkin-delete-items';
+    protected $signature = 'ams:checkin-delete-items';
 
     protected $description = 'Interactively check in and/or delete items by company and type';
 
@@ -308,7 +308,7 @@ class BulkDelete extends Command
         if ($doBackup && ! $dryRun) {
             $backupFilename = 'backup-before-bulk-delete-cli-'.now()->format('Y-m-d-H-i-s');
             info("Running backup ({$backupFilename}.zip)...");
-            $result = $this->callSilently('snipeit:backup', ['--filename' => $backupFilename]);
+            $result = $this->callSilently('ams:backup', ['--filename' => $backupFilename]);
             if ($result === 0) {
                 info("Backup completed: {$backupFilename}.zip");
             } else {
@@ -1065,8 +1065,8 @@ class BulkDelete extends Command
                     // Avatar values can be absolute OAuth URLs (Google /
                     // Microsoft / Gravatar), which do not point at anything
                     // on this disk.
-                    if ($user->avatar && !$user->isAvatarExternal()) {
-                        $this->deleteStorageFile('public', FileStorage::Avatars->publicPath() . basename($user->avatar));
+                    if ($user->avatar && ! $user->isAvatarExternal()) {
+                        $this->deleteStorageFile('public', FileStorage::Avatars->publicPath().basename($user->avatar));
                     }
                     $acceptancesToDelete->each(fn (CheckoutAcceptance $ca) => $this->deleteAcceptanceFiles($ca));
                     foreach ($actionLogPaths as $path) {

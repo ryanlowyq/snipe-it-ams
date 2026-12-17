@@ -3,8 +3,8 @@
 namespace App\Mcp\Tools;
 
 use App\Enums\McpScope;
+use App\Mcp\Traits\AmsMcpTool;
 use App\Mcp\Traits\ResolvesForeignKeyByName;
-use App\Mcp\Traits\SnipeMcpTool;
 use App\Models\Accessory;
 use App\Models\Category;
 use App\Models\Company;
@@ -25,11 +25,11 @@ use Laravel\Mcp\Server\Tool;
 
 #[Name('create_accessory')]
 #[Title('Create Accessory')]
-#[Description('Create a new Snipe-IT accessory')]
+#[Description('Create a new AMS accessory')]
 class CreateAccessoryTool extends Tool
 {
+    use AmsMcpTool;
     use ResolvesForeignKeyByName;
-    use SnipeMcpTool;
 
     /**
      * @var list<array{0: string, 1: string, 2: class-string<\Illuminate\Database\Eloquent\Model>}>

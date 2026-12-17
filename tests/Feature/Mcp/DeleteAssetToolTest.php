@@ -3,7 +3,7 @@
 namespace Tests\Feature\Mcp;
 
 use App\Events\CheckoutableCheckedIn;
-use App\Mcp\Servers\SnipeMCPServer;
+use App\Mcp\Servers\AmsMCPServer;
 use App\Mcp\Tools\DeleteAssetTool;
 use App\Models\Asset;
 use App\Models\User;
@@ -237,7 +237,7 @@ class DeleteAssetToolTest extends TestCase
         config(['app.debug' => false]);
         $asset = Asset::factory()->create();
 
-        $response = SnipeMCPServer::tool(DeleteAssetTool::class, [
+        $response = AmsMCPServer::tool(DeleteAssetTool::class, [
             'model_name' => 'Unknown Bulk Delete Model',
             'dry_run' => false,
             'confirm_count' => 1,

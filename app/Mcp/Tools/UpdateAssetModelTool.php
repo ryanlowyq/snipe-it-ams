@@ -3,8 +3,8 @@
 namespace App\Mcp\Tools;
 
 use App\Enums\McpScope;
+use App\Mcp\Traits\AmsMcpTool;
 use App\Mcp\Traits\ResolvesForeignKeyByName;
-use App\Mcp\Traits\SnipeMcpTool;
 use App\Models\AssetModel;
 use App\Models\Category;
 use App\Models\Depreciation;
@@ -24,12 +24,12 @@ use Laravel\Mcp\Server\Tools\Annotations\IsIdempotent;
 
 #[Name('update_asset_model')]
 #[Title('Update Asset Model')]
-#[Description('Update fields on a Snipe-IT asset model identified by numeric ID or name')]
+#[Description('Update fields on a AMS asset model identified by numeric ID or name')]
 #[IsIdempotent]
 class UpdateAssetModelTool extends Tool
 {
+    use AmsMcpTool;
     use ResolvesForeignKeyByName;
-    use SnipeMcpTool;
 
     /**
      * @var list<array{0: string, 1: string, 2: class-string<\Illuminate\Database\Eloquent\Model>}>

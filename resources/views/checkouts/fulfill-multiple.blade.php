@@ -14,7 +14,7 @@
 
                 {{-- Check-all toggle. Uses the shared
                      data-toggle="check-all" handler from
-                     snipeit.js which walks the closest form and
+                     ams.js which walks the closest form and
                      toggles every non-disabled checkbox. Sits in
                      the col-md-3 label slot so it lines up with
                      each row's checkbox below. Wrapped in a

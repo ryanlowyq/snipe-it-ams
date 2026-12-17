@@ -2,21 +2,21 @@
 
 namespace App\Presenters;
 
+use App\Models\AmsModel;
 use App\Models\Asset;
 use App\Models\Setting;
-use App\Models\SnipeModel;
 
 abstract class Presenter
 {
     /**
-     * @var SnipeModel
+     * @var AmsModel
      */
     protected $model;
 
     /**
      * Presenter constructor.
      */
-    public function __construct(SnipeModel $model)
+    public function __construct(AmsModel $model)
     {
         $this->model = $model;
     }

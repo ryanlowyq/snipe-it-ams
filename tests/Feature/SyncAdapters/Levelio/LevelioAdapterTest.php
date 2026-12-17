@@ -208,7 +208,7 @@ class LevelioAdapterTest extends TestCase
         // include_cpus / include_memory / include_disks /
         // include_security turned on. Verifies the adapter's hardware
         // extras pull from the expected spots so admins mapping them
-        // to Snipe-IT custom fields see populated values rather than
+        // to AMS custom fields see populated values rather than
         // null.
         $adapter = $this->configuredLevelio();
 

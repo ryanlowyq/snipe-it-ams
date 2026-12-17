@@ -143,7 +143,7 @@ class OneViewAdapterTest extends TestCase
         $this->assertSame(131072, $extra['oneview_memory_mb'], 'positive memory must survive.');
     }
 
-    public function test_empty_asset_tag_becomes_null_so_snipe_it_auto_generates(): void
+    public function test_empty_asset_tag_becomes_null_so_ams_auto_generates(): void
     {
         $adapter = $this->configuredAdapter();
 
@@ -230,7 +230,7 @@ class OneViewAdapterTest extends TestCase
     {
         $instance = SyncAdapterInstance::where('slug', 'oneview')->firstOrFail();
         SyncAdapterConfig::put($instance->id, 'url', 'https://oneview.example.com');
-        SyncAdapterConfig::put($instance->id, 'username', 'snipe-reader');
+        SyncAdapterConfig::put($instance->id, 'username', 'ams-reader');
         SyncAdapterConfig::put($instance->id, 'password', Crypt::encrypt('fake-password'));
 
         return new OneViewAdapter($instance->fresh());

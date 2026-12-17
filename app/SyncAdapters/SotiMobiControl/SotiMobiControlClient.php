@@ -15,7 +15,7 @@ use Illuminate\Support\Facades\Http;
  * Auth: OAuth 2.0 Resource Owner Password Credentials grant. The SOTI
  * server admin registers an API client with `MCAdmin.exe APIClientAdd`
  * on the MobiControl server (Windows admin tool, not a web-UI
- * self-service step), which mints a Client ID + Client Secret. Snipe-IT
+ * self-service step), which mints a Client ID + Client Secret. AMS
  * exchanges those plus a service-account username + password against
  * the tenant's `/token` endpoint for a short-lived access_token and
  * caches that token on this instance. The `/token` response includes

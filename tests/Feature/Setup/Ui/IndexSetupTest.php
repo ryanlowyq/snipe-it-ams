@@ -10,7 +10,8 @@ class IndexSetupTest extends TestCase
     public function test_page_renders()
     {
         $this->get(route('setup'))
-            ->assertOk();
+            ->assertOk()
+            ->assertSee(config('app.source_url'));
     }
 
     public function test_page_redirects_if_no_records_found()
@@ -70,7 +71,7 @@ class IndexSetupTest extends TestCase
 
         $this->post(route('setup.user.save'),
             [
-                'site_name' => 'Snipe-IT',
+                'site_name' => 'AMS',
                 'first_name' => 'First',
                 'last_name' => 'Admin',
                 'username' => 'AwesomeAdmin',

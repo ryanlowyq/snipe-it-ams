@@ -12,7 +12,7 @@ use Laravel\Mcp\Server\Prompts\Argument;
 #[Name('onboard_employee')]
 #[Title('Onboard Employee')]
 #[Description('Guide through creating a new employee account and assigning appropriate equipment and licenses')]
-class OnboardEmployeePrompt extends SnipePrompt
+class OnboardEmployeePrompt extends AmsPrompt
 {
     public function handle(Request $request): Response
     {

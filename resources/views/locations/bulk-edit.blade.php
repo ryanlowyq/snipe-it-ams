@@ -31,7 +31,7 @@
                          FMCS is on. See BulkLocationsController::buildUpdateArray
                          for the rationale (amplified blast radius vs.
                          single-location edit). --}}
-                    @if ($snipeSettings->full_multiple_companies_support == '1' && auth()->user()->isSuperUser())
+                    @if ($amsSettings->full_multiple_companies_support == '1' && auth()->user()->isSuperUser())
                         <x-input.company-select
                             :label="trans('general.company')"
                             name="company_id"
@@ -45,7 +45,7 @@
 
                     {{-- excludeIds keeps the selected locations out of
                          the parent picker so an operator can't attempt
-                         to set one of the batch as the new parent - see snipeit.js --}}
+                         to set one of the batch as the new parent - see ams.js --}}
                     <x-input.location-select
                         :label="trans('admin/locations/table.parent')"
                         name="parent_id"

@@ -412,7 +412,7 @@ return [
     'integration_settings' => 'Integration Settings',
     'integration_settings_help' => 'Configure webhook settings for this company.',
     'webhook_msg_note' => '웹훅을 통해 알림이 전송됩니다',
-    'webhook_test_msg' => '안녕하세요! :app과(와)의 Snipe-IT 통합이 정상적으로 작동 중인 것 같습니다!',
+    'webhook_test_msg' => '안녕하세요! :app과(와)의 AMS 통합이 정상적으로 작동 중인 것 같습니다!',
     'some_features_disabled' => '데모 모드: 설치 시 일부 기능은 사용할 수 없습니다.',
     'site_name' => '사이트 명',
     'state' => '주',

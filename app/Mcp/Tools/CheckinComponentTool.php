@@ -5,7 +5,7 @@ namespace App\Mcp\Tools;
 use App\Enums\ActionType;
 use App\Enums\McpScope;
 use App\Events\CheckoutableCheckedIn;
-use App\Mcp\Traits\SnipeMcpTool;
+use App\Mcp\Traits\AmsMcpTool;
 use App\Models\Asset;
 use App\Models\Component;
 use Carbon\Carbon;
@@ -22,10 +22,10 @@ use Laravel\Mcp\Server\Tool;
 
 #[Name('checkin_component')]
 #[Title('Checkin Component')]
-#[Description('Check in one or more units of a Snipe-IT component from an asset using the checkout record ID')]
+#[Description('Check in one or more units of a AMS component from an asset using the checkout record ID')]
 class CheckinComponentTool extends Tool
 {
-    use SnipeMcpTool;
+    use AmsMcpTool;
 
     public function handle(Request $request): ResponseFactory
     {

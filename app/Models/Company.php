@@ -29,9 +29,10 @@ use Watson\Validating\ValidatingTrait;
  * Model for Companies.
  *
  * @version v1.8
+ *
  * @mixin IdeHelperCompany
  */
-final class Company extends SnipeModel
+final class Company extends AmsModel
 {
     use CompanyableTrait;
     use HasFactory;
@@ -502,7 +503,7 @@ final class Company extends SnipeModel
             try {
                 // This is primarily for the gate:allows-check in location->isDeletable()
                 // Locations don't have a company_id so without this it isn't possible to delete locations with FullMultipleCompanySupport enabled
-                // because this function is called by SnipePermissionsPolicy->before()
+                // because this function is called by AmsPermissionsPolicy->before()
                 if (! self::tableHasCompanyColumn($company_table)) {
                     return true;
                 }
@@ -576,7 +577,7 @@ final class Company extends SnipeModel
             return $requestedIds;
         }
 
-        // CLI contexts (snipeit:import, scheduled tasks) run without an
+        // CLI contexts (ams:import, scheduled tasks) run without an
         // auth user.
         if (! Auth::hasUser() || auth()->user()->isSuperUser()) {
             return $requestedIds;
@@ -751,7 +752,7 @@ final class Company extends SnipeModel
         $companyIds = self::getCurrentUserCompanyIds();
 
         // Location scoping is opt-in even under FMCS: setting
-        // scope_locations_fmcs = 0 tells Snipe-IT that locations are meant
+        // scope_locations_fmcs = 0 tells AMS that locations are meant
         // to be shared across tenants. Without this short-circuit the
         // global scope still filters locations by the caller's pivot
         // memberships, which hides null-company locations from every

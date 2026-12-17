@@ -5,7 +5,7 @@ namespace App\Mcp\Tools;
 use App\Enums\McpScope;
 use App\Events\CheckoutableCheckedOut;
 use App\Http\Requests\AccessoryCheckoutRequest;
-use App\Mcp\Traits\SnipeMcpTool;
+use App\Mcp\Traits\AmsMcpTool;
 use App\Models\Accessory;
 use App\Models\AccessoryCheckout;
 use App\Models\Asset;
@@ -25,10 +25,10 @@ use Laravel\Mcp\Server\Tool;
 
 #[Name('checkout_accessory')]
 #[Title('Checkout Accessory')]
-#[Description('Check out a Snipe-IT accessory to a user, location, or asset')]
+#[Description('Check out a AMS accessory to a user, location, or asset')]
 class CheckoutAccessoryTool extends Tool
 {
-    use SnipeMcpTool;
+    use AmsMcpTool;
 
     public function handle(Request $request): ResponseFactory
     {

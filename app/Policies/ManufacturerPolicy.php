@@ -2,7 +2,7 @@
 
 namespace App\Policies;
 
-class ManufacturerPolicy extends SnipePermissionsPolicy
+class ManufacturerPolicy extends AmsPermissionsPolicy
 {
     protected function columnName()
     {

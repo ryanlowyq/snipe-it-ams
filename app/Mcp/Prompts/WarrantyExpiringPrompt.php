@@ -12,7 +12,7 @@ use Laravel\Mcp\Server\Prompts\Argument;
 #[Name('warranty_expiring')]
 #[Title('Warranty Expiring')]
 #[Description('List assets whose warranty expires within a given number of days')]
-class WarrantyExpiringPrompt extends SnipePrompt
+class WarrantyExpiringPrompt extends AmsPrompt
 {
     public function handle(Request $request): Response
     {

@@ -412,7 +412,7 @@ return [
     'integration_settings' => 'Integration Settings',
     'integration_settings_help' => 'Configure webhook settings for this company.',
     'webhook_msg_note' => 'Ett meddelande kommer att skickas via webhook',
-    'webhook_test_msg' => 'Snyggt! Det ser ut som din :app integrering med Snipe-IT fungerar!',
+    'webhook_test_msg' => 'Snyggt! Det ser ut som din :app integrering med AMS fungerar!',
     'some_features_disabled' => 'DEMO MODE: Vissa funktioner är inaktiverade för den här installationen.',
     'site_name' => 'Webbplatsnamn',
     'state' => 'Län',

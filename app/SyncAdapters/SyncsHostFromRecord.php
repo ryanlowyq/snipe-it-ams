@@ -107,7 +107,7 @@ trait SyncsHostFromRecord
      * or creates a fresh shell asset + identity row for first-sync
      * cases. Also handles the update-sync group-reassignment case
      * where a device moved to a different vendor group that maps to
-     * a different Snipe-IT company. Returns null when the record was
+     * a different AMS company. Returns null when the record was
      * intentionally skipped (no match + create-on-pull disabled).
      *
      * @param  array<string, string>  $mapping
@@ -125,7 +125,7 @@ trait SyncsHostFromRecord
         if ($asset !== null) {
             // Update-sync path: if the vendor moved this device to a
             // different group and the new group maps to a different
-            // Snipe-IT company, reassign. Same "vendor is
+            // AMS company, reassign. Same "vendor is
             // authoritative" model as native:asset_tag for tags.
             // Admins who want to preserve manual company assignments
             // turn off group scoping for this adapter or delete the
@@ -142,7 +142,7 @@ trait SyncsHostFromRecord
         // sync script. Their existing assets have a serial populated
         // but no asset_external_sources row for this adapter. When
         // the admin has turned on "adopt existing assets by serial",
-        // look up a matching Snipe-IT asset before creating a fresh
+        // look up a matching AMS asset before creating a fresh
         // shell. Establishes the identity link so subsequent syncs
         // treat this as an update, not a duplicate create.
         $adopted = self::adoptExistingAssetBySerial($record, $instance);
@@ -150,14 +150,14 @@ trait SyncsHostFromRecord
             return [$adopted, false];
         }
 
-        // Opt-out: when the admin has turned "Create new Snipe-IT
+        // Opt-out: when the admin has turned "Create new AMS
         // assets on sync" off, skip unmatched vendor records entirely
         // instead of creating a shell. Log at warning so admins can
-        // spot drift between vendor + Snipe-IT inventories.
+        // spot drift between vendor + AMS inventories.
         $adapter = $instance?->adapter();
-        if ($adapter instanceof SyncAdapter && ! $adapter->createsSnipeitAssetsOnPull()) {
+        if ($adapter instanceof SyncAdapter && ! $adapter->createsAmsAssetsOnPull()) {
             Log::channel('sync-adapters')->warning(sprintf(
-                '%s sync: skipped %s record %s (no existing Snipe-IT match and asset creation on pull is off)',
+                '%s sync: skipped %s record %s (no existing AMS match and asset creation on pull is off)',
                 $adapter->name(),
                 $record->sourceKey,
                 $record->sourceId,
@@ -208,7 +208,7 @@ trait SyncsHostFromRecord
     }
 
     /**
-     * Look up an existing Snipe-IT asset with a matching serial to
+     * Look up an existing AMS asset with a matching serial to
      * adopt into this adapter's external-sources link, when the
      * admin has turned on adopt_by_serial for this adapter instance.
      *
@@ -291,7 +291,7 @@ trait SyncsHostFromRecord
      * asset columns, external-source columns, custom fields, or skips
      * it, based on per-instance config. Fields directed 'push' or
      * 'skip' on this instance are excluded from the pull path so the
-     * vendor's value can't overwrite a Snipe-IT-authoritative field
+     * vendor's value can't overwrite a AMS-authoritative field
      * (asset_tag pushed to the vendor shouldn't get pulled back from
      * what the vendor reports). 'both' direction still pulls (naive
      * last-write-wins) so both sides converge on whichever side ran
@@ -699,7 +699,7 @@ trait SyncsHostFromRecord
     }
 
     /**
-     * Pick the Snipe-IT company id for a newly-created asset.
+     * Pick the AMS company id for a newly-created asset.
      * Precedence:
      *   1. Adapter's per-group company mapping (when adapter supports
      *      group scoping AND record has a vendorGroupId AND the group
@@ -709,7 +709,7 @@ trait SyncsHostFromRecord
      *
      * Group mappings let one adapter instance sync devices from a
      * multi-tenant vendor (Kandji, Fleet, Jamf) into per-customer
-     * Snipe-IT companies without needing one adapter instance per
+     * AMS companies without needing one adapter instance per
      * company. See SyncAdapter::groupMappings().
      */
     private static function resolveCompanyId(HostInventoryRecord $record, ?SyncAdapterInstance $instance): ?int
@@ -730,7 +730,7 @@ trait SyncsHostFromRecord
     /**
      * Pick the asset tag for a newly-created asset. Precedence:
      *   1. Adapter's configured pattern (with placeholders substituted).
-     *   2. Snipe-IT's global autoincrement setting.
+     *   2. AMS's global autoincrement setting.
      *   3. Fallback synthetic tag (source-external_id) so save never
      *      lands with a null tag even when the other two miss.
      *
@@ -804,7 +804,7 @@ trait SyncsHostFromRecord
      * API response with `Carbon::parse` on an ISO-8601 string carrying a
      * `Z` suffix, which yields a Carbon in UTC. `toDateTimeString()` on
      * that instance would write UTC wall clock into a column every other
-     * Snipe-IT write populates with app-timezone wall clock, and the view
+     * AMS write populates with app-timezone wall clock, and the view
      * layer would then interpret that UTC wall clock as if it were in
      * app.timezone (future-dated on anything west of UTC, past-dated on
      * anything east).
@@ -1072,7 +1072,7 @@ trait SyncsHostFromRecord
      * (osquery sometimes omits it, some MDMs return null for VMs),
      * return null so the caller / Asset validation ("model_id" is
      * required in Asset::$rules) refuses the save. That leaves the
-     * host out of Snipe-IT rather than piling nameless assets into
+     * host out of AMS rather than piling nameless assets into
      * an "Unknown" bucket admins can't clean up later.
      *
      * Auto-created models get hung off a "Discovered Hardware"
@@ -1331,7 +1331,7 @@ trait SyncsHostFromRecord
     }
 
     /**
-     * Look up the vendor-reported user on the record against Snipe-IT
+     * Look up the vendor-reported user on the record against AMS
      * users per the adapter's configured match strategy, and assign
      * the asset when the lookup succeeds. Never un-assigns: a payload
      * missing the user field leaves the existing assignment intact.
@@ -1375,7 +1375,7 @@ trait SyncsHostFromRecord
     /**
      * Build the ordered list of (field, value) attempts for the user-
      * match strategy. Cascade strategy tries username first (guaranteed
-     * unique in Snipe-IT) then email as fallback. Explicit single-field
+     * unique in AMS) then email as fallback. Explicit single-field
      * strategies produce one attempt. Attempts where the vendor gave us
      * nothing to match on are filtered out so callers can distinguish
      * "vendor reported no user at all" (opt-in checkin-on-null) from
@@ -1435,7 +1435,7 @@ trait SyncsHostFromRecord
             $attempts,
         ));
         Log::channel('sync-adapters')->warning(sprintf(
-            '%s sync: no Snipe-IT user matched (strategy=%s, tried [%s]) for host %s',
+            '%s sync: no AMS user matched (strategy=%s, tried [%s]) for host %s',
             $instance->slug,
             $strategy,
             $tried,

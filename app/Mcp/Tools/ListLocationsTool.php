@@ -3,8 +3,8 @@
 namespace App\Mcp\Tools;
 
 use App\Enums\McpScope;
+use App\Mcp\Traits\AmsMcpTool;
 use App\Mcp\Traits\ResolvesForeignKeyByName;
-use App\Mcp\Traits\SnipeMcpTool;
 use App\Models\Location;
 use Illuminate\Contracts\JsonSchema\JsonSchema;
 use Illuminate\Support\Facades\Gate;
@@ -19,12 +19,12 @@ use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
 #[Name('list_locations')]
 #[Title('List Locations')]
-#[Description('Search and list Snipe-IT locations with optional filtering and pagination')]
+#[Description('Search and list AMS locations with optional filtering and pagination')]
 #[IsReadOnly]
 class ListLocationsTool extends Tool
 {
+    use AmsMcpTool;
     use ResolvesForeignKeyByName;
-    use SnipeMcpTool;
 
     /**
      * @var list<array{0: string, 1: string, 2: class-string<\Illuminate\Database\Eloquent\Model>}>

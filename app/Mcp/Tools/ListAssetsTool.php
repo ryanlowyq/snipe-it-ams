@@ -4,8 +4,8 @@ namespace App\Mcp\Tools;
 
 use App\Enums\McpScope;
 use App\Http\Requests\AssetIndexRequest;
+use App\Mcp\Traits\AmsMcpTool;
 use App\Mcp\Traits\ResolvesForeignKeyByName;
-use App\Mcp\Traits\SnipeMcpTool;
 use App\Models\Asset;
 use App\Models\AssetModel;
 use App\Models\Category;
@@ -27,12 +27,12 @@ use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
 #[Name('list_assets')]
 #[Title('List Assets')]
-#[Description('Search and list Snipe-IT assets with optional filtering by keyword, status, and pagination')]
+#[Description('Search and list AMS assets with optional filtering by keyword, status, and pagination')]
 #[IsReadOnly]
 class ListAssetsTool extends Tool
 {
+    use AmsMcpTool;
     use ResolvesForeignKeyByName;
-    use SnipeMcpTool;
 
     /**
      * @var list<array{0: string, 1: string, 2: class-string<\Illuminate\Database\Eloquent\Model>}>
@@ -224,7 +224,7 @@ class ListAssetsTool extends Tool
             'search' => $schema->string()
                 ->description('Free-text keyword to search across asset tag, serial, name, and model. Mutually exclusive with filter: when both are supplied, filter wins.'),
             'filter' => $schema->object()
-                ->description('Structured advanced-search filter payload. Same shape the UI Advanced Search modal posts. Keys must be real asset columns or custom fields: date ranges ("start - end"), enum lists (comma-joined IDs), custom fields by their db_column name (_snipeit_*), and the standard columns listed in Asset::$allowed_columns. Example: {"asset_tag":"AST-", "warranty_expires":"2026-01-01 - 2026-12-31", "asset_eol_date":"2026-01-01 - 2027-12-31", "status_id":"4", "category":"1,2,3"}. DO NOT put the dedicated top-level params in here (status_type, company_id, location_id, rtd_location_id, category_id, model_id, manufacturer_id, supplier_id, created_before, created_after) - pass those at the top level of the request, not inside filter. status_type is a derived enum, not a column, and passing it here is a no-op.'),
+                ->description('Structured advanced-search filter payload. Same shape the UI Advanced Search modal posts. Keys must be real asset columns or custom fields: date ranges ("start - end"), enum lists (comma-joined IDs), custom fields by their db_column name (_ams_*), and the standard columns listed in Asset::$allowed_columns. Example: {"asset_tag":"AST-", "warranty_expires":"2026-01-01 - 2026-12-31", "asset_eol_date":"2026-01-01 - 2027-12-31", "status_id":"4", "category":"1,2,3"}. DO NOT put the dedicated top-level params in here (status_type, company_id, location_id, rtd_location_id, category_id, model_id, manufacturer_id, supplier_id, created_before, created_after) - pass those at the top level of the request, not inside filter. status_type is a derived enum, not a column, and passing it here is a no-op.'),
             'status_type' => $schema->string()
                 ->description('Filter by status type: RTD (ready to deploy), Deployed, Archived, Pending, or Undeployable. Pass this at the top level of the request, not inside filter.'),
             'company_id' => $schema->number()

@@ -161,7 +161,7 @@
         </x-form.legend>
 
     {{-- Default category for AssetModels auto-created from this
-         adapter. Vendors don't send Snipe-IT's category concept but
+         adapter. Vendors don't send AMS's category concept but
          every AssetModel needs one. --}}
     <x-input.category-select
         :name="$slug . '_default_category_id'"
@@ -239,7 +239,7 @@
 
     {{-- User assignment via sync. Strategy 'none' disables the
          lookup entirely. When set, the vendor's user email or
-         username on each record is matched against Snipe-IT users
+         username on each record is matched against AMS users
          and the asset checks out to the matched user. --}}
     <x-form.row
         :label="trans('admin/settings/sync_adapters.user_match_strategy')"
@@ -309,10 +309,10 @@
         />
         
         <x-form.checkbox-row
-            :name="$slug . '_create_snipeit_assets_on_pull'"
-            :checked="$adapter->createsSnipeitAssetsOnPull()"
-            :label="trans('admin/settings/sync_adapters.create_snipeit_assets_on_pull_label')"
-            :help_text="trans('admin/settings/sync_adapters.create_snipeit_assets_on_pull_help')"
+            :name="$slug . '_create_ams_assets_on_pull'"
+            :checked="$adapter->createsAmsAssetsOnPull()"
+            :label="trans('admin/settings/sync_adapters.create_ams_assets_on_pull_label')"
+            :help_text="trans('admin/settings/sync_adapters.create_ams_assets_on_pull_help')"
             :disabled="$locked"
         />
 
@@ -468,7 +468,7 @@
 
         </div> {{-- /.js-archive-missing-fields --}}
 
-        {{-- Init select2 (snipeit.js skips these because they drop the
+        {{-- Init select2 (ams.js skips these because they drop the
              generic `select2` class). templateResult reads each
              option's data-icon, same mechanism formatDatalistSafe
              already uses for the users / assets selectlists. Also
@@ -507,8 +507,8 @@
                 // identical between the select2 dropdown rows AND the
                 // selected-pill container, which handle whitespace /
                 // margin inconsistently.
-                if (!window.snipeApplyIconRenderer) {
-                    window.snipeApplyIconRenderer = function ($selector) {
+                if (!window.amsApplyIconRenderer) {
+                    window.amsApplyIconRenderer = function ($selector) {
                         var renderer = function (option) {
                             if (!option.id || !option.element) {
                                 return option.text;
@@ -553,7 +553,7 @@
                     // the inline per-field direction pickers, and any
                     // direction pickers inside field-map / mapping-picker
                     // widgets that were server-rendered.
-                    window.snipeApplyIconRenderer($('#adapter-form-{{ $slug }} .js-icon-select'));
+                    window.amsApplyIconRenderer($('#adapter-form-{{ $slug }} .js-icon-select'));
 
                     var $toggle = $('#{{ $slug }}_archive_missing_enabled');
                     var $fields = $('#adapter-form-{{ $slug }} .js-archive-missing-fields');
@@ -821,7 +821,7 @@
         </fieldset>
     @endif
 
-    {{-- Admin-defined custom extras. Each row pairs a Snipe-IT
+    {{-- Admin-defined custom extras. Each row pairs a AMS
          destination (custom:X / native:X) with a vendor-record
          dot-path the adapter extracts at pull time. Opt-in per
          adapter via supportsAdminDefinedExtras(). Rows show up as
@@ -846,7 +846,7 @@
     @endif
 
     {{-- Composed notes fieldset. Renders a multi-field notes blob
-         from Snipe-IT (asset_tag + status + assigned user + custom
+         from AMS (asset_tag + status + assigned user + custom
          fields, etc.) into a single vendor field. Blank template
          means "don't push notes." Target defaults to the adapter's
          suggested field (Kandji notes, Jamf general.notes, Intune

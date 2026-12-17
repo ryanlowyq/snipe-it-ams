@@ -276,8 +276,8 @@ class IntegrationSettingsForm extends Component
                     'microsoft' => [
                         '@type' => 'MessageCard',
                         '@context' => 'http://schema.org/extensions',
-                        'summary' => trans('mail.snipe_webhook_summary'),
-                        'title' => trans('mail.snipe_webhook_test'),
+                        'summary' => trans('mail.ams_webhook_summary'),
+                        'title' => trans('mail.ams_webhook_test'),
                         'text' => trans('general.webhook_test_msg', ['app' => $this->webhook_name]),
                     ],
                     default => throw new \Exception('Unknown provider')

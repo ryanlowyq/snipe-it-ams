@@ -412,7 +412,7 @@ return [
     'integration_settings' => 'Nastavenia integrácie',
     'integration_settings_help' => 'Nakonfigurujte nastavenia webhookov pre túto spoločnosť.',
     'webhook_msg_note' => 'Notifikácia bude poslaná zavolaním webhooku',
-    'webhook_test_msg' => 'Paráda! Vypadá to tak že :app integrácia spolupracuje so Snipe-IT!',
+    'webhook_test_msg' => 'Paráda! Vypadá to tak že :app integrácia spolupracuje so AMS!',
     'some_features_disabled' => 'DEMO MÓD: Niektoré funkcionality sú zakázané.',
     'site_name' => 'Názov stránky',
     'state' => 'Štát',

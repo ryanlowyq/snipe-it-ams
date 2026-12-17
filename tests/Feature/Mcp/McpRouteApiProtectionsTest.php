@@ -10,10 +10,10 @@ use Symfony\Component\HttpFoundation\Response;
 use Tests\TestCase;
 
 /**
- * Pins the api-group protections that the /mcp/snipe-it route inherits.
+ * Pins the api-group protections that the /mcp/ams route inherits.
  *
  * `CheckUserIsActivated` and `EnforceApiTwoFactorEnrollment` were added
- * to the Snipe-IT api middleware group for the regular REST API, but
+ * to the AMS api middleware group for the regular REST API, but
  * the MCP route only wired `auth:api` originally. That gap let a
  * deactivated user keep hitting MCP with an existing token, and let a
  * token-holding user bypass 2FA-required installs via MCP while the
@@ -30,7 +30,7 @@ class McpRouteApiProtectionsTest extends TestCase
         $user = User::factory()->create(['activated' => 0]);
         $this->actingAs($user);
 
-        $request = Request::create('/mcp/snipe-it', 'POST');
+        $request = Request::create('/mcp/ams', 'POST');
         $request->headers->set('Authorization', 'Bearer fake-mcp-token');
         $request->setUserResolver(fn () => auth()->user());
 
@@ -44,7 +44,7 @@ class McpRouteApiProtectionsTest extends TestCase
         $user = User::factory()->create(['activated' => 1]);
         $this->actingAs($user);
 
-        $request = Request::create('/mcp/snipe-it', 'POST');
+        $request = Request::create('/mcp/ams', 'POST');
         $request->headers->set('Authorization', 'Bearer fake-mcp-token');
         $request->setUserResolver(fn () => auth()->user());
 
@@ -63,7 +63,7 @@ class McpRouteApiProtectionsTest extends TestCase
         ]);
         $this->actingAs($user);
 
-        $request = Request::create('/mcp/snipe-it', 'POST');
+        $request = Request::create('/mcp/ams', 'POST');
         $request->setUserResolver(fn () => auth()->user());
 
         $response = app(EnforceApiTwoFactorEnrollment::class)->handle($request, fn () => response('through', 200));
@@ -81,7 +81,7 @@ class McpRouteApiProtectionsTest extends TestCase
         ]);
         $this->actingAs($user);
 
-        $request = Request::create('/mcp/snipe-it', 'POST');
+        $request = Request::create('/mcp/ams', 'POST');
         $request->setUserResolver(fn () => auth()->user());
 
         $response = app(EnforceApiTwoFactorEnrollment::class)->handle($request, fn () => response('through', 200));
@@ -99,7 +99,7 @@ class McpRouteApiProtectionsTest extends TestCase
         ]);
         $this->actingAs($user);
 
-        $request = Request::create('/mcp/snipe-it', 'POST');
+        $request = Request::create('/mcp/ams', 'POST');
         $request->setUserResolver(fn () => auth()->user());
 
         $response = app(EnforceApiTwoFactorEnrollment::class)->handle($request, fn () => response('through', 200));

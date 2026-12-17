@@ -12,7 +12,7 @@ use Laravel\Mcp\Server\Prompts\Argument;
 #[Name('user_inventory')]
 #[Title('User Inventory')]
 #[Description('List everything currently assigned to a specific user across all asset types')]
-class UserInventoryPrompt extends SnipePrompt
+class UserInventoryPrompt extends AmsPrompt
 {
     public function handle(Request $request): Response
     {

@@ -184,7 +184,7 @@ document.addEventListener('DOMContentLoaded', function () {
     var $addBtn = $widget.find('.mapping-picker-add');
     var template = $('[data-mapping-picker-template="' + widgetId + '"]').html();
 
-    // snipeit.js auto-inits .select2 elements at DOMContentLoaded, but
+    // ams.js auto-inits .select2 elements at DOMContentLoaded, but
     // dynamic add/remove of rows means the selects inside the template
     // need explicit init/destroy so the widget doesn't leave hidden
     // shadow selects behind after removals.
@@ -231,11 +231,11 @@ document.addEventListener('DOMContentLoaded', function () {
     // Direction selects carry .js-icon-select from the icon-select component
     // (server-rendered rows + picker row) and from the template string
     // emitted below (dynamic rows). The sync-adapter form's shared
-    // snipeApplyIconRenderer handles them: page-load for anything
+    // amsApplyIconRenderer handles them: page-load for anything
     // present at render, this helper for anything added later.
     function applyIconsToNewContent($scope) {
-        if (typeof window.snipeApplyIconRenderer === 'function') {
-            window.snipeApplyIconRenderer($scope.find('.js-icon-select'));
+        if (typeof window.amsApplyIconRenderer === 'function') {
+            window.amsApplyIconRenderer($scope.find('.js-icon-select'));
         }
     }
 
@@ -378,9 +378,9 @@ document.addEventListener('DOMContentLoaded', function () {
     });
 
     // Explicit init of the picker-row target + direction and every
-    // server-rendered row's selects. snipeit.js does auto-init on
+    // server-rendered row's selects. ams.js does auto-init on
     // .select2, but running it here means the widget stays correct
-    // when snipeit.js's timing isn't perfectly ordered against this
+    // when ams.js's timing isn't perfectly ordered against this
     // widget's inline script.
     initSelect2($picker, {placeholder: @json((string) $pickExtraLabel), allowClear: true});
     initSelect2($newTarget, {placeholder: @json((string) $pickTargetLabel), allowClear: true});
@@ -392,7 +392,7 @@ document.addEventListener('DOMContentLoaded', function () {
     });
     // Direction selects skip the per-widget initSelect2 because they
     // carry js-icon-select and get picked up by the sync-adapter
-    // form's shared snipeApplyIconRenderer at page-load time.
+    // form's shared amsApplyIconRenderer at page-load time.
 
     refreshEmptyState();
     refreshAddButtonState();

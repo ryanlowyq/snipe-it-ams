@@ -3,7 +3,7 @@
 return [
     'does_not_exist' => '회사가 없습니다.',
     'deleted' => '삭제된 회사',
-    'assoc_users' => 'This company is currently associated with at least one other item (location, user, license, asset, etc.) in Snipe-IT and cannot be deleted. Please update your models to no longer reference this company and try again. ',
+    'assoc_users' => 'This company is currently associated with at least one other item (location, user, license, asset, etc.) in AMS and cannot be deleted. Please update your models to no longer reference this company and try again. ',
     'create' => [
         'error' => '회사를 만들지 못했습니다. 재시도해 주십시오.',
         'success' => '회사를 만들었습니다.',

@@ -5,8 +5,8 @@ namespace App\Mcp\Tools;
 use App\Enums\McpScope;
 use App\Http\Requests\AdjustQuantityRequest;
 use App\Http\Traits\HandlesAdjustQuantity;
+use App\Mcp\Traits\AmsMcpTool;
 use App\Mcp\Traits\ResolvesForeignKeyByName;
-use App\Mcp\Traits\SnipeMcpTool;
 use App\Models\Accessory;
 use App\Models\Component;
 use App\Models\Consumable;
@@ -29,10 +29,10 @@ use Laravel\Mcp\Server\Tool;
 #[Description('Record a replenishment (positive amount), correction (negative), or physical-count audit (zero) on a consumable, accessory, or component. Positive adjustments write a new order line to the Orders ledger with the supplied acquisition metadata (supplier, date, order number, unit cost). Negative and zero adjustments only touch the action-log audit trail. Licenses are out of scope (seat management is a separate flow). Assets are out of scope (they are 1:1 with their initial transaction).')]
 class AdjustItemQuantityTool extends Tool
 {
+    use AmsMcpTool;
     use AuthorizesRequests;
     use HandlesAdjustQuantity;
     use ResolvesForeignKeyByName;
-    use SnipeMcpTool;
 
     /**
      * item_type values accepted by this tool, mapped to the backing

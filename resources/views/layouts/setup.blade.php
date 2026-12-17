@@ -4,7 +4,7 @@
     <head>
       <title>
         @section('title')
-         Snipe-IT {{ trans('general.setup') }}
+         AMS {{ trans('general.setup') }}
         @show
       </title>
         <link rel="stylesheet" href="{{ url(mix('css/dist/all.css')) }}">
@@ -12,7 +12,7 @@
 
 
         <script nonce="{{ csrf_token() }}">
-            window.snipeit = {
+            window.ams = {
                 settings: {
                     "per_page": 20
                 }
@@ -80,7 +80,7 @@
           <main id="main" class="container">
               <div class="row">
                   <div class="col-lg-10 col-lg-offset-1">
-                    <h1 class="page-header"><img src="../img/logo.png" style="height: 65px;" alt="Snipe-IT logo"> {{ trans('general.pre_flight') }}</h1>
+                    <h1 class="page-header"><img src="../img/logo.png" style="height: 65px;" alt="AMS logo"> {{ trans('general.pre_flight') }}</h1>
                   </div>
                   <div class="col-lg-12">
 
@@ -138,8 +138,8 @@
                         </div>
                     </div>
 
-                      <strong>Snipe-IT {{ trans('general.version') }}</strong> {{ config('version.app_version') }} -
-                      {{ trans('general.build') }} {{ config('version.build_version') }} ({{ config('version.branch') }})
+                      <strong>AMS {{ trans('general.version') }}</strong> {{ config('version.app_version') }} -
+                      {{ trans('general.build') }} {{ config('version.build_version') }} ({{ config('version.branch') }}) · <a href="{{ config('app.source_url') }}" target="_blank" rel="noopener">{{ trans('general.source_code') }}</a>
 
                   </div>
               </div>

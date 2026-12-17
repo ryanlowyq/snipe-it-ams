@@ -3,7 +3,7 @@
 namespace App\Mcp\Tools;
 
 use App\Enums\McpScope;
-use App\Mcp\Traits\SnipeMcpTool;
+use App\Mcp\Traits\AmsMcpTool;
 use App\Models\Group;
 use Illuminate\Contracts\JsonSchema\JsonSchema;
 use Illuminate\Support\Facades\Gate;
@@ -18,11 +18,11 @@ use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 
 #[Name('delete_group')]
 #[Title('Delete Group')]
-#[Description('Delete a Snipe-IT permission group by ID or name. The group must have no users assigned.')]
+#[Description('Delete a AMS permission group by ID or name. The group must have no users assigned.')]
 #[IsDestructive]
 class DeleteGroupTool extends Tool
 {
-    use SnipeMcpTool;
+    use AmsMcpTool;
 
     public function handle(Request $request): ResponseFactory
     {

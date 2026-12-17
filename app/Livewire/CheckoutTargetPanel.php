@@ -4,7 +4,7 @@ namespace App\Livewire;
 
 use App\Models\Accessory;
 use App\Models\Asset;
-use App\Models\Component as SnipeComponent;
+use App\Models\Component as AmsComponent;
 use App\Models\Consumable;
 use App\Models\License;
 use App\Models\Location;
@@ -113,7 +113,7 @@ class CheckoutTargetPanel extends Component
             'licenses' => License::class,
             'accessories' => Accessory::class,
             'consumables' => Consumable::class,
-            'components' => SnipeComponent::class,
+            'components' => AmsComponent::class,
         ];
         if (! array_key_exists($this->type, $itemClasses) || ! Gate::allows('view', $itemClasses[$this->type])) {
             return collect();

@@ -17,12 +17,12 @@
 
     <x-form route="{{ route('components.checkin.store', [$component_assets->id, 'backto' => 'asset']) }}">
 
-        <x-box header="{{ $snipe_component->name }}">
+        <x-box header="{{ $ams_component->name }}">
 
-            @if ($snipe_component->category)
+            @if ($ams_component->category)
                 <x-form.static :label="trans('general.category')">
-                    <x-tag-color :color="$snipe_component->category->tag_color" />
-                    {{ $snipe_component->category->name }}
+                    <x-tag-color :color="$ams_component->category->tag_color" />
+                    {{ $ams_component->category->name }}
                 </x-form.static>
             @endif
 
@@ -43,7 +43,7 @@
 
             <x-form.row
                 :label="trans('admin/hardware/form.notes')"
-                :item="$snipe_component"
+                :item="$ams_component"
                 name="note"
                 type="textarea"
             />

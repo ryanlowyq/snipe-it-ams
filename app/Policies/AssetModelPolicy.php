@@ -4,7 +4,7 @@ namespace App\Policies;
 
 use App\Models\User;
 
-class AssetModelPolicy extends SnipePermissionsPolicy
+class AssetModelPolicy extends AmsPermissionsPolicy
 {
     protected function columnName()
     {

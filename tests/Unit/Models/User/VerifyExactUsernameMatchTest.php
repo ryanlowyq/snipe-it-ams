@@ -3,7 +3,7 @@
 /**
  * Coverage for User::verifyExactUsernameMatch, the SSO/federated-auth ATO
  * guard against DB collation folding. The MySQL/MariaDB default collation
- * utf8mb4_unicode_ci treats snipeitreport3 and snípeitreport3 as equal, so
+ * utf8mb4_unicode_ci treats amsreport3 and snípeitreport3 as equal, so
  * `WHERE username = ?` can return the wrong row for an attacker-controlled
  * external identifier. The helper re-checks the resolved user's username
  * against the caller-provided identifier every federated auth callsite
@@ -32,18 +32,18 @@ test('null user returns null even when expected is empty', function () {
 });
 
 test('exact byte match returns the user', function () {
-    $user = new User(['username' => 'snipeitreport3']);
+    $user = new User(['username' => 'amsreport3']);
 
-    expect(User::verifyExactUsernameMatch($user, 'snipeitreport3'))->toBe($user);
+    expect(User::verifyExactUsernameMatch($user, 'amsreport3'))->toBe($user);
 });
 
 /**
  * The literal customer-report scenario: MySQL's utf8mb4_unicode_ci returns
- * the snipeitreport3 row when the query is snípeitreport3 (accented i).
+ * the amsreport3 row when the query is snípeitreport3 (accented i).
  * The helper must reject that row so SAML/LDAP/etc. cannot log in as it.
  */
 test('accented variant is rejected', function () {
-    $user = new User(['username' => 'snipeitreport3']);
+    $user = new User(['username' => 'amsreport3']);
 
     expect(User::verifyExactUsernameMatch($user, 'snípeitreport3'))->toBeNull();
 });
@@ -51,7 +51,7 @@ test('accented variant is rejected', function () {
 /**
  * Deliberate compromise: most IdPs treat usernames case-insensitively,
  * and admins were locking themselves out when the case in their IdP
- * didn't match the case in their Snipe-IT user row. The helper now
+ * didn't match the case in their AMS user row. The helper now
  * lowercases both sides before comparing, so `Admin` and `ADMIN` from
  * a SAML/LDAP assertion resolve to the local `admin` row. Accent-,
  * whitespace-, and lookalike-character folding are still rejected
@@ -76,15 +76,15 @@ test('uppercase variant matches', function () {
  * a trim()-based comparison and reintroduce a folding side channel.
  */
 test('trailing whitespace variant is rejected', function () {
-    $user = new User(['username' => 'snipeitreport3']);
+    $user = new User(['username' => 'amsreport3']);
 
-    expect(User::verifyExactUsernameMatch($user, 'snipeitreport3 '))->toBeNull();
+    expect(User::verifyExactUsernameMatch($user, 'amsreport3 '))->toBeNull();
 });
 
 test('leading whitespace variant is rejected', function () {
-    $user = new User(['username' => 'snipeitreport3']);
+    $user = new User(['username' => 'amsreport3']);
 
-    expect(User::verifyExactUsernameMatch($user, ' snipeitreport3'))->toBeNull();
+    expect(User::verifyExactUsernameMatch($user, ' amsreport3'))->toBeNull();
 });
 
 test('different length variant is rejected', function () {

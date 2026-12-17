@@ -412,7 +412,7 @@ return [
     'integration_settings' => 'Integration Settings',
     'integration_settings_help' => 'Configure webhook settings for this company.',
     'webhook_msg_note' => 'A notification will be sent via webhook',
-    'webhook_test_msg' => 'Oh hai! It looks like your :app integration with Snipe-IT is working!',
+    'webhook_test_msg' => 'Oh hai! It looks like your :app integration with AMS is working!',
     'some_features_disabled' => 'MODE DEMO: Mae rhai nodweddion wedi analluogi ar gyfer y gosodiad hwn.',
     'site_name' => 'Enw Safle',
     'state' => 'Talaith',

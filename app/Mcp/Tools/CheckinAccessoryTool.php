@@ -4,7 +4,7 @@ namespace App\Mcp\Tools;
 
 use App\Enums\ActionType;
 use App\Enums\McpScope;
-use App\Mcp\Traits\SnipeMcpTool;
+use App\Mcp\Traits\AmsMcpTool;
 use App\Models\Accessory;
 use App\Models\AccessoryCheckout;
 use DomainException;
@@ -20,10 +20,10 @@ use Laravel\Mcp\Server\Tool;
 
 #[Name('checkin_accessory')]
 #[Title('Checkin Accessory')]
-#[Description('Check in a Snipe-IT accessory checkout record by its checkout ID')]
+#[Description('Check in a AMS accessory checkout record by its checkout ID')]
 class CheckinAccessoryTool extends Tool
 {
-    use SnipeMcpTool;
+    use AmsMcpTool;
 
     public function handle(Request $request): ResponseFactory
     {

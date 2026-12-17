@@ -17,7 +17,7 @@ use Tests\TestCase;
 /**
  * End-to-end coverage for the Level.io push path. Level's PATCH
  * /v2/devices/{id} only accepts `name`, `notes`, and `group_id`, and
- * the adapter routes Snipe-IT's composed notes template to `notes`.
+ * the adapter routes AMS's composed notes template to `notes`.
  */
 class LevelioPushTest extends TestCase
 {
@@ -39,7 +39,7 @@ class LevelioPushTest extends TestCase
 
         // Compose template renders the asset tag so the push payload
         // has a non-empty notes body to send.
-        SyncAdapterConfig::put($instance->id, 'push_notes_template', 'Snipe-IT: {{asset_tag}}');
+        SyncAdapterConfig::put($instance->id, 'push_notes_template', 'AMS: {{asset_tag}}');
 
         // Seed via sync so the asset + external-source rows exist.
         Http::fake([
@@ -87,7 +87,7 @@ class LevelioPushTest extends TestCase
     {
         $adapter = $this->configuredLevelio();
         $instance = SyncAdapterInstance::where('slug', 'levelio')->firstOrFail();
-        SyncAdapterConfig::put($instance->id, 'push_notes_template', 'Snipe-IT: {{asset_tag}}');
+        SyncAdapterConfig::put($instance->id, 'push_notes_template', 'AMS: {{asset_tag}}');
 
         // Asset with no asset_external_sources row for this instance.
         $asset = Asset::factory()->create();
@@ -103,7 +103,7 @@ class LevelioPushTest extends TestCase
     {
         $adapter = $this->configuredLevelio();
         $instance = SyncAdapterInstance::where('slug', 'levelio')->firstOrFail();
-        SyncAdapterConfig::put($instance->id, 'push_notes_template', 'Snipe-IT: {{asset_tag}}');
+        SyncAdapterConfig::put($instance->id, 'push_notes_template', 'AMS: {{asset_tag}}');
 
         $this->seedExternalSource($adapter, 'lvl-uuid-3');
         $asset = Asset::first();

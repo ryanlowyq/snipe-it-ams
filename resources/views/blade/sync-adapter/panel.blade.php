@@ -90,7 +90,7 @@
 
     {{-- Single shared Limit input scoped to this adapter panel. Both
          the Pull Now and Push Now form submits read its current value
-         via the js-sync-limit-source handler in snipeit.js, which
+         via the js-sync-limit-source handler in ams.js, which
          injects a hidden name="limit" input into whichever action
          form was submitted. Blank means "no limit". --}}
     <div class="form-group">
@@ -185,12 +185,12 @@
     <x-callout type="info" icon="tip" live="polite" style="margin-top: 10px;">
         @if ($adapter instanceof \App\SyncAdapters\PushableSyncAdapter && $adapter->canPush())
             {!! trans('admin/settings/sync_adapters.large_fleet_note', [
-                'pull_command' => '<code>php artisan snipeit:pull-inventory '.e($slug).'</code>',
-                'push_command' => '<code>php artisan snipeit:push-inventory '.e($slug).'</code>',
+                'pull_command' => '<code>php artisan ams:pull-inventory '.e($slug).'</code>',
+                'push_command' => '<code>php artisan ams:push-inventory '.e($slug).'</code>',
             ]) !!}
         @else
             {!! trans('admin/settings/sync_adapters.large_fleet_note_pull_only', [
-                'pull_command' => '<code>php artisan snipeit:pull-inventory '.e($slug).'</code>',
+                'pull_command' => '<code>php artisan ams:pull-inventory '.e($slug).'</code>',
             ]) !!}
         @endif
     </x-callout>

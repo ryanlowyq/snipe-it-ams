@@ -70,7 +70,7 @@
                 {{ trans('general.save') }}
             </button>
 
-            {{-- .delete-asset is the snipeit.js delete-confirm modal
+            {{-- .delete-asset is the ams.js delete-confirm modal
                  trigger class (legacy name, not asset-specific). --}}
             <a
                 href="#"
@@ -111,7 +111,7 @@
     <hr>
     <div class="form-group">
         {{-- data-report-save-template hooks the shared submit handler
-             in snipeit.js (form[data-report-save-template]). That handler
+             in ams.js (form[data-report-save-template]). That handler
              forwards the template name + type into the main custom-report
              form and submits it to templates.store. --}}
         <form

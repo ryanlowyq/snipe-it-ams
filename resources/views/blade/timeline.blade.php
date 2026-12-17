@@ -100,7 +100,7 @@
                         <h3 class="timeline-header" style="border-bottom: 0px">
                             <a href="#history"
                                class="timeline-footer"
-                               onclick="event.preventDefault(); jQuery('.snipetab > a[href=\'#history\']').click();">
+                               onclick="event.preventDefault(); jQuery('.amstab > a[href=\'#history\']').click();">
                                 {{ trans('general.count_more', ['count' => $remaining]) }}
                             </a>
                         </h3>

@@ -6,7 +6,7 @@ use Illuminate\Database\Eloquent\Casts\Attribute;
 use Laravel\Passport\Client as PassportClient;
 
 /**
- * Snipe-IT OAuth client with an approval workflow on top of Passport's
+ * AMS OAuth client with an approval workflow on top of Passport's
  * base Client. The status + metadata columns are populated by the DCR
  * handler and read by the authorize/token middleware so a pending or
  * rejected client can't complete an OAuth exchange.
@@ -21,6 +21,7 @@ use Laravel\Passport\Client as PassportClient;
  * @property ?string $approved_by_id
  * @property ?string $registered_ip
  * @property ?string $rejected_reason
+ *
  * @mixin IdeHelperOAuthClient
  */
 class OAuthClient extends PassportClient

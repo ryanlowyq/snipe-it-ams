@@ -294,5 +294,5 @@
 
 {{-- JS handlers for [data-visible-when-field] conditional-visibility
      and .js-adapter-url-prefix live-update live in
-     resources/assets/js/snipeit.js. Both are data-attribute driven
+     resources/assets/js/ams.js. Both are data-attribute driven
      so nothing on this partial needs inline script anymore. --}}

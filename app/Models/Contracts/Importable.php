@@ -14,7 +14,7 @@ namespace App\Models\Contracts;
  * exact set of models that opt in by implementing this interface.
  *
  * The one declared method `getRules()` is already satisfied by every
- * Snipe-IT model that implements this interface via Watson's
+ * AMS model that implements this interface via Watson's
  * ValidatingTrait, so declaring it here just codifies the existing
  * contract so static analysis can see the shape. Adding this interface
  * to a new model is the deliberate signal that "yes, the importer

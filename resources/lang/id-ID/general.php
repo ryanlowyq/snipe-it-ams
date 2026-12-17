@@ -412,7 +412,7 @@ return [
     'integration_settings' => 'Integration Settings',
     'integration_settings_help' => 'Configure webhook settings for this company.',
     'webhook_msg_note' => 'Pemberitahuan akan dikirim melalui webhook',
-    'webhook_test_msg' => 'Oh hai! Sepertinya integrasi :app Anda dengan Snipe-IT berhasil!',
+    'webhook_test_msg' => 'Oh hai! Sepertinya integrasi :app Anda dengan AMS berhasil!',
     'some_features_disabled' => 'DEMO: Beberapa fitur tidak aktif.',
     'site_name' => 'Nama Situs',
     'state' => 'Provinsi',

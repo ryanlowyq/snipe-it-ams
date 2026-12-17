@@ -22,7 +22,7 @@ use Illuminate\Support\Facades\URL;
 
 /**
  * This controller handles all actions related to Settings for
- * the Snipe-IT Asset Management application.
+ * the AMS Asset Management application.
  *
  * @version    v1.0
  */
@@ -204,7 +204,7 @@ class SetupController extends Controller
             return true;
         });
 
-        if (!$created) {
+        if (! $created) {
             Log::warning('Setup: refused to create a first admin because users already exist');
 
             return redirect(config('app.url'));

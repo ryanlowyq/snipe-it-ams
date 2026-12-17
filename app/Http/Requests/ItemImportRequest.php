@@ -65,7 +65,7 @@ class ItemImportRequest extends FormRequest
             return $this->errors;
         }
 
-        $filename = tempnam(sys_get_temp_dir(), 'snipeit-import-');
+        $filename = tempnam(sys_get_temp_dir(), 'ams-import-');
         $readStream = Storage::readStream($storedPath);
         if ($readStream === null) {
             $this->errorCallback($import, 'file', [trans('admin/hardware/message.import.file_missing_on_disk')]);

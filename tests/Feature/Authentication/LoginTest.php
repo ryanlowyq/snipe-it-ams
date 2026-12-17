@@ -25,6 +25,16 @@ class LoginTest extends TestCase
         Cache::flush();
     }
 
+    public function test_guests_can_find_the_deployed_source_code(): void
+    {
+        User::factory()->create();
+        config(['app.source_url' => 'https://example.org/ams/source']);
+
+        $this->get(route('login'))
+            ->assertOk()
+            ->assertSee('href="https://example.org/ams/source"', false);
+    }
+
     public function test_logs_failed_login_attempt()
     {
 
@@ -54,7 +64,7 @@ class LoginTest extends TestCase
         // and the ThrottlesLogins trait to silently no-op.
         //
         // A user has to exist for the login POST to reach the controller.
-        // With an empty users table Snipe-IT's setup middleware short-
+        // With an empty users table AMS's setup middleware short-
         // circuits every POST /login to /setup, so the throttle path
         // never runs.
         User::factory()->create();

@@ -19,7 +19,7 @@ use Illuminate\Support\Facades\Log;
  * into its guts. While that conflates this model with the User model, I think having the appropriate logic for
  * turning LDAP people into Users ought to belong here, so it's easier on the consumer of this class.
  *
- * We're probably going to have to eventually make it so that Snipe-IT users can define multiple LDAP servers,
+ * We're probably going to have to eventually make it so that AMS users can define multiple LDAP servers,
  * and having this as a more instance-oriented class will be a step in the right direction.
  ***********************************************/
 
@@ -495,16 +495,16 @@ class Ldap extends Model
      *
      * Manager is intentionally out of scope: LdapSync's manager
      * resolution needs an admin re-bind + LDAP re-query to translate
-     * the DN into a Snipe-IT user id, and that's best done in bulk.
+     * the DN into a AMS user id, and that's best done in bulk.
      * ldap_import users get their manager populated on the next
-     * `snipe-it:ldap-sync` run.
+     * `ams:ldap-sync` run.
      */
     public static function applyLdapAttributesToUser(User $user, array $ldapAttr): void
     {
         $map = self::attributeMap();
 
         // Always-written identity fields. These have no per-field gate
-        // because Snipe-IT considers username / first name / last name /
+        // because AMS considers username / first name / last name /
         // email important for every user, if a mapping's blank the
         // LDAP payload just gives us an empty string, matching the
         // pre-fix behavior on the create path.
@@ -673,7 +673,7 @@ class Ldap extends Model
             // Get results from page
             $results = ldap_get_entries($ldapconn, $search_results);
             if (! $results) {
-                throw new Exception(trans('admin/users/message.error.ldap_could_not_get_entries') . ldap_error($ldapconn));
+                throw new Exception(trans('admin/users/message.error.ldap_could_not_get_entries').ldap_error($ldapconn));
             }
 
             // Add results to result set

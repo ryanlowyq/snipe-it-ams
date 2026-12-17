@@ -17,7 +17,7 @@ use Watson\Validating\ValidatingTrait;
 /**
  * @mixin IdeHelperCustomFieldset
  */
-class CustomFieldset extends SnipeModel
+class CustomFieldset extends AmsModel
 {
     use HasFactory;
     use Presentable;

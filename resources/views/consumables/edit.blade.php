@@ -110,7 +110,7 @@
                         <x-slot:input>
                             <x-input.currency-select
                                 name="currency"
-                                :selected="old('currency', $item->location->currency ?? $snipeSettings->default_currency)"
+                                :selected="old('currency', $item->location->currency ?? $amsSettings->default_currency)"
                             />
                         </x-slot:input>
                     </x-form.row>

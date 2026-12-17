@@ -17,7 +17,7 @@ use Laravel\Passport\Passport;
 use Tests\TestCase;
 
 /**
- * Pins the per-tool Passport scope enforcement wired via SnipeMcpTool.
+ * Pins the per-tool Passport scope enforcement wired via AmsMcpTool.
  *
  * The suite covers three behaviors:
  *   1. A token that carries the required scope passes the check and

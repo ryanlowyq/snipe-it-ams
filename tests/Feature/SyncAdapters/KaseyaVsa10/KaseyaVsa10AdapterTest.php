@@ -24,7 +24,7 @@ class KaseyaVsa10AdapterTest extends TestCase
         Statuslabel::factory()->rtd()->create();
     }
 
-    public function test_pulls_assets_from_vsa10_and_creates_snipe_it_assets()
+    public function test_pulls_assets_from_vsa10_and_creates_ams_assets()
     {
         $adapter = $this->configuredAdapter();
 
@@ -236,7 +236,7 @@ class KaseyaVsa10AdapterTest extends TestCase
     }
 
     /**
-     * Minimal asset row with just enough fields for a shell Snipe-IT
+     * Minimal asset row with just enough fields for a shell AMS
      * asset save (Manufacturer + Model in the System category, and a
      * BIOS serial). Full field coverage is exercised in
      * test_normalized_record_extracts_hardware_and_os_from_asset_info_categories.

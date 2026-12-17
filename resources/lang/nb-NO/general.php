@@ -412,7 +412,7 @@ return [
     'integration_settings' => 'Integration Settings',
     'integration_settings_help' => 'Configure webhook settings for this company.',
     'webhook_msg_note' => 'En varsling vil bli sendt via webhook',
-    'webhook_test_msg' => 'Oh hai! It looks like your :app integration with Snipe-IT is working!',
+    'webhook_test_msg' => 'Oh hai! It looks like your :app integration with AMS is working!',
     'some_features_disabled' => 'DEMO MODUS: Noe funksjonalitet er skrudd av i denne installasjonen.',
     'site_name' => 'Nettstedsnavn',
     'state' => 'Stat',

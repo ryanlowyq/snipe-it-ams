@@ -1,5 +1,5 @@
-{{-- Action URL is set per-click by snipeit.js from the trigger button's
-     data-adjust-url. See snipeit_modals.js's .adjust-quantity delegated
+{{-- Action URL is set per-click by ams.js from the trigger button's
+     data-adjust-url. See ams_modals.js's .adjust-quantity delegated
      handler. --}}
 <x-modals
     id="adjustQuantityModal"
@@ -18,7 +18,7 @@
         <strong class="adjust-quantity-available"></strong>
     </p>
 
-    {{-- min is populated by snipeit.js when the modal opens (–available).
+    {{-- min is populated by ams.js when the modal opens (–available).
          The browser stepper then refuses to go below and the built-in
          constraint-validation message surfaces if a user types past it.
          Zero is a valid input: it produces an audit-only QuantityAdjust
@@ -34,7 +34,7 @@
     />
 
     {{-- Acquisition-only fields (order_number, supplier, unit cost,
-         currency). Shown for positive qty changes and hidden by snipeit.js
+         currency). Shown for positive qty changes and hidden by ams.js
          when the amount is 0 or negative. Those cases are corrections or
          losses rather than purchases, so purchase metadata doesn't apply. --}}
     <div id="adjustQuantityAcquisitionFields">
@@ -48,7 +48,7 @@
              because that component wraps its markup in x-form.row's
              horizontal-form scaffold (col-md-3 label + col-md-7 input),
              which fights the stacked form-group layout used across this
-             modal. snipeit.js auto-initializes any .js-data-ajax select. --}}
+             modal. ams.js auto-initializes any .js-data-ajax select. --}}
         <x-form.row name="supplier_id" :label="trans('general.supplier')">
             <x-slot:input>
                 <select
@@ -67,10 +67,10 @@
     </div>
 
     {{-- Label swaps between "Purchase Date" (positive qty) and "Date" (0
-         or negative) via snipeit.js reading data-label-*. Custom label
+         or negative) via ams.js reading data-label-*. Custom label
          markup passed through the labelHtml slot. Pre-populated with today
          because most adjust events happen the day they are recorded.
-         Snipeit.js resets to today on every modal open so a stale date
+         ams.js resets to today on every modal open so a stale date
          can't bleed across sessions. --}}
     <x-form.row name="purchase_date" id="adjustQuantityPurchaseDate" type="datepicker" :end_date="'0d'" :default="now()->toDateString()">
         <x-slot:labelHtml>
@@ -87,7 +87,7 @@
          handle a form-control addon cleanly (the addon slot expects a span,
          not a second input), so this uses a plain row / col split instead.
          Currency is editable and left blank on open: pre-filling with the
-         system default would assert info we don't have per event (Snipe-IT's
+         system default would assert info we don't have per event (AMS's
          historical currency handling is squishy already). Placeholder hints
          at the system default without stamping it. --}}
     <div class="row" id="adjustQuantityCostRow">
@@ -109,17 +109,17 @@
                 <x-input.currency-select
                     name="currency"
                     id="adjustQuantityCurrency"
-                    :selected="$snipeSettings->default_currency"
+                    :selected="$amsSettings->default_currency"
                 />
             </x-slot:input>
         </x-form.row>
     </div>
-    {{-- Shown by snipeit.js when the modal opens with pre-populated
+    {{-- Shown by ams.js when the modal opens with pre-populated
          cost/currency from the trigger's data-last-* attrs. Hidden as
          soon as the user edits either field, so it disappears the moment
          the pre-fill stops being authoritative. Custom id overrides
          x-form.help's default "{name}-help" id via the attributes merge
-         because snipeit.js queries this exact id. --}}
+         because ams.js queries this exact id. --}}
     <x-form.help name="adjustQuantityCost" id="adjustQuantityCostHint" style="display: none; margin-top: -5px;">
         {{ trans('general.adjust_quantity_prefilled_from_last_order') }}
     </x-form.help>
@@ -130,7 +130,7 @@
         type="textarea"
         :rows="3"
         :label="trans('general.notes')"
-        :required="(bool) $snipeSettings->require_adjust_quantity_notes"
+        :required="(bool) $amsSettings->require_adjust_quantity_notes"
     />
 
     {{-- Inlined instead of x-input.file-upload because that component wraps

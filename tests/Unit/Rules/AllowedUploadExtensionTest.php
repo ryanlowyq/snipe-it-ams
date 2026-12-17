@@ -20,7 +20,7 @@ function passes(UploadedFile $file, array $extensions = ['txt', 'csv', 'jpg', 'p
 // mismatch this rule exists to tolerate.
 function realUpload(string $clientName, string $content): UploadedFile
 {
-    $path = test()->trackTempFile(tempnam(sys_get_temp_dir(), 'snipeit_rule_'));
+    $path = test()->trackTempFile(tempnam(sys_get_temp_dir(), 'ams_rule_'));
     file_put_contents($path, $content);
 
     return new UploadedFile($path, $clientName, null, null, true);
@@ -110,7 +110,7 @@ test('rejects php content disguised as text', function () {
     ))->toBeFalse();
 });
 
-// Shebang scripts stay allowed. Snipe-IT does not execute uploads and
+// Shebang scripts stay allowed. AMS does not execute uploads and
 // legitimate script snippets end up in .txt support-ticket attachments
 // often enough that rejecting them is user-hostile.
 test('accepts shell script content in txt', function () {

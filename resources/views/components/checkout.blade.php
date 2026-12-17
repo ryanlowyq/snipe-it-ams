@@ -12,23 +12,23 @@
 <x-container columns="2">
     <x-page-column class="col-md-7">
 
-        <x-form route="{{ route('components.checkout.store', $snipe_component->id) }}" id="checkout_form">
+        <x-form route="{{ route('components.checkout.store', $ams_component->id) }}" id="checkout_form">
 
-            <x-box header="{{ $snipe_component->name }} ({{ $snipe_component->numRemaining() }} {{ trans('admin/components/general.remaining') }})">
+            <x-box header="{{ $ams_component->name }} ({{ $ams_component->numRemaining() }} {{ trans('admin/components/general.remaining') }})">
 
 
-            @if ($snipe_component->company)
-                <x-form.static :label="trans('general.company')">{!! $snipe_component->company->present()->formattedNameLink !!}</x-form.static>
+            @if ($ams_component->company)
+                <x-form.static :label="trans('general.company')">{!! $ams_component->company->present()->formattedNameLink !!}</x-form.static>
             @endif
 
-            @if ($snipe_component->category)
-                <x-form.static :label="trans('general.category')">{!! $snipe_component->category->present()->formattedNameLink !!}</x-form.static>
+            @if ($ams_component->category)
+                <x-form.static :label="trans('general.category')">{!! $ams_component->category->present()->formattedNameLink !!}</x-form.static>
             @endif
 
             @include ('partials.forms.edit.asset-select', [
                 'translated_name' => trans('general.select_asset'),
                 'fieldname' => 'asset_id',
-                'company_id' => $snipe_component->company_id,
+                'company_id' => $ams_component->company_id,
                 'required' => 'true',
                 'value' => old('asset_id'),
                 // Present when the admin reached this screen from a
@@ -46,11 +46,11 @@
                 name="assigned_qty"
                 :value="1"
                 :min="1"
-                :max="$snipe_component->numRemaining()"
+                :max="$ams_component->numRemaining()"
                 :label="trans('general.qty')"
             />
 
-            @if ($snipe_component->requireAcceptance() || $snipe_component->getEula() || ($snipeSettings->webhook_endpoint != ''))
+            @if ($ams_component->requireAcceptance() || $ams_component->getEula() || ($amsSettings->webhook_endpoint != ''))
                 <div class="form-group notification-callout">
                     <div class="col-md-8 col-md-offset-3">
                         <x-callout type="info" role="status">
@@ -63,15 +63,15 @@
                                  to a user" chain, rather than the generic
                                  user-target copy used by the accessory / consumable
                                  / license / user-scoped checkout screens. --}}
-                            @if ($snipe_component->category->require_acceptance == '1')
+                            @if ($ams_component->category->require_acceptance == '1')
                                 <i class="far fa-envelope fa-fw" aria-hidden="true"></i>
                                 {{ trans('admin/categories/general.required_acceptance_component') }}<br>
                             @endif
-                            @if ($snipe_component->getEula())
+                            @if ($ams_component->getEula())
                                 <i class="far fa-envelope fa-fw" aria-hidden="true"></i>
                                 {{ trans('admin/categories/general.required_eula_component') }}<br>
                             @endif
-                            @if ($snipeSettings->webhook_endpoint != '')
+                            @if ($amsSettings->webhook_endpoint != '')
                                 <i class="fab fa-slack fa-fw" aria-hidden="true"></i>
                                 {{ trans('general.webhook_msg_note') }}
                             @endif
@@ -82,7 +82,7 @@
 
             <x-form.row
                 :label="trans('admin/hardware/form.notes')"
-                :item="$snipe_component"
+                :item="$ams_component"
                 name="note"
                 type="textarea"
             />
@@ -106,7 +106,7 @@
     </x-page-column>
 
     <x-page-column class="col-md-5">
-        <x-checkout-request-context :request="$checkoutRequest" :requestable="$snipe_component" />
+        <x-checkout-request-context :request="$checkoutRequest" :requestable="$ams_component" />
 
         <livewire:checkout-target-panel type="components" defaultTargetType="asset" />
     </x-page-column>

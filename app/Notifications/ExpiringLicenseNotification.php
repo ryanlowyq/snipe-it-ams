@@ -48,7 +48,7 @@ class ExpiringLicenseNotification extends Notification implements ShouldQueue
             ->subject('⏰'.trans('mail.Expiring_Licenses_Report'))
             ->withSymfonyMessage(function (Email $message) {
                 $message->getHeaders()->addTextHeader(
-                    'X-System-Sender', 'Snipe-IT'
+                    'X-System-Sender', 'AMS'
                 );
             });
 

@@ -227,7 +227,7 @@ class ExtraFieldMappingTest extends TestCase
     public function test_purchase_date_accepts_iso_8601_datetime()
     {
         // ABM emits orderDateTime as ISO 8601 with a time component.
-        // The write path normalizes to YYYY-MM-DD so it fits Snipe-IT's
+        // The write path normalizes to YYYY-MM-DD so it fits AMS's
         // date column.
         $fleet = $this->configuredFleetInstance();
         SyncAdapterConfig::put($fleet->id, 'mapping.fleet_team', 'native:purchase_date');
@@ -298,7 +298,7 @@ class ExtraFieldMappingTest extends TestCase
     {
         // Repro of issue #19953: AppleCare End Date (text-shaped extra
         // from the ABM adapter, delivered as YYYY-MM-DD after Carbon
-        // normalization) now lands in Snipe-IT's asset_eol_date column
+        // normalization) now lands in AMS's asset_eol_date column
         // with eol_explicit set so the eolDate accessor returns the
         // vendor-sourced value.
         $fleet = $this->configuredFleetInstance();
@@ -430,7 +430,7 @@ class ExtraFieldMappingTest extends TestCase
         $fleet = $this->configuredFleetInstance();
 
         // Standard-field mapping: route the normalized asset_tag field
-        // to Snipe-IT's native asset_tag column. Fleet doesn't emit
+        // to AMS's native asset_tag column. Fleet doesn't emit
         // asset_tag in its normalize() so we simulate a source that
         // does by using the extra->normalized path elsewhere. Here we
         // exercise the mapping wiring itself.
@@ -460,9 +460,9 @@ class ExtraFieldMappingTest extends TestCase
         $this->configuredFleetInstance();
 
         // No explicit mapping stored: default target for asset_tag is
-        // native:asset_tag so the vendor's tag flows into Snipe-IT's
+        // native:asset_tag so the vendor's tag flows into AMS's
         // asset_tag column. Common case is admins want the printed
-        // sticker in Kandji / Jamf to match the Snipe-IT tag.
+        // sticker in Kandji / Jamf to match the AMS tag.
         $record = new \App\SyncAdapters\HostInventoryRecord(
             sourceKey: 'fleet',
             sourceId: 'tag-test-2',
@@ -480,7 +480,7 @@ class ExtraFieldMappingTest extends TestCase
         ]);
     }
 
-    public function test_asset_tag_skip_target_preserves_curated_snipe_it_tag()
+    public function test_asset_tag_skip_target_preserves_curated_ams_tag()
     {
         $fleet = $this->configuredFleetInstance();
 

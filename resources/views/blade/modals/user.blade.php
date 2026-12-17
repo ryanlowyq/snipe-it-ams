@@ -1,4 +1,4 @@
-{{-- See snipeit_modals.js for what powers this. The password-generator
+{{-- See ams_modals.js for what powers this. The password-generator
      wiring and first-input focus live in the modal-load callback there
      so the modal partial stays script-free. --}}
 <x-modals
@@ -66,7 +66,7 @@
     </x-form.row>
 
     {{-- Activated checkbox lives above the password fields because
-         snipeit.js toggles password-field visibility off this checkbox.
+         ams.js toggles password-field visibility off this checkbox.
          Defaults to unchecked because the modal is typically used to
          create a user on-the-fly for asset assignment, where login is
          not usually needed. --}}
@@ -82,7 +82,7 @@
         </div>
     </div>
 
-    {{-- Password + confirmation start hidden, revealed by snipeit.js
+    {{-- Password + confirmation start hidden, revealed by ams.js
          when the activated checkbox is checked. --}}
     <x-form.row name="password" :label="trans('admin/users/table.password')" style="display: none;">
         <x-slot:input>

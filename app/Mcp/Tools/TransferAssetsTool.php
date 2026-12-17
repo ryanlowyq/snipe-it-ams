@@ -6,7 +6,7 @@ use App\Enums\ActionType;
 use App\Enums\McpScope;
 use App\Events\CheckoutableCheckedIn;
 use App\Events\CheckoutableCheckedOut;
-use App\Mcp\Traits\SnipeMcpTool;
+use App\Mcp\Traits\AmsMcpTool;
 use App\Models\Accessory;
 use App\Models\AccessoryCheckout;
 use App\Models\Asset;
@@ -44,7 +44,7 @@ use Throwable;
 #[Description('Atomically transfer every asset, accessory, and license seat from one user to another. Defaults to dry_run so no changes are made without explicit confirmation.')]
 class TransferAssetsTool extends Tool
 {
-    use SnipeMcpTool;
+    use AmsMcpTool;
 
     public function handle(Request $request): ResponseFactory
     {

@@ -52,11 +52,11 @@ class OauthClients extends Component
      * TOKEN, not to the client row (Passport does not have a
      * per-client scope allow-list in this schema). The external app
      * requests whichever scopes it needs at authorize time, the user
-     * consents on the Snipe-IT consent screen, and the resulting
+     * consents on the AMS consent screen, and the resulting
      * token carries exactly those scopes.
      */
     public string $intent = 'mcp';
-    
+
     public ?string $newClientId = null;
 
     public ?string $newClientSecret = null;
@@ -269,7 +269,7 @@ class OauthClients extends Component
             app(ClientRepository::class)->delete($clientId);
             session()->flash('success', trans('admin/settings/message.oauth.client_deleted'));
         } else {
-            Log::warning('User ' . auth()->id() . ' attempted to delete client ' . $clientId->id . ' which belongs to user ' . $clientId->user_id);
+            Log::warning('User '.auth()->id().' attempted to delete client '.$clientId->id.' which belongs to user '.$clientId->user_id);
             $this->authorizationError = trans('admin/settings/message.oauth.client_delete_denied');
         }
 
@@ -344,7 +344,7 @@ class OauthClients extends Component
             $client->save();
             session()->flash('success', trans('admin/settings/message.oauth.client_updated'));
         } else {
-            Log::warning('User ' . auth()->id() . ' attempted to edit client ' . $editClientId->id . ' which belongs to user ' . $client->user_id);
+            Log::warning('User '.auth()->id().' attempted to edit client '.$editClientId->id.' which belongs to user '.$client->user_id);
             $this->authorizationError = trans('admin/settings/message.oauth.client_edit_denied');
         }
 

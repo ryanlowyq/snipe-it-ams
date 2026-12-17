@@ -3,8 +3,8 @@
 namespace App\Mcp\Tools;
 
 use App\Enums\McpScope;
+use App\Mcp\Traits\AmsMcpTool;
 use App\Mcp\Traits\ResolvesForeignKeyByName;
-use App\Mcp\Traits\SnipeMcpTool;
 use App\Models\AssetModel;
 use App\Models\Category;
 use App\Models\Manufacturer;
@@ -21,12 +21,12 @@ use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
 #[Name('list_asset_models')]
 #[Title('List Asset Models')]
-#[Description('Search and list Snipe-IT asset models with optional filtering and pagination')]
+#[Description('Search and list AMS asset models with optional filtering and pagination')]
 #[IsReadOnly]
 class ListAssetModelsTool extends Tool
 {
+    use AmsMcpTool;
     use ResolvesForeignKeyByName;
-    use SnipeMcpTool;
 
     /**
      * @var list<array{0: string, 1: string, 2: class-string<\Illuminate\Database\Eloquent\Model>}>

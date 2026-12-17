@@ -108,7 +108,7 @@
                     $attachedIds = $attached->pluck('id')->map(fn ($x) => (int) $x)->all();
                     $allAttachedSelected = ! empty($attachedIds) && count(array_intersect($attachedIds, array_map('intval', $selectedFieldIds))) === count($attachedIds);
                 @endphp
-                <table class="table table-striped snipe-table">
+                <table class="table table-striped ams-table">
                     <thead>
                         <tr>
                             <th scope="col" class="col-md-1">
@@ -248,7 +248,7 @@
                     $availablePageIds = $available->pluck('id')->map(fn ($x) => (int) $x)->all();
                     $allAvailableOnPageSelected = ! empty($availablePageIds) && count(array_intersect($availablePageIds, array_map('intval', $selectedAvailableIds))) === count($availablePageIds);
                 @endphp
-                <table class="table table-striped snipe-table">
+                <table class="table table-striped ams-table">
                     <thead>
                         <tr>
                             <th scope="col" class="col-md-1">

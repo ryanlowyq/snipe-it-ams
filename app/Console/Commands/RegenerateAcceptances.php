@@ -14,7 +14,7 @@ use function Laravel\Prompts\multiselect;
 
 class RegenerateAcceptances extends Command
 {
-    protected $signature = 'snipeit:regenerate-acceptances
+    protected $signature = 'ams:regenerate-acceptances
         {--category=* : Limit to these category ids (default: all categories requiring acceptance)}
         {--company=* : Limit to these company ids (default: all companies)}
         {--dry-run : Print the report; create nothing}
@@ -432,7 +432,7 @@ class RegenerateAcceptances extends Command
 
     /**
      * A run that created rows without `--notify` closes by naming
-     * `snipeit:acceptance-reminder`, because the rows it just wrote are silent until
+     * `ams:acceptance-reminder`, because the rows it just wrote are silent until
      * somebody emails them. That command emails every user with a pending request, so
      * its reach is wider than a `--category`-scoped run of this one. `created` is only
      * incremented off a dry run, so it carries the dry-run case too.
@@ -447,7 +447,7 @@ class RegenerateAcceptances extends Command
                 $this->table(['ID', 'User'], $result->holdersWithoutEmail);
             }
         } elseif ($result->created > 0) {
-            $this->line('Nobody was emailed. Run snipeit:acceptance-reminder to email them.');
+            $this->line('Nobody was emailed. Run ams:acceptance-reminder to email them.');
         }
     }
 }

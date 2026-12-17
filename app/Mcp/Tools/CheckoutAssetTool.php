@@ -4,7 +4,7 @@ namespace App\Mcp\Tools;
 
 use App\Enums\McpScope;
 use App\Http\Requests\AssetCheckoutRequest;
-use App\Mcp\Traits\SnipeMcpTool;
+use App\Mcp\Traits\AmsMcpTool;
 use App\Models\Asset;
 use App\Models\Location;
 use App\Models\User;
@@ -21,10 +21,10 @@ use Laravel\Mcp\Server\Tool;
 
 #[Name('checkout_asset')]
 #[Title('Checkout Asset')]
-#[Description('Check out a Snipe-IT asset to a user, location, or another asset')]
+#[Description('Check out a AMS asset to a user, location, or another asset')]
 class CheckoutAssetTool extends Tool
 {
-    use SnipeMcpTool;
+    use AmsMcpTool;
 
     public function __construct(private readonly AssetCheckoutService $checkoutService) {}
 

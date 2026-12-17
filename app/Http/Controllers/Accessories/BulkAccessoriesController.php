@@ -8,10 +8,10 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\BulkAccessoryCheckoutRequest;
 use App\Models\Accessory;
 use App\Models\AccessoryCheckout;
+use App\Models\AmsModel;
 use App\Models\Asset;
 use App\Models\Company;
 use App\Models\Location;
-use App\Models\SnipeModel;
 use App\Models\User;
 use Carbon\Carbon;
 use Illuminate\Contracts\View\View;
@@ -191,7 +191,7 @@ class BulkAccessoriesController extends Controller
      */
     private function checkoutSingleAccessoryForBulk(
         Accessory $accessory,
-        SnipeModel $target,
+        AmsModel $target,
         ?string $note,
         $checkoutAt,
     ): ?string {
@@ -250,10 +250,10 @@ class BulkAccessoriesController extends Controller
      * Resolve the User / Asset / Location target for bulk checkout
      * from the validated request. Inlined rather than pulling in
      * CheckInOutTrait so this class doesn't inherit updateAssetLocation()
-     * (unused here, and its SnipeModel property accesses trigger
+     * (unused here, and its AmsModel property accesses trigger
      * phpstan's writeOnly reports in every consumer of the trait).
      */
-    private function resolveCheckoutTarget(BulkAccessoryCheckoutRequest $request): SnipeModel
+    private function resolveCheckoutTarget(BulkAccessoryCheckoutRequest $request): AmsModel
     {
         return match ($request->input('checkout_to_type')) {
             'location' => Location::findOrFail($request->input('assigned_location')),
@@ -417,7 +417,7 @@ class BulkAccessoriesController extends Controller
             }
 
             // Note: the image file is deliberately preserved across this
-            // soft-delete. Snipe-IT's `snipeit:purge` command permanently
+            // soft-delete. AMS's `ams:purge` command permanently
             // removes it later when the row is force-deleted. Keeping
             // the file here means a restored soft-deleted row still has
             // its image.

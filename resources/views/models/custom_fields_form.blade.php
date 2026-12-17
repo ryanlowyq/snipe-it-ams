@@ -56,7 +56,7 @@
               @elseif ($field->element=='checkbox')
                     <!-- Checkbox -->
                     {{-- The `isset($item)` branch below reads
-                         the stored value through SnipeCrypt (since 8.8.4),
+                         the stored value through AmsCrypt (since 8.8.4),
                          which auto-decrypts for every reader. Gate the
                          comparison on viewKeys so a caller without
                          assets.view.encrypted_custom_fields cannot
@@ -150,7 +150,7 @@
                         @php
                             $format_icon = \App\Models\CustomField::iconForFormat($field->format);
                             // MAC fields get a client-side input mask (see
-                            // window.snipeitInitMacAddressMask in snipeit.js)
+                            // window.amsInitMacAddressMask in ams.js)
                             // that normalizes any hex-shaped paste to the
                             // colon-separated AA:BB:CC:DD:EE:FF form the
                             // backend rule enforces. Both branches below
@@ -206,7 +206,7 @@
                   <?php
                   $errormessage = $errors->first($field->db_column_name());
                   if ($errormessage) {
-                      $errormessage = preg_replace('/ snipeit /', '', $errormessage);
+                      $errormessage = preg_replace('/ ams /', '', $errormessage);
                       echo '<span class="alert-msg" role="alert" aria-live="assertive">'.$errormessage.'</span>';
                   }
                   ?>

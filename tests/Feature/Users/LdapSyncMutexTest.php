@@ -30,7 +30,7 @@ class LdapSyncMutexTest extends TestCase
         $this->settings->set(['ldap_enabled' => '1']);
         Cache::store('file')->put(LdapSync::LDAP_SYNC_LOCK, true, now()->addMinutes(30));
 
-        $this->artisan('snipeit:ldap-sync')
+        $this->artisan('ams:ldap-sync')
             ->expectsOutput(trans('general.operation_already_running', ['operation' => trans('general.ldap_sync')]))
             ->assertExitCode(1);
     }
@@ -40,7 +40,7 @@ class LdapSyncMutexTest extends TestCase
         $this->settings->set(['ldap_enabled' => '1']);
         Cache::store('file')->put(LdapSync::LDAP_SYNC_LOCK, true, now()->addMinutes(30));
 
-        $exitCode = Artisan::call('snipeit:ldap-sync', ['--json_summary' => true]);
+        $exitCode = Artisan::call('ams:ldap-sync', ['--json_summary' => true]);
         $output = Artisan::output();
 
         $this->assertSame(1, $exitCode);
@@ -90,7 +90,7 @@ class LdapSyncMutexTest extends TestCase
         $this->getFunctionMock('App\\Models', 'ldap_error')
             ->expects($this->once())->willReturn('Invalid credentials');
 
-        $exitCode = Artisan::call('snipeit:ldap-sync');
+        $exitCode = Artisan::call('ams:ldap-sync');
 
         $this->assertSame(1, $exitCode, 'A bind-side failure must bubble up as exit code 1 rather than coerce to 0.');
     }

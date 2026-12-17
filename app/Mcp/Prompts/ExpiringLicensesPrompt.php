@@ -12,7 +12,7 @@ use Laravel\Mcp\Server\Prompts\Argument;
 #[Name('expiring_licenses')]
 #[Title('Expiring Licenses')]
 #[Description('Review license seat usage and flag licenses expiring within a given number of days')]
-class ExpiringLicensesPrompt extends SnipePrompt
+class ExpiringLicensesPrompt extends AmsPrompt
 {
     public function handle(Request $request): Response
     {

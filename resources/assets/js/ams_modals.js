@@ -1,8 +1,8 @@
 /* 
  * 
- * Snipe-IT Universal Modal support
+ * AMS Universal Modal support
  * 
- * Enables modal dialogs to create sub-resources throughout Snipe-IT
+ * Enables modal dialogs to create sub-resources throughout AMS
  * 
  */
 
@@ -75,7 +75,7 @@ $(function () {
         //do we need to re-select2 this, after load? Probably.
         $('#createModal').find('select.select2').select2();
         // Initialize the ajaxy select2 with images.
-        // This is a copy/paste of the code from snipeit.js, would be great to only have this in one place.
+        // This is a copy/paste of the code from ams.js, would be great to only have this in one place.
 
         // Scoped to #createModal so re-initialization only touches newly-loaded
         // modal selects, not every js-data-ajax on the host page. Unscoped
@@ -212,7 +212,7 @@ function formatDatalistSafe(datalist) {
          * We are specifically chosing empty alt-text below, because this 
          * image conveys no additional information, relative to the text
          * that will *always* be there in any select2 list that is in use
-         * in Snipe-IT. If that changes, we would probably want to change
+         * in AMS. If that changes, we would probably want to change
          * some signatures of some functions, but right now, we don't want
          * screen readers to say "HP SuperJet 5000, .... picture of HP 
          * SuperJet 5000..." and so on, for every single row in a list of

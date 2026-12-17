@@ -4,7 +4,7 @@ namespace App\Mcp\Prompts;
 
 use Laravel\Mcp\Server\Prompt;
 
-abstract class SnipePrompt extends Prompt
+abstract class AmsPrompt extends Prompt
 {
     /**
      * Returns a trailing instruction telling the model which language to respond in,

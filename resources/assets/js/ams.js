@@ -42,7 +42,7 @@ window.ClipboardJS = require('clipboard')
 /**
  * Module containing core application logic.
  * @param  {jQuery} $        Insulated jQuery object
- * @param  {JSON} settings Insulated `window.snipeit.settings` object.
+ * @param  {JSON} settings Insulated `window.ams.settings` object.
  * @return {IIFE}          Immediately invoked. Returns self.
  */
 
@@ -1357,7 +1357,7 @@ $(function () {
              * We are specifically chosing empty alt-text below, because this
              * image conveys no additional information, relative to the text
              * that will *always* be there in any select2 list that is in use
-             * in Snipe-IT. If that changes, we would probably want to change
+             * in AMS. If that changes, we would probably want to change
              * some signatures of some functions, but right now, we don't want
              * screen readers to say "HP SuperJet 5000, .... picture of HP
              * SuperJet 5000..." and so on, for every single row in a list of
@@ -1377,7 +1377,7 @@ $(function () {
             // passed on the ajax row payload. Used by the activity
             // report toolbar's static item_type / target_type /
             // action_type pickers so each row renders with its matching
-            // Snipe-IT entity icon alongside the label.
+            // AMS entity icon alongside the label.
             var inner_div = $("<div style='width: 20px;'>");
             var icon = $('<i aria-hidden="true"></i>');
             icon.attr('class', datalist.icon);
@@ -1483,7 +1483,7 @@ $(function () {
         // user_add() flow, etc.) can trigger the sync once the selector is
         // visible. Standalone checkout pages don't need to call this — the
         // initial-render block below handles them.
-        window.snipeitSyncCheckoutToTypeUi = syncCheckoutToTypeUi;
+        window.amsSyncCheckoutToTypeUi = syncCheckoutToTypeUi;
 
         // Apply the current radio selection on initial render unless the page
         // has explicitly hidden the selector via an inline style="display:none"
@@ -1530,13 +1530,13 @@ $(function () {
     // Tables inside a hidden tab pane initialize with a zero-width
     // container, so their column widths and any sticky-column offsets
     // computed from those widths never recover on their own once the
-    // pane becomes visible. Force a resetView on any snipe-tables
+    // pane becomes visible. Force a resetView on any ams-tables
     // inside the newly-shown pane so column widths + sticky offsets
     // re-measure against the now-visible container.
     $('body').on('shown.bs.tab', 'a[data-toggle="tab"]', function (e) {
         var pane = $(e.target).attr('href');
         if (!pane) return;
-        $(pane).find('.snipe-table').each(function () {
+        $(pane).find('.ams-table').each(function () {
             if ($(this).data('bootstrap.table')) {
                 $(this).bootstrapTable('resetView');
             }
@@ -2030,11 +2030,11 @@ $(function () {
     // widths from the initial layout and doesn't recompute when the
     // window width changes. Debounce so a drag-resize doesn't fire
     // resetView on every intermediate pixel.
-    var snipeTableResizeTimer;
+    var amsTableResizeTimer;
     $(window).on('resize', function () {
-        clearTimeout(snipeTableResizeTimer);
-        snipeTableResizeTimer = setTimeout(function () {
-            $('.snipe-table').each(function () {
+        clearTimeout(amsTableResizeTimer);
+        amsTableResizeTimer = setTimeout(function () {
+            $('.ams-table').each(function () {
                 if ($(this).data('bootstrap.table')) {
                     $(this).bootstrapTable('resetView');
                 }
@@ -2169,7 +2169,7 @@ $(document).ready(function () {
     // asset create/edit when the model changes) can re-run the init on the
     // freshly-inserted elements. Pass a jQuery scope to narrow the search;
     // omit to init every uninitialised picker on the page.
-    window.snipeitInitDatetimepickers = function (scope) {
+    window.amsInitDatetimepickers = function (scope) {
         var $targets = scope ? $(scope).find('[data-provide="datetimepicker"]') : $('[data-provide="datetimepicker"]');
         $targets.each(initDatetimepicker);
     };
@@ -2247,13 +2247,13 @@ $(document).ready(function () {
             if (!$start.length || !$end.length) {
                 return;
             }
-            $start.off('dp.change.snipeitDateRange').on('dp.change.snipeitDateRange', function (e) {
+            $start.off('dp.change.amsDateRange').on('dp.change.amsDateRange', function (e) {
                 var picker = $end.data('DateTimePicker');
                 if (picker) {
                     picker.minDate(e.date);
                 }
             });
-            $end.off('dp.change.snipeitDateRange').on('dp.change.snipeitDateRange', function (e) {
+            $end.off('dp.change.amsDateRange').on('dp.change.amsDateRange', function (e) {
                 var picker = $start.data('DateTimePicker');
                 if (picker) {
                     picker.maxDate(e.date);
@@ -2268,8 +2268,8 @@ $(document).ready(function () {
     // order the admin picked in Localization settings. Runs once before any
     // picker is initialized; downstream code that formats using moment's w/W
     // tokens will pick up the same value.
-    if (window.snipeit && window.snipeit.settings && typeof window.snipeit.settings.first_day_of_week === 'number') {
-        moment.updateLocale(moment.locale(), { week: { dow: window.snipeit.settings.first_day_of_week } });
+    if (window.ams && window.ams.settings && typeof window.ams.settings.first_day_of_week === 'number') {
+        moment.updateLocale(moment.locale(), { week: { dow: window.ams.settings.first_day_of_week } });
     }
 
     // MAC-address input mask. Custom fields with format=MAC render as
@@ -2282,7 +2282,7 @@ $(document).ready(function () {
     // space-separated) all normalize to the canonical AA:BB:CC:DD:EE:FF
     // form the backend expects.
     //
-    // Exposed on window (matching snipeitInitDatetimepickers above) so
+    // Exposed on window (matching amsInitDatetimepickers above) so
     // the asset edit form's AJAX custom-fields-reload handler can
     // re-init the mask on inputs that only exist after the model
     // changes and a fresh custom_fields_form.blade.php partial is
@@ -2292,11 +2292,11 @@ $(document).ready(function () {
     // The .mac-address-input class is applied in resources/views/models/
     // custom_fields_form.blade.php on both text-input branches
     // (format-icon wrapper AND bare input) when $field->format === 'MAC'.
-    window.snipeitInitMacAddressMask = function (scope) {
+    window.amsInitMacAddressMask = function (scope) {
         var $targets = scope ? $(scope).find('.mac-address-input') : $('.mac-address-input');
         $targets
-            .off('input.snipeitMacMask')
-            .on('input.snipeitMacMask', function () {
+            .off('input.amsMacMask')
+            .on('input.amsMacMask', function () {
                 // Trim leading/trailing whitespace first so a paste like
                 // "  AA:BB:CC:DD:EE:FF\n" from a spreadsheet cell doesn't
                 // eat one of the trailing hex chars into the substring cap.
@@ -2309,9 +2309,9 @@ $(document).ready(function () {
             });
     };
 
-    window.snipeitInitDatetimepickers();
+    window.amsInitDatetimepickers();
     initDateRangeLinking();
-    window.snipeitInitMacAddressMask();
+    window.amsInitMacAddressMask();
 });
 
 
@@ -3194,13 +3194,13 @@ $(function () {
         // Resolution order for the "Processing..." label:
         //   1. The button's own data-processing-label (lets a specific button
         //      say something more precise, e.g. "Running backup...").
-        //   2. The layout-provided translated default on window.snipeit.i18n,
+        //   2. The layout-provided translated default on window.ams.i18n,
         //      populated by layouts/default.blade.php. Covers every raw
         //      <button type="submit"> in the app without needing data attrs.
         //   3. If neither is set, skip the label swap and just disable so we
         //      never fall back to an English string from this file.
         var processingLabel = $btn.data('processing-label')
-            || (window.snipeit && window.snipeit.i18n && window.snipeit.i18n.processing);
+            || (window.ams && window.ams.i18n && window.ams.i18n.processing);
 
         $btn.data('original-html', $btn.html());
         $btn.prop('disabled', true);

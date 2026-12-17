@@ -188,7 +188,7 @@ class KandjiAdapterTest extends TestCase
 
         // 22:11:37 UTC on 2026-01-15 is 14:11:37 the same day in Pacific
         // standard time. The stored naive string must match the Pacific
-        // wall clock, same as every other naive datetime Snipe-IT writes
+        // wall clock, same as every other naive datetime AMS writes
         // under the same config.
         $this->assertDatabaseHas('asset_external_sources', [
             'source' => 'kandji',

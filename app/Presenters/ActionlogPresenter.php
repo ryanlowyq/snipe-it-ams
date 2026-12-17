@@ -187,7 +187,7 @@ class ActionlogPresenter extends Presenter
                 continue;
             }
 
-            if (str_starts_with($key, '_snipeit_')) {
+            if (\Illuminate\Support\Str::startsWith($key, ['_ams_', '_snipeit_'])) {
                 $labels[] = $customFields[$key] ?? $key;
 
                 continue;
@@ -222,7 +222,7 @@ class ActionlogPresenter extends Presenter
         // filename as a link to the download endpoint when one is available.
         if ($this->action_type == 'uploaded') {
             if ($this->filename != '') {
-                return '<a href="' . e($this->uploads_file_url()) . '">' . e($this->filename) . '</a>';
+                return '<a href="'.e($this->uploads_file_url()).'">'.e($this->filename).'</a>';
             }
 
             return '';

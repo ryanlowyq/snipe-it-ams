@@ -4,7 +4,7 @@ namespace App\Mcp\Tools;
 
 use App\Enums\McpScope;
 use App\Helpers\Helper;
-use App\Mcp\Traits\SnipeMcpTool;
+use App\Mcp\Traits\AmsMcpTool;
 use App\Models\Asset;
 use Illuminate\Contracts\JsonSchema\JsonSchema;
 use Illuminate\Support\Facades\Gate;
@@ -19,11 +19,11 @@ use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
 #[Name('show_asset')]
 #[Title('Show Asset Details')]
-#[Description('Look up a single Snipe-IT asset by asset tag or numeric ID and return its full details')]
+#[Description('Look up a single AMS asset by asset tag or numeric ID and return its full details')]
 #[IsReadOnly]
 class ShowAssetTool extends Tool
 {
-    use SnipeMcpTool;
+    use AmsMcpTool;
 
     public function handle(Request $request): ResponseFactory
     {
@@ -127,7 +127,7 @@ class ShowAssetTool extends Tool
             $raw = $asset->{$field->db_column};
 
             if ($field->isFieldDecryptable($raw)) {
-                // Decryption is handled transparently by the SnipeCrypt cast
+                // Decryption is handled transparently by the AmsCrypt cast
                 // applied to encrypted custom-field attributes
                 $value = Gate::allows('assets.view.encrypted_custom_fields')
                     ? $raw

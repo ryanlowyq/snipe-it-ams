@@ -2,14 +2,14 @@
 
 namespace Tests\Feature\CustomFields;
 
-use App\Casts\SnipeBoolean;
-use App\Casts\SnipeCrypt;
+use App\Casts\AmsBoolean;
+use App\Casts\AmsCrypt;
 use App\Models\Asset;
 use App\Models\AssetModel;
 use App\Models\CustomField;
 use App\Models\CustomFieldset;
-use App\Services\CustomFieldsetCache;
 use App\Models\User;
+use App\Services\CustomFieldsetCache;
 use Illuminate\Database\Eloquent\Relations\Relation;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Crypt;
@@ -107,13 +107,13 @@ class CustomFieldCastsTest extends TestCase
         $second = AssetModel::factory()->hasMultipleCustomFields([$boolean])->create();
         $asset = Asset::factory()->create(['model_id' => $first->id]);
 
-        $this->assertSame(SnipeCrypt::class, $asset->getCasts()[$encrypted->db_column_name()]);
+        $this->assertSame(AmsCrypt::class, $asset->getCasts()[$encrypted->db_column_name()]);
         $this->assertSame($first->fieldset_id, $asset->custom_fieldset->id);
 
         $asset->model_id = $second->id;
 
         $this->assertArrayNotHasKey($encrypted->db_column_name(), $asset->getCasts());
-        $this->assertSame(SnipeBoolean::class, $asset->getCasts()[$boolean->db_column_name()]);
+        $this->assertSame(AmsBoolean::class, $asset->getCasts()[$boolean->db_column_name()]);
         $this->assertSame($second->fieldset_id, $asset->custom_fieldset->id);
 
         $asset->model_id = null;
@@ -147,7 +147,7 @@ class CustomFieldCastsTest extends TestCase
             $asset->mergeCasts(['extra_attribute' => 'boolean']);
             for ($i = 0; $i < 10; $i++) {
                 $casts = $asset->getCasts();
-                $this->assertSame(SnipeCrypt::class, $casts[$field->db_column_name()]);
+                $this->assertSame(AmsCrypt::class, $casts[$field->db_column_name()]);
                 $this->assertSame('boolean', $casts['extra_attribute']);
             }
             $this->assertCount(0, DB::getQueryLog());
@@ -172,7 +172,7 @@ class CustomFieldCastsTest extends TestCase
         };
 
         $asset->setRawAttributes(['direct_fieldset_id' => $fieldset->id]);
-        $this->assertSame(SnipeCrypt::class, $asset->getCasts()[$field->db_column_name()]);
+        $this->assertSame(AmsCrypt::class, $asset->getCasts()[$field->db_column_name()]);
         $this->assertSame($fieldset->id, $asset->custom_fieldset->id);
     }
 
@@ -196,7 +196,7 @@ class CustomFieldCastsTest extends TestCase
 
         try {
             $this->assertSame(
-                SnipeCrypt::class,
+                AmsCrypt::class,
                 $second->getCasts()[$field->db_column_name()]
             );
 
@@ -256,7 +256,7 @@ class CustomFieldCastsTest extends TestCase
         $first->setRawAttributes(['model_id' => $model->id]);
 
         $this->assertSame(
-            SnipeCrypt::class,
+            AmsCrypt::class,
             $first->getCasts()[$encrypted->db_column_name()]
         );
 
@@ -274,7 +274,7 @@ class CustomFieldCastsTest extends TestCase
         );
 
         $this->assertSame(
-            SnipeBoolean::class,
+            AmsBoolean::class,
             $casts[$boolean->db_column_name()]
         );
     }
@@ -304,7 +304,7 @@ class CustomFieldCastsTest extends TestCase
         $second = new Asset;
         $second->setRawAttributes(['model_id' => $model->id]);
 
-        $this->assertSame(SnipeCrypt::class, $second->getCasts()[$column]);
+        $this->assertSame(AmsCrypt::class, $second->getCasts()[$column]);
     }
 
     public function test_detaching_a_field_invalidates_the_shared_cache(): void
@@ -321,7 +321,7 @@ class CustomFieldCastsTest extends TestCase
 
         $column = $encrypted->db_column_name();
 
-        $this->assertSame(SnipeCrypt::class, $first->getCasts()[$column]);
+        $this->assertSame(AmsCrypt::class, $first->getCasts()[$column]);
 
         $fieldset->fields()->detach($encrypted->id);
 
@@ -345,7 +345,7 @@ class CustomFieldCastsTest extends TestCase
 
         $column = $encrypted->db_column_name();
 
-        $this->assertSame(SnipeCrypt::class, $first->getCasts()[$column]);
+        $this->assertSame(AmsCrypt::class, $first->getCasts()[$column]);
 
         $fieldset->fields()->detach();
 
@@ -372,7 +372,7 @@ class CustomFieldCastsTest extends TestCase
         $first->setRawAttributes(['model_id' => $model->id]);
 
         $this->assertSame(
-            SnipeCrypt::class,
+            AmsCrypt::class,
             $first->getCasts()[$encrypted->db_column_name()]
         );
 
@@ -389,7 +389,7 @@ class CustomFieldCastsTest extends TestCase
         $casts = $second->getCasts();
 
         $this->assertArrayNotHasKey($encrypted->db_column_name(), $casts);
-        $this->assertSame(SnipeBoolean::class, $casts[$boolean->db_column_name()]);
+        $this->assertSame(AmsBoolean::class, $casts[$boolean->db_column_name()]);
     }
 
     public function test_updating_a_custom_field_invalidates_the_shared_cache(): void
@@ -409,7 +409,7 @@ class CustomFieldCastsTest extends TestCase
         $column = $field->db_column_name();
 
         $this->assertSame(
-            \App\Casts\SnipeFlattenArray::class,
+            \App\Casts\AmsFlattenArray::class,
             $first->getCasts()[$column]
         );
 
@@ -420,7 +420,7 @@ class CustomFieldCastsTest extends TestCase
         $second->setRawAttributes(['model_id' => $model->id]);
 
         $this->assertSame(
-            SnipeBoolean::class,
+            AmsBoolean::class,
             $second->getCasts()[$column]
         );
     }
@@ -437,7 +437,7 @@ class CustomFieldCastsTest extends TestCase
 
         $column = $field->db_column_name();
 
-        $this->assertSame(SnipeCrypt::class, $first->getCasts()[$column]);
+        $this->assertSame(AmsCrypt::class, $first->getCasts()[$column]);
 
         $this->assertTrue($field->delete());
 
@@ -446,5 +446,4 @@ class CustomFieldCastsTest extends TestCase
 
         $this->assertArrayNotHasKey($column, $second->getCasts());
     }
-
 }

@@ -327,7 +327,7 @@ class ActionlogFmcsTenantScopedItemTest extends TestCase
 
     public function test_shared_locations_setting_leaves_location_action_logs_cross_tenant_visible(): void
     {
-        // scope_locations_fmcs = 0 (the default) tells Snipe-IT that
+        // scope_locations_fmcs = 0 (the default) tells AMS that
         // Locations are cross-tenant shared, and Company::scope-
         // CompanyablesDirectly short-circuits the locations table
         // entirely. Location action_logs need to follow the same rule

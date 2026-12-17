@@ -134,7 +134,7 @@
                         data-sort-name="created_at"
                         id="activityReport"
                     data-url="{{ $canManageReports ? route('api.activity.index') : route('api.dashboard.activity') }}"
-                    class="table table-striped snipe-table snipe-table--sticky-right-1"
+                    class="table table-striped ams-table ams-table--sticky-right-1"
                         data-export-options='{
                         "fileName": "activity-report-{{ date('Y-m-d') }}",
                         "ignoreColumn": ["actions","image","change","checkbox","checkincheckout","icon"]
@@ -166,7 +166,7 @@
     //   item          select2 of ActivityItemType short names
     //   target        same list, filters on action_logs.target_type
     //   action_type   select2 of ActionType enum values
-    //   created_by    ajax user picker (FMCS-scoped by snipeit.js)
+    //   created_by    ajax user picker (FMCS-scoped by ams.js)
     //   created_at    date-range, joined as `YYYY-MM-DD..YYYY-MM-DD`
     //
     // Field names match the Actionlog::filterableFields() keys so the

@@ -23,11 +23,11 @@
                          see the dashboard but can't reach the alert-
                          threshold setting. --}}
                     <span data-tooltip="true"
-                          title="{{ trans('general.dashboard_low_stock_help', ['threshold' => (int) $snipeSettings->alert_threshold]) }}"
+                          title="{{ trans('general.dashboard_low_stock_help', ['threshold' => (int) $amsSettings->alert_threshold]) }}"
                           class="text-muted"
                           style="cursor: help;">
                         <x-icon type="more-info" class="fa-fw"/>
-                        <span class="sr-only">{{ trans('general.dashboard_low_stock_help', ['threshold' => (int) $snipeSettings->alert_threshold]) }}</span>
+                        <span class="sr-only">{{ trans('general.dashboard_low_stock_help', ['threshold' => (int) $amsSettings->alert_threshold]) }}</span>
                     </span>
                 </h2>
                 <div class="box-tools pull-right">
@@ -54,7 +54,7 @@
                     data-show-export="false"
                     data-empty-message="{{ trans('general.dashboard_low_stock_empty') }}"
                     id="dashLowStock"
-                    class="table table-striped snipe-table snipe-table--sticky-right-1"
+                    class="table table-striped ams-table ams-table--sticky-right-1"
                     data-url="{{ route('api.low-stock.index', ['limit' => 25]) }}">
                     <thead>
                         <tr>

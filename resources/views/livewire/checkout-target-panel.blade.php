@@ -35,7 +35,7 @@
                                         <tr>
                                             <td>
                                                 @if ($asset->getImageUrl() ?? null)
-                                                    <img src="{{ $asset->getImageUrl() }}" style="max-height: {{ $snipeSettings->thumbnail_max_h }}px; width: auto;" alt="">
+                                                    <img src="{{ $asset->getImageUrl() }}" style="max-height: {{ $amsSettings->thumbnail_max_h }}px; width: auto;" alt="">
                                                 @endif
                                             </td>
                                             <td>

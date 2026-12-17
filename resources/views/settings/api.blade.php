@@ -175,7 +175,7 @@
                                     data-sort-order="desc"
                                     data-sort-name="created_at"
                                     id="PendingOauthClientsTable"
-                                    class="table table-striped snipe-table"
+                                    class="table table-striped ams-table"
                                 >
                                     <thead>
                                         <tr>

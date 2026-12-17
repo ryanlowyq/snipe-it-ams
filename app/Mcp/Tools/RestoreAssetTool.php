@@ -3,7 +3,7 @@
 namespace App\Mcp\Tools;
 
 use App\Enums\McpScope;
-use App\Mcp\Traits\SnipeMcpTool;
+use App\Mcp\Traits\AmsMcpTool;
 use App\Models\Asset;
 use Illuminate\Contracts\JsonSchema\JsonSchema;
 use Illuminate\Support\Facades\Gate;
@@ -17,10 +17,10 @@ use Laravel\Mcp\Server\Tool;
 
 #[Name('restore_asset')]
 #[Title('Restore Asset')]
-#[Description('Restore a soft-deleted Snipe-IT asset')]
+#[Description('Restore a soft-deleted AMS asset')]
 class RestoreAssetTool extends Tool
 {
-    use SnipeMcpTool;
+    use AmsMcpTool;
 
     public function handle(Request $request): ResponseFactory
     {

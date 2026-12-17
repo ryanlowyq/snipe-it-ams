@@ -481,7 +481,7 @@ parameters:
 			path: app/Http/Controllers/Accessories/AccessoriesController.php
 
 		-
-			message: '#^Call to an undefined method App\\Models\\SnipeModel\:\:getErrors\(\)\.$#'
+			message: '#^Call to an undefined method App\\Models\\AmsModel\:\:getErrors\(\)\.$#'
 			identifier: method.notFound
 			count: 2
 			path: app/Http/Controllers/Accessories/AccessoriesController.php
@@ -523,13 +523,13 @@ parameters:
 			path: app/Http/Controllers/Accessories/AccessoryCheckoutController.php
 
 		-
-			message: '#^Property App\\Models\\SnipeModel\:\:\$location_id is not readable\.$#'
+			message: '#^Property App\\Models\\AmsModel\:\:\$location_id is not readable\.$#'
 			identifier: property.writeOnly
 			count: 3
 			path: app/Http/Controllers/Accessories/AccessoryCheckoutController.php
 
 		-
-			message: '#^Property App\\Models\\SnipeModel\:\:\$rtd_location_id is not readable\.$#'
+			message: '#^Property App\\Models\\AmsModel\:\:\$rtd_location_id is not readable\.$#'
 			identifier: property.writeOnly
 			count: 1
 			path: app/Http/Controllers/Accessories/AccessoryCheckoutController.php
@@ -553,13 +553,13 @@ parameters:
 			path: app/Http/Controllers/Api/AccessoriesController.php
 
 		-
-			message: '#^Call to an undefined method App\\Models\\SnipeModel\:\:adjustQuantity\(\)\.$#'
+			message: '#^Call to an undefined method App\\Models\\AmsModel\:\:adjustQuantity\(\)\.$#'
 			identifier: method.notFound
 			count: 1
 			path: app/Http/Controllers/Api/AccessoriesController.php
 
 		-
-			message: '#^Call to an undefined method App\\Models\\SnipeModel\:\:getErrors\(\)\.$#'
+			message: '#^Call to an undefined method App\\Models\\AmsModel\:\:getErrors\(\)\.$#'
 			identifier: method.notFound
 			count: 2
 			path: app/Http/Controllers/Api/AccessoriesController.php
@@ -589,25 +589,25 @@ parameters:
 			path: app/Http/Controllers/Api/AccessoriesController.php
 
 		-
-			message: '#^Property App\\Models\\SnipeModel\:\:\$location_id is not readable\.$#'
+			message: '#^Property App\\Models\\AmsModel\:\:\$location_id is not readable\.$#'
 			identifier: property.writeOnly
 			count: 3
 			path: app/Http/Controllers/Api/AccessoriesController.php
 
 		-
-			message: '#^Property App\\Models\\SnipeModel\:\:\$rtd_location_id is not readable\.$#'
+			message: '#^Property App\\Models\\AmsModel\:\:\$rtd_location_id is not readable\.$#'
 			identifier: property.writeOnly
 			count: 1
 			path: app/Http/Controllers/Api/AccessoriesController.php
 
 		-
-			message: '#^Access to an undefined property App\\Models\\SnipeModel\:\:\$fieldset_id\.$#'
+			message: '#^Access to an undefined property App\\Models\\AmsModel\:\:\$fieldset_id\.$#'
 			identifier: property.notFound
 			count: 1
 			path: app/Http/Controllers/Api/AssetModelsController.php
 
 		-
-			message: '#^Call to an undefined method App\\Models\\SnipeModel\:\:getErrors\(\)\.$#'
+			message: '#^Call to an undefined method App\\Models\\AmsModel\:\:getErrors\(\)\.$#'
 			identifier: method.notFound
 			count: 2
 			path: app/Http/Controllers/Api/AssetModelsController.php
@@ -667,7 +667,7 @@ parameters:
 			path: app/Http/Controllers/Api/AssetsController.php
 
 		-
-			message: '#^Call to an undefined method App\\Models\\SnipeModel\:\:getErrors\(\)\.$#'
+			message: '#^Call to an undefined method App\\Models\\AmsModel\:\:getErrors\(\)\.$#'
 			identifier: method.notFound
 			count: 2
 			path: app/Http/Controllers/Api/CategoriesController.php
@@ -709,7 +709,7 @@ parameters:
 			path: app/Http/Controllers/Api/CompaniesController.php
 
 		-
-			message: '#^Call to an undefined method App\\Models\\SnipeModel\:\:getErrors\(\)\.$#'
+			message: '#^Call to an undefined method App\\Models\\AmsModel\:\:getErrors\(\)\.$#'
 			identifier: method.notFound
 			count: 2
 			path: app/Http/Controllers/Api/CompaniesController.php
@@ -721,13 +721,13 @@ parameters:
 			path: app/Http/Controllers/Api/ComponentsController.php
 
 		-
-			message: '#^Call to an undefined method App\\Models\\SnipeModel\:\:adjustQuantity\(\)\.$#'
+			message: '#^Call to an undefined method App\\Models\\AmsModel\:\:adjustQuantity\(\)\.$#'
 			identifier: method.notFound
 			count: 1
 			path: app/Http/Controllers/Api/ComponentsController.php
 
 		-
-			message: '#^Call to an undefined method App\\Models\\SnipeModel\:\:getErrors\(\)\.$#'
+			message: '#^Call to an undefined method App\\Models\\AmsModel\:\:getErrors\(\)\.$#'
 			identifier: method.notFound
 			count: 2
 			path: app/Http/Controllers/Api/ComponentsController.php
@@ -793,13 +793,13 @@ parameters:
 			path: app/Http/Controllers/Api/ConsumablesController.php
 
 		-
-			message: '#^Call to an undefined method App\\Models\\SnipeModel\:\:adjustQuantity\(\)\.$#'
+			message: '#^Call to an undefined method App\\Models\\AmsModel\:\:adjustQuantity\(\)\.$#'
 			identifier: method.notFound
 			count: 1
 			path: app/Http/Controllers/Api/ConsumablesController.php
 
 		-
-			message: '#^Call to an undefined method App\\Models\\SnipeModel\:\:getErrors\(\)\.$#'
+			message: '#^Call to an undefined method App\\Models\\AmsModel\:\:getErrors\(\)\.$#'
 			identifier: method.notFound
 			count: 2
 			path: app/Http/Controllers/Api/ConsumablesController.php
@@ -847,13 +847,13 @@ parameters:
 			path: app/Http/Controllers/Api/CustomFieldsetsController.php
 
 		-
-			message: '#^Access to an undefined property App\\Models\\SnipeModel\:\:\$created_by\.$#'
+			message: '#^Access to an undefined property App\\Models\\AmsModel\:\:\$created_by\.$#'
 			identifier: property.notFound
 			count: 1
 			path: app/Http/Controllers/Api/DepartmentsController.php
 
 		-
-			message: '#^Call to an undefined method App\\Models\\SnipeModel\:\:getErrors\(\)\.$#'
+			message: '#^Call to an undefined method App\\Models\\AmsModel\:\:getErrors\(\)\.$#'
 			identifier: method.notFound
 			count: 2
 			path: app/Http/Controllers/Api/DepartmentsController.php
@@ -913,7 +913,7 @@ parameters:
 			path: app/Http/Controllers/Api/LocationsController.php
 
 		-
-			message: '#^Access to an undefined property App\\Models\\SnipeModel\:\:\$company\.$#'
+			message: '#^Access to an undefined property App\\Models\\AmsModel\:\:\$company\.$#'
 			identifier: property.notFound
 			count: 2
 			path: app/Http/Controllers/Api/LocationsController.php
@@ -925,13 +925,13 @@ parameters:
 			path: app/Http/Controllers/Api/LocationsController.php
 
 		-
-			message: '#^Call to an undefined method App\\Models\\SnipeModel\:\:getErrors\(\)\.$#'
+			message: '#^Call to an undefined method App\\Models\\AmsModel\:\:getErrors\(\)\.$#'
 			identifier: method.notFound
 			count: 2
 			path: app/Http/Controllers/Api/LocationsController.php
 
 		-
-			message: '#^Call to an undefined method App\\Models\\SnipeModel\:\:isValid\(\)\.$#'
+			message: '#^Call to an undefined method App\\Models\\AmsModel\:\:isValid\(\)\.$#'
 			identifier: method.notFound
 			count: 1
 			path: app/Http/Controllers/Api/LocationsController.php
@@ -949,13 +949,13 @@ parameters:
 			path: app/Http/Controllers/Api/LocationsController.php
 
 		-
-			message: '#^Property App\\Models\\SnipeModel\:\:\$company_id is not readable\.$#'
+			message: '#^Property App\\Models\\AmsModel\:\:\$company_id is not readable\.$#'
 			identifier: property.writeOnly
 			count: 3
 			path: app/Http/Controllers/Api/LocationsController.php
 
 		-
-			message: '#^Property App\\Models\\SnipeModel\:\:\$parent_id is not readable\.$#'
+			message: '#^Property App\\Models\\AmsModel\:\:\$parent_id is not readable\.$#'
 			identifier: property.writeOnly
 			count: 4
 			path: app/Http/Controllers/Api/LocationsController.php
@@ -979,7 +979,7 @@ parameters:
 			path: app/Http/Controllers/Api/MaintenancesController.php
 
 		-
-			message: '#^Call to an undefined method App\\Models\\SnipeModel\:\:getErrors\(\)\.$#'
+			message: '#^Call to an undefined method App\\Models\\AmsModel\:\:getErrors\(\)\.$#'
 			identifier: method.notFound
 			count: 2
 			path: app/Http/Controllers/Api/ManufacturersController.php
@@ -1057,7 +1057,7 @@ parameters:
 			path: app/Http/Controllers/Api/SuppliersController.php
 
 		-
-			message: '#^Call to an undefined method App\\Models\\SnipeModel\:\:getErrors\(\)\.$#'
+			message: '#^Call to an undefined method App\\Models\\AmsModel\:\:getErrors\(\)\.$#'
 			identifier: method.notFound
 			count: 2
 			path: app/Http/Controllers/Api/SuppliersController.php
@@ -1141,13 +1141,13 @@ parameters:
 			path: app/Http/Controllers/Assets/AssetCheckoutController.php
 
 		-
-			message: '#^Property App\\Models\\SnipeModel\:\:\$location_id is not readable\.$#'
+			message: '#^Property App\\Models\\AmsModel\:\:\$location_id is not readable\.$#'
 			identifier: property.writeOnly
 			count: 3
 			path: app/Http/Controllers/Assets/AssetCheckoutController.php
 
 		-
-			message: '#^Property App\\Models\\SnipeModel\:\:\$rtd_location_id is not readable\.$#'
+			message: '#^Property App\\Models\\AmsModel\:\:\$rtd_location_id is not readable\.$#'
 			identifier: property.writeOnly
 			count: 1
 			path: app/Http/Controllers/Assets/AssetCheckoutController.php
@@ -1237,13 +1237,13 @@ parameters:
 			path: app/Http/Controllers/Assets/BulkAssetsController.php
 
 		-
-			message: '#^Property App\\Models\\SnipeModel\:\:\$location_id is not readable\.$#'
+			message: '#^Property App\\Models\\AmsModel\:\:\$location_id is not readable\.$#'
 			identifier: property.writeOnly
 			count: 3
 			path: app/Http/Controllers/Assets/BulkAssetsController.php
 
 		-
-			message: '#^Property App\\Models\\SnipeModel\:\:\$rtd_location_id is not readable\.$#'
+			message: '#^Property App\\Models\\AmsModel\:\:\$rtd_location_id is not readable\.$#'
 			identifier: property.writeOnly
 			count: 1
 			path: app/Http/Controllers/Assets/BulkAssetsController.php
@@ -1315,13 +1315,13 @@ parameters:
 			path: app/Http/Controllers/BulkSuppliersController.php
 
 		-
-			message: '#^Call to an undefined method App\\Models\\SnipeModel\:\:getErrors\(\)\.$#'
+			message: '#^Call to an undefined method App\\Models\\AmsModel\:\:getErrors\(\)\.$#'
 			identifier: method.notFound
 			count: 2
 			path: app/Http/Controllers/CategoriesController.php
 
 		-
-			message: '#^Call to an undefined method App\\Models\\SnipeModel\:\:getErrors\(\)\.$#'
+			message: '#^Call to an undefined method App\\Models\\AmsModel\:\:getErrors\(\)\.$#'
 			identifier: method.notFound
 			count: 2
 			path: app/Http/Controllers/CompaniesController.php
@@ -1381,7 +1381,7 @@ parameters:
 			path: app/Http/Controllers/Components/ComponentsController.php
 
 		-
-			message: '#^Call to an undefined method App\\Models\\SnipeModel\:\:getErrors\(\)\.$#'
+			message: '#^Call to an undefined method App\\Models\\AmsModel\:\:getErrors\(\)\.$#'
 			identifier: method.notFound
 			count: 2
 			path: app/Http/Controllers/Components/ComponentsController.php
@@ -1429,7 +1429,7 @@ parameters:
 			path: app/Http/Controllers/Consumables/ConsumablesController.php
 
 		-
-			message: '#^Call to an undefined method App\\Models\\SnipeModel\:\:getErrors\(\)\.$#'
+			message: '#^Call to an undefined method App\\Models\\AmsModel\:\:getErrors\(\)\.$#'
 			identifier: method.notFound
 			count: 2
 			path: app/Http/Controllers/Consumables/ConsumablesController.php
@@ -1477,7 +1477,7 @@ parameters:
 			path: app/Http/Controllers/CustomFieldsetsController.php
 
 		-
-			message: '#^Call to an undefined method App\\Models\\SnipeModel\:\:getErrors\(\)\.$#'
+			message: '#^Call to an undefined method App\\Models\\AmsModel\:\:getErrors\(\)\.$#'
 			identifier: method.notFound
 			count: 2
 			path: app/Http/Controllers/DepartmentsController.php
@@ -1501,13 +1501,13 @@ parameters:
 			path: app/Http/Controllers/GroupsController.php
 
 		-
-			message: '#^Property App\\Models\\SnipeModel\:\:\$location_id is not readable\.$#'
+			message: '#^Property App\\Models\\AmsModel\:\:\$location_id is not readable\.$#'
 			identifier: property.writeOnly
 			count: 3
 			path: app/Http/Controllers/Kits/CheckoutKitController.php
 
 		-
-			message: '#^Property App\\Models\\SnipeModel\:\:\$rtd_location_id is not readable\.$#'
+			message: '#^Property App\\Models\\AmsModel\:\:\$rtd_location_id is not readable\.$#'
 			identifier: property.writeOnly
 			count: 1
 			path: app/Http/Controllers/Kits/CheckoutKitController.php
@@ -1639,7 +1639,7 @@ parameters:
 			path: app/Http/Controllers/Licenses/LicensesController.php
 
 		-
-			message: '#^Call to an undefined method App\\Models\\SnipeModel\:\:getErrors\(\)\.$#'
+			message: '#^Call to an undefined method App\\Models\\AmsModel\:\:getErrors\(\)\.$#'
 			identifier: method.notFound
 			count: 2
 			path: app/Http/Controllers/LocationsController.php
@@ -1681,13 +1681,13 @@ parameters:
 			path: app/Http/Controllers/MaintenancesController.php
 
 		-
-			message: '#^Access to an undefined property App\\Models\\SnipeModel\:\:\$tag_color\.$#'
+			message: '#^Access to an undefined property App\\Models\\AmsModel\:\:\$tag_color\.$#'
 			identifier: property.notFound
 			count: 1
 			path: app/Http/Controllers/ManufacturersController.php
 
 		-
-			message: '#^Call to an undefined method App\\Models\\SnipeModel\:\:getErrors\(\)\.$#'
+			message: '#^Call to an undefined method App\\Models\\AmsModel\:\:getErrors\(\)\.$#'
 			identifier: method.notFound
 			count: 2
 			path: app/Http/Controllers/ManufacturersController.php
@@ -1879,7 +1879,7 @@ parameters:
 			path: app/Http/Controllers/ReportsController.php
 
 		-
-			message: '#^Access to an undefined property App\\Models\\SnipeModel\:\:\$default_avatar\.$#'
+			message: '#^Access to an undefined property App\\Models\\AmsModel\:\:\$default_avatar\.$#'
 			identifier: property.notFound
 			count: 1
 			path: app/Http/Controllers/Settings/SettingsController.php
@@ -1921,7 +1921,7 @@ parameters:
 			path: app/Http/Controllers/SuppliersController.php
 
 		-
-			message: '#^Call to an undefined method App\\Models\\SnipeModel\:\:getErrors\(\)\.$#'
+			message: '#^Call to an undefined method App\\Models\\AmsModel\:\:getErrors\(\)\.$#'
 			identifier: method.notFound
 			count: 2
 			path: app/Http/Controllers/SuppliersController.php
@@ -2305,13 +2305,13 @@ parameters:
 			path: app/Http/Transformers/MaintenancesTransformer.php
 
 		-
-			message: '#^Access to an undefined property App\\Models\\SnipeModel\:\:\$name\.$#'
+			message: '#^Access to an undefined property App\\Models\\AmsModel\:\:\$name\.$#'
 			identifier: property.notFound
 			count: 1
 			path: app/Http/Transformers/PredefinedKitsTransformer.php
 
 		-
-			message: '#^Access to an undefined property App\\Models\\SnipeModel\:\:\$pivot\.$#'
+			message: '#^Access to an undefined property App\\Models\\AmsModel\:\:\$pivot\.$#'
 			identifier: property.notFound
 			count: 3
 			path: app/Http/Transformers/PredefinedKitsTransformer.php
@@ -2569,25 +2569,25 @@ parameters:
 			path: app/Importer/ItemImporter.php
 
 		-
-			message: '#^Method App\\Importer\\ItemImporter\:\:determineCheckout\(\) has invalid return type App\\Importer\\SnipeModel\.$#'
+			message: '#^Method App\\Importer\\ItemImporter\:\:determineCheckout\(\) has invalid return type App\\Importer\\AmsModel\.$#'
 			identifier: class.notFound
 			count: 1
 			path: app/Importer/ItemImporter.php
 
 		-
-			message: '#^Method App\\Importer\\ItemImporter\:\:determineCheckout\(\) should return App\\Importer\\SnipeModel\|null but empty return statement found\.$#'
+			message: '#^Method App\\Importer\\ItemImporter\:\:determineCheckout\(\) should return App\\Importer\\AmsModel\|null but empty return statement found\.$#'
 			identifier: return.empty
 			count: 1
 			path: app/Importer/ItemImporter.php
 
 		-
-			message: '#^Method App\\Importer\\ItemImporter\:\:determineCheckout\(\) should return App\\Importer\\SnipeModel\|null but returns App\\Models\\Location\|Illuminate\\Database\\Eloquent\\Collection\<int, App\\Models\\Location\>\.$#'
+			message: '#^Method App\\Importer\\ItemImporter\:\:determineCheckout\(\) should return App\\Importer\\AmsModel\|null but returns App\\Models\\Location\|Illuminate\\Database\\Eloquent\\Collection\<int, App\\Models\\Location\>\.$#'
 			identifier: return.type
 			count: 2
 			path: app/Importer/ItemImporter.php
 
 		-
-			message: '#^Method App\\Importer\\ItemImporter\:\:determineCheckout\(\) should return App\\Importer\\SnipeModel\|null but returns App\\Models\\User\.$#'
+			message: '#^Method App\\Importer\\ItemImporter\:\:determineCheckout\(\) should return App\\Importer\\AmsModel\|null but returns App\\Models\\User\.$#'
 			identifier: return.type
 			count: 2
 			path: app/Importer/ItemImporter.php
@@ -6031,76 +6031,76 @@ parameters:
 			path: app/Models/Setting.php
 
 		-
-			message: '#^Access to an undefined property App\\Models\\SnipeModel\:\:\$category\.$#'
+			message: '#^Access to an undefined property App\\Models\\AmsModel\:\:\$category\.$#'
 			identifier: property.notFound
 			count: 2
-			path: app/Models/SnipeModel.php
+			path: app/Models/AmsModel.php
 
 		-
-			message: '#^Access to an undefined property App\\Models\\SnipeModel\:\:\$image\.$#'
+			message: '#^Access to an undefined property App\\Models\\AmsModel\:\:\$image\.$#'
 			identifier: property.notFound
 			count: 1
-			path: app/Models/SnipeModel.php
+			path: app/Models/AmsModel.php
 
 		-
-			message: '#^Access to an undefined property App\\Models\\SnipeModel\:\:\$model\.$#'
+			message: '#^Access to an undefined property App\\Models\\AmsModel\:\:\$model\.$#'
 			identifier: property.notFound
 			count: 1
-			path: app/Models/SnipeModel.php
+			path: app/Models/AmsModel.php
 
 		-
-			message: '#^Access to an undefined property App\\Models\\SnipeModel\:\:\$name\.$#'
+			message: '#^Access to an undefined property App\\Models\\AmsModel\:\:\$name\.$#'
 			identifier: property.notFound
 			count: 1
-			path: app/Models/SnipeModel.php
+			path: app/Models/AmsModel.php
 
 		-
 			message: '#^Cannot call method availableForCheckIn\(\) on class\-string\|object\.$#'
 			identifier: method.nonObject
 			count: 1
-			path: app/Models/SnipeModel.php
+			path: app/Models/AmsModel.php
 
 		-
 			message: '#^Strict comparison using \=\=\= between string and null will always evaluate to false\.$#'
 			identifier: identical.alwaysFalse
 			count: 1
-			path: app/Models/SnipeModel.php
+			path: app/Models/AmsModel.php
 
 		-
 			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$email\.$#'
 			identifier: property.notFound
 			count: 3
-			path: app/Models/SnipeSCIMConfig.php
+			path: app/Models/AmsSCIMConfig.php
 
 		-
 			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$manager_id\.$#'
 			identifier: property.notFound
 			count: 1
-			path: app/Models/SnipeSCIMConfig.php
+			path: app/Models/AmsSCIMConfig.php
 
 		-
 			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$mobile\.$#'
 			identifier: property.notFound
 			count: 2
-			path: app/Models/SnipeSCIMConfig.php
+			path: app/Models/AmsSCIMConfig.php
 
 		-
 			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$phone\.$#'
 			identifier: property.notFound
 			count: 2
-			path: app/Models/SnipeSCIMConfig.php
+			path: app/Models/AmsSCIMConfig.php
 
 		-
 			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Model\:\:companies\(\)\.$#'
 			identifier: method.notFound
 			count: 4
-			path: app/Models/SnipeSCIMConfig.php
+			path: app/Models/AmsSCIMConfig.php
 
 		-
 			message: '#^Using nullsafe property access on non\-nullable type ArieTimmerman\\Laravel\\SCIMServer\\Parser\\AttributePath\. Use \-\> instead\.$#'
 			identifier: nullsafe.neverNull
 			count: 1
-			path: app/Models/SnipeSCIMConfig.php
+			path: app/Models/AmsSCIMConfig.php
 
 		-
 			message: '#^Call to function is_array\(\) with string will always evaluate to false\.$#'
@@ -6793,7 +6793,7 @@ parameters:
 			path: app/Policies/UserPolicy.php
 
 		-
-			message: '#^Access to an undefined property App\\Models\\SnipeModel\:\:\$name\.$#'
+			message: '#^Access to an undefined property App\\Models\\AmsModel\:\:\$name\.$#'
 			identifier: property.notFound
 			count: 1
 			path: app/Presenters/AccessoryPresenter.php
@@ -6811,19 +6811,19 @@ parameters:
 			path: app/Presenters/AccessoryPresenter.php
 
 		-
-			message: '#^Access to an undefined property App\\Models\\SnipeModel\:\:\$item\.$#'
+			message: '#^Access to an undefined property App\\Models\\AmsModel\:\:\$item\.$#'
 			identifier: property.notFound
 			count: 2
 			path: app/Presenters/ActionlogPresenter.php
 
 		-
-			message: '#^Access to an undefined property App\\Models\\SnipeModel\:\:\$target\.$#'
+			message: '#^Access to an undefined property App\\Models\\AmsModel\:\:\$target\.$#'
 			identifier: property.notFound
 			count: 1
 			path: app/Presenters/ActionlogPresenter.php
 
 		-
-			message: '#^Access to an undefined property App\\Models\\SnipeModel\:\:\$user\.$#'
+			message: '#^Access to an undefined property App\\Models\\AmsModel\:\:\$user\.$#'
 			identifier: property.notFound
 			count: 2
 			path: app/Presenters/ActionlogPresenter.php
@@ -6847,13 +6847,13 @@ parameters:
 			path: app/Presenters/AssetModelPresenter.php
 
 		-
-			message: '#^Access to an undefined property App\\Models\\SnipeModel\:\:\$manufacturer\.$#'
+			message: '#^Access to an undefined property App\\Models\\AmsModel\:\:\$manufacturer\.$#'
 			identifier: property.notFound
 			count: 1
 			path: app/Presenters/AssetModelPresenter.php
 
 		-
-			message: '#^Access to an undefined property App\\Models\\SnipeModel\:\:\$note\.$#'
+			message: '#^Access to an undefined property App\\Models\\AmsModel\:\:\$note\.$#'
 			identifier: property.notFound
 			count: 1
 			path: app/Presenters/AssetModelPresenter.php
@@ -7105,31 +7105,31 @@ parameters:
 			path: app/Presenters/DepreciationReportPresenter.php
 
 		-
-			message: '#^Access to an undefined property App\\Models\\SnipeModel\:\:\$asset_tag\.$#'
+			message: '#^Access to an undefined property App\\Models\\AmsModel\:\:\$asset_tag\.$#'
 			identifier: property.notFound
 			count: 1
 			path: app/Presenters/DepreciationReportPresenter.php
 
 		-
-			message: '#^Access to an undefined property App\\Models\\SnipeModel\:\:\$assigned\.$#'
+			message: '#^Access to an undefined property App\\Models\\AmsModel\:\:\$assigned\.$#'
 			identifier: property.notFound
 			count: 3
 			path: app/Presenters/DepreciationReportPresenter.php
 
 		-
-			message: '#^Access to an undefined property App\\Models\\SnipeModel\:\:\$model\.$#'
+			message: '#^Access to an undefined property App\\Models\\AmsModel\:\:\$model\.$#'
 			identifier: property.notFound
 			count: 3
 			path: app/Presenters/DepreciationReportPresenter.php
 
 		-
-			message: '#^Access to an undefined property App\\Models\\SnipeModel\:\:\$name\.$#'
+			message: '#^Access to an undefined property App\\Models\\AmsModel\:\:\$name\.$#'
 			identifier: property.notFound
 			count: 2
 			path: app/Presenters/DepreciationReportPresenter.php
 
 		-
-			message: '#^Access to an undefined property App\\Models\\SnipeModel\:\:\$status\.$#'
+			message: '#^Access to an undefined property App\\Models\\AmsModel\:\:\$status\.$#'
 			identifier: property.notFound
 			count: 4
 			path: app/Presenters/DepreciationReportPresenter.php
@@ -7231,13 +7231,13 @@ parameters:
 			path: app/Presenters/LicensePresenter.php
 
 		-
-			message: '#^Access to an undefined property App\\Models\\SnipeModel\:\:\$license\.$#'
+			message: '#^Access to an undefined property App\\Models\\AmsModel\:\:\$license\.$#'
 			identifier: property.notFound
 			count: 1
 			path: app/Presenters/LicenseSeatPresenter.php
 
 		-
-			message: '#^Access to an undefined property App\\Models\\SnipeModel\:\:\$name\.$#'
+			message: '#^Access to an undefined property App\\Models\\AmsModel\:\:\$name\.$#'
 			identifier: property.notFound
 			count: 1
 			path: app/Presenters/LocationPresenter.php
@@ -7303,55 +7303,55 @@ parameters:
 			path: app/Presenters/PredefinedKitPresenter.php
 
 		-
-			message: '#^Access to an undefined property App\\Models\\SnipeModel\:\:\$address\.$#'
+			message: '#^Access to an undefined property App\\Models\\AmsModel\:\:\$address\.$#'
 			identifier: property.notFound
 			count: 1
 			path: app/Presenters/Presenter.php
 
 		-
-			message: '#^Access to an undefined property App\\Models\\SnipeModel\:\:\$address2\.$#'
+			message: '#^Access to an undefined property App\\Models\\AmsModel\:\:\$address2\.$#'
 			identifier: property.notFound
 			count: 1
 			path: app/Presenters/Presenter.php
 
 		-
-			message: '#^Access to an undefined property App\\Models\\SnipeModel\:\:\$city\.$#'
+			message: '#^Access to an undefined property App\\Models\\AmsModel\:\:\$city\.$#'
 			identifier: property.notFound
 			count: 1
 			path: app/Presenters/Presenter.php
 
 		-
-			message: '#^Access to an undefined property App\\Models\\SnipeModel\:\:\$company\.$#'
+			message: '#^Access to an undefined property App\\Models\\AmsModel\:\:\$company\.$#'
 			identifier: property.notFound
 			count: 1
 			path: app/Presenters/Presenter.php
 
 		-
-			message: '#^Access to an undefined property App\\Models\\SnipeModel\:\:\$country\.$#'
+			message: '#^Access to an undefined property App\\Models\\AmsModel\:\:\$country\.$#'
 			identifier: property.notFound
 			count: 1
 			path: app/Presenters/Presenter.php
 
 		-
-			message: '#^Access to an undefined property App\\Models\\SnipeModel\:\:\$location\.$#'
+			message: '#^Access to an undefined property App\\Models\\AmsModel\:\:\$location\.$#'
 			identifier: property.notFound
 			count: 1
 			path: app/Presenters/Presenter.php
 
 		-
-			message: '#^Access to an undefined property App\\Models\\SnipeModel\:\:\$model\.$#'
+			message: '#^Access to an undefined property App\\Models\\AmsModel\:\:\$model\.$#'
 			identifier: property.notFound
 			count: 4
 			path: app/Presenters/Presenter.php
 
 		-
-			message: '#^Access to an undefined property App\\Models\\SnipeModel\:\:\$state\.$#'
+			message: '#^Access to an undefined property App\\Models\\AmsModel\:\:\$state\.$#'
 			identifier: property.notFound
 			count: 1
 			path: app/Presenters/Presenter.php
 
 		-
-			message: '#^Access to an undefined property App\\Models\\SnipeModel\:\:\$zip\.$#'
+			message: '#^Access to an undefined property App\\Models\\AmsModel\:\:\$zip\.$#'
 			identifier: property.notFound
 			count: 1
 			path: app/Presenters/Presenter.php
@@ -7375,7 +7375,7 @@ parameters:
 			path: app/Presenters/Presenter.php
 
 		-
-			message: '#^Access to an undefined property App\\Models\\SnipeModel\:\:\$name\.$#'
+			message: '#^Access to an undefined property App\\Models\\AmsModel\:\:\$name\.$#'
 			identifier: property.notFound
 			count: 1
 			path: app/Presenters/SupplierPresenter.php

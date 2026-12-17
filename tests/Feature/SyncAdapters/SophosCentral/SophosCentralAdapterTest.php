@@ -103,7 +103,7 @@ class SophosCentralAdapterTest extends TestCase
     {
         // An admin maps a Sophos field the adapter doesn't preset (the
         // login name, kept apart from the person's display name) to a
-        // Snipe-IT custom field through the Custom Extras widget.
+        // AMS custom field through the Custom Extras widget.
         $customField = CustomField::factory()->create(['element' => 'text', 'name' => 'Sophos login']);
         $adapter = $this->configuredAdapter();
         $instance = SyncAdapterInstance::where('slug', 'sophos_central')->firstOrFail();

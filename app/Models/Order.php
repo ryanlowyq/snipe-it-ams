@@ -24,7 +24,7 @@ use Illuminate\Database\Eloquent\SoftDeletes;
  *
  * @mixin IdeHelperOrder
  */
-class Order extends SnipeModel
+class Order extends AmsModel
 {
     use HasFactory;
     use SoftDeletes;
@@ -50,7 +50,7 @@ class Order extends SnipeModel
 
     /**
      * FKs use `exists` so bad IDs from a request never persist. Every
-     * write path already runs through the ValidatingTrait via SnipeModel;
+     * write path already runs through the ValidatingTrait via AmsModel;
      * a validation failure blocks the save() and surfaces the error to
      * the caller.
      */
@@ -88,7 +88,7 @@ class Order extends SnipeModel
     /**
      * Currency to display for this order. Falls back to the system
      * default when the row's own `currency` column is null, so display
-     * code doesn't have to reach for `$snipeSettings->default_currency`
+     * code doesn't have to reach for `$amsSettings->default_currency`
      * itself. Returns null when neither is set (rare, but possible on
      * fresh installs with the default_currency setting unwritten).
      */

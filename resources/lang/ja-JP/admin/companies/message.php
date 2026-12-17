@@ -3,7 +3,7 @@
 return [
     'does_not_exist' => '所属は存在しません',
     'deleted' => '削除された企業',
-    'assoc_users' => 'This company is currently associated with at least one other item (location, user, license, asset, etc.) in Snipe-IT and cannot be deleted. Please update your models to no longer reference this company and try again. ',
+    'assoc_users' => 'This company is currently associated with at least one other item (location, user, license, asset, etc.) in AMS and cannot be deleted. Please update your models to no longer reference this company and try again. ',
     'create' => [
         'error' => '所属は作成されませんでした、もう一度やり直してください。',
         'success' => '所属が正常に作成されました。',

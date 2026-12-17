@@ -24,7 +24,7 @@ class RestoreFromBackupPruningTest extends TestCase
     protected function setUp(): void
     {
         parent::setUp();
-        $this->sandbox = sys_get_temp_dir().'/snipeit-restore-prune-'.uniqid();
+        $this->sandbox = sys_get_temp_dir().'/ams-restore-prune-'.uniqid();
         mkdir($this->sandbox, 0755, true);
     }
 
@@ -107,7 +107,7 @@ class RestoreFromBackupPruningTest extends TestCase
 
     public function test_leaves_nested_subdirectories_alone(): void
     {
-        // Snipe-IT's upload dirs are flat today, but defensive against
+        // AMS's upload dirs are flat today, but defensive against
         // future shapes: pruning deletes only direct files, not whole
         // subtrees.
         $dir = $this->sandbox.'/public/uploads/assets';

@@ -18,7 +18,7 @@ use Laravel\Mcp\Server\Prompts\Argument;
 #[Name('transfer_employee_assets')]
 #[Title('Transfer Employee Assets')]
 #[Description('Transfer all assets, accessories, and license seats from one employee to another, typically when someone changes teams or roles')]
-class TransferEmployeeAssetsPrompt extends SnipePrompt
+class TransferEmployeeAssetsPrompt extends AmsPrompt
 {
     public function handle(Request $request): Response
     {

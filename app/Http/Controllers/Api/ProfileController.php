@@ -286,7 +286,7 @@ class ProfileController extends Controller
      * answer a bearer-only client. Passport does not ship a
      * bearer-self-revoke endpoint because RFC 7009 revocation uses
      * client credentials rather than bearer auth, so this
-     * "log me out of this session" affordance is a Snipe-IT addition.
+     * "log me out of this session" affordance is a AMS addition.
      */
     public function logout(): Response
     {

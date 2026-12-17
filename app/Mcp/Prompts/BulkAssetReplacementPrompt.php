@@ -12,7 +12,7 @@ use Laravel\Mcp\Server\Prompts\Argument;
 #[Name('bulk_asset_replacement')]
 #[Title('Bulk Asset Replacement')]
 #[Description('Find every current holder of a given asset model and propose a per-user replacement plan using available inventory')]
-class BulkAssetReplacementPrompt extends SnipePrompt
+class BulkAssetReplacementPrompt extends AmsPrompt
 {
     public function handle(Request $request): Response
     {

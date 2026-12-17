@@ -72,33 +72,33 @@ $style = [
                     <tr>
                         <td style="{{ $style['email-masthead'] }}">
 
-                            @if (($snipeSettings->show_images_in_email=='1' ) && ($snipeSettings::setupCompleted()))
+                            @if (($amsSettings->show_images_in_email=='1' ) && ($amsSettings::setupCompleted()))
                                 @php
                                     $logo = '';
-                                    if ($snipeSettings->logo != ''){
-                                        $logo = $snipeSettings->logo;
+                                    if ($amsSettings->logo != ''){
+                                        $logo = $amsSettings->logo;
                                     }
 
-                                    if ($snipeSettings->email_logo != ''){
-                                        $logo = $snipeSettings->email_logo;
+                                    if ($amsSettings->email_logo != ''){
+                                        $logo = $amsSettings->email_logo;
                                     }
                                 @endphp
 
-                                @if ($snipeSettings->brand == '3')
+                                @if ($amsSettings->brand == '3')
                                     @if ($logo!='')
                                         <img class="navbar-brand-img logo" style="max-height: 100px; vertical-align:middle;" src="{{ Storage::disk('public')->url($logo) }}" alt="">
                                     @endif
-                                    {{ $snipeSettings->site_name }}
+                                    {{ $amsSettings->site_name }}
 
-                                @elseif ($snipeSettings->brand == '2')
+                                @elseif ($amsSettings->brand == '2')
                                     @if ($logo!='')
                                         <img class="navbar-brand-img logo" style="max-height: 100px; vertical-align:middle;" src="{{ Storage::disk('public')->url($logo) }}" alt="">
                                     @endif
                                 @else
-                                    {{ $snipeSettings->site_name }}
+                                    {{ $amsSettings->site_name }}
                                 @endif
                             @else
-                                Snipe-IT
+                                AMS
                             @endif
                         </td>
                     </tr>
@@ -167,7 +167,7 @@ $style = [
 
                                         <!-- Salutation -->
                                         <p style="{{ $style['paragraph'] }}">
-                                            Regards,<br>{{ $snipeSettings->site_name }}
+                                            Regards,<br>{{ $amsSettings->site_name }}
                                         </p>
 
                                         <!-- Sub Copy -->
@@ -203,13 +203,13 @@ $style = [
                                     <td style="{{ $fontFamily }} {{ $style['email-footer_cell'] }}">
                                         <p style="{{ $style['paragraph-sub'] }}">
                                             &copy; {{ date('Y') }}
-                                            <a style="{{ $style['anchor'] }}" href="{{ config('app.url') }}" target="_blank">{{ $snipeSettings->site_name }}</a>.
+                                            <a style="{{ $style['anchor'] }}" href="{{ config('app.url') }}" target="_blank">{{ $amsSettings->site_name }}</a>.
                                             {{ trans('mail.rights_reserved') }}
                                         </p>
 
-                                        @if ($snipeSettings->privacy_policy_link!='')
+                                        @if ($amsSettings->privacy_policy_link!='')
                                             <p style="{{ $style['paragraph-sub'] }}">
-                                                <a href="{{ $snipeSettings->privacy_policy_link }}">{{ trans('admin/settings/general.privacy_policy') }}</a>
+                                                <a href="{{ $amsSettings->privacy_policy_link }}">{{ trans('admin/settings/general.privacy_policy') }}</a>
                                             </p>
 
                                         @endif

@@ -3,7 +3,7 @@
 namespace App\Mcp\Tools;
 
 use App\Enums\McpScope;
-use App\Mcp\Traits\SnipeMcpTool;
+use App\Mcp\Traits\AmsMcpTool;
 use App\Models\AssetModel;
 use Illuminate\Contracts\JsonSchema\JsonSchema;
 use Laravel\Mcp\Request;
@@ -17,11 +17,11 @@ use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 
 #[Name('delete_asset_model')]
 #[Title('Delete Asset Model')]
-#[Description('Soft-delete a Snipe-IT asset model by numeric ID or name')]
+#[Description('Soft-delete a AMS asset model by numeric ID or name')]
 #[IsDestructive]
 class DeleteAssetModelTool extends Tool
 {
-    use SnipeMcpTool;
+    use AmsMcpTool;
 
     public function handle(Request $request): ResponseFactory
     {

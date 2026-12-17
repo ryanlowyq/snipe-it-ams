@@ -31,21 +31,21 @@
 </head>
 <body>
 
-@if ($snipeSettings->logo_print_assets=='1')
-    @if ($snipeSettings->brand == '3')
+@if ($amsSettings->logo_print_assets=='1')
+    @if ($amsSettings->brand == '3')
 
         <h3>
-        @if ($snipeSettings->acceptance_pdf_logo!='')
-            <img class="print-logo" src="{{ Storage::disk('public')->url($snipeSettings->acceptance_pdf_logo) }}" alt="">
+        @if ($amsSettings->acceptance_pdf_logo!='')
+            <img class="print-logo" src="{{ Storage::disk('public')->url($amsSettings->acceptance_pdf_logo) }}" alt="">
         @endif
-        {{ $snipeSettings->site_name }}
+        {{ $amsSettings->site_name }}
         </h3>
-    @elseif ($snipeSettings->brand == '2')
-        @if ($snipeSettings->acceptance_pdf_logo!='')
-            <img class="print-logo" src="{{ Storage::disk('public')->url($snipeSettings->acceptance_pdf_logo) }}" alt="">
+    @elseif ($amsSettings->brand == '2')
+        @if ($amsSettings->acceptance_pdf_logo!='')
+            <img class="print-logo" src="{{ Storage::disk('public')->url($amsSettings->acceptance_pdf_logo) }}" alt="">
         @endif
     @else
-      <h3>{{ $snipeSettings->site_name }}</h3>
+      <h3>{{ $amsSettings->site_name }}</h3>
     @endif
 @endif
 
@@ -175,7 +175,7 @@
 
     @foreach ($assets as $asset)
         @php
-            if($snipeSettings->show_archived_in_list != 1 && $asset->status?->archived == 1){
+            if($amsSettings->show_archived_in_list != 1 && $asset->status?->archived == 1){
                 continue;
             }
         @endphp
@@ -227,7 +227,7 @@
 
             @foreach ($assignedAssets as $asset)
                 @php
-                    if($snipeSettings->show_archived_in_list != 1 && $asset->status?->archived == 1){
+                    if($amsSettings->show_archived_in_list != 1 && $asset->status?->archived == 1){
                         continue;
                     }
                 @endphp

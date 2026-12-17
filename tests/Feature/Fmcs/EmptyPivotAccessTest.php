@@ -64,7 +64,7 @@ class EmptyPivotAccessTest extends TestCase
         [$this->companyA, $this->companyB] = Company::factory()->count(2)->create();
 
         // The actor's pivot is deliberately left empty. Role permissions
-        // are broad enough that the SnipePermissionsPolicy would grant
+        // are broad enough that the AmsPermissionsPolicy would grant
         // authorization on any item; the FMCS gate we're testing is what
         // stops them from acting on cross-tenant rows.
         $this->emptyPivotActor = User::factory()->create();

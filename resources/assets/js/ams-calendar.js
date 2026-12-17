@@ -1,8 +1,8 @@
 /**
- * Snipe-IT calendar init.
+ * AMS calendar init.
  *
  * Thin wrapper around FullCalendar v6 that per-entity calendar pages
- * call via a single global (window.snipeitCalendar.init). The reason
+ * call via a single global (window.amsCalendar.init). The reason
  * for the wrapper is that we expect several calendar views over time
  * (maintenances is the first, but expected asset checkins, upcoming
  * audits, user end_dates and similar are already on the list) and
@@ -13,7 +13,7 @@
  *
  *   <div id="my-calendar"></div>
  *   <script>
- *     window.snipeitCalendar.init('my-calendar', {
+ *     window.amsCalendar.init('my-calendar', {
  *       events: '/api/v1/whatever/events',   // JSON feed URL
  *       initialView: 'dayGridMonth',          // optional, default
  *       locale: 'en',                          // optional
@@ -36,7 +36,7 @@ import timeGridPlugin from '@fullcalendar/timegrid';
 /**
  * Fetch events from our own /api/v1/... endpoints with the session
  * X-CSRF-TOKEN header attached, matching how every bootstrap-table
- * datatable authenticates browser calls to Snipe-IT's API. Without
+ * datatable authenticates browser calls to AMS's API. Without
  * this header the /api/v1/* routes reject session-authed browser
  * requests, and the calendar renders empty even though the query
  * returns rows. Passes through FullCalendar's `start` and `end`
@@ -51,7 +51,7 @@ import timeGridPlugin from '@fullcalendar/timegrid';
  * strings (multi-select mode - passed as ?filter=a,b so the endpoint
  * can WHERE-IN them).
  */
-function fetchEventsFromSnipeApi(url, state) {
+function fetchEventsFromAmsApi(url, state) {
     return function (fetchInfo, successCallback, failureCallback) {
         const csrfMeta = document.querySelector('meta[name="csrf-token"]');
         const csrfToken = csrfMeta ? csrfMeta.getAttribute('content') : '';
@@ -146,7 +146,7 @@ function buildFilterButtons(filterButtons, state, getCalendar, opts) {
     // (prev/next/today/title/views) intact and gives filters their
     // own row above.
     const container = document.createElement('div');
-    container.className = 'snipeit-calendar-filters';
+    container.className = 'ams-calendar-filters';
     container.setAttribute('role', 'group');
     container.setAttribute('aria-label', 'Calendar filters');
 
@@ -154,14 +154,14 @@ function buildFilterButtons(filterButtons, state, getCalendar, opts) {
     filterButtons.forEach(function (btn) {
         const buttonEl = document.createElement('button');
         buttonEl.type = 'button';
-        // .btn-theme is Snipe-IT's own themed-color button chrome
-        // (defined in overrides.less); .snipeit-calendar-filter-button
+        // .btn-theme is AMS's own themed-color button chrome
+        // (defined in overrides.less); .ams-calendar-filter-button
         // is our own hook that layers the checkmark + selected-state
         // ring on top. FullCalendar's .fc-button styles are scoped
         // inside `.fc` and don't apply to buttons rendered outside the
         // calendar element, which is why the earlier fc-button chrome
         // fell back to OS defaults.
-        buttonEl.className = 'btn btn-theme btn-sm snipeit-calendar-filter-button';
+        buttonEl.className = 'btn btn-theme btn-sm ams-calendar-filter-button';
         buttonEl.textContent = btn.text;
         buttonEl.setAttribute('aria-pressed', 'false');
         buttonEl.dataset.filterName = btn.name;
@@ -199,10 +199,10 @@ function buildFilterButtons(filterButtons, state, getCalendar, opts) {
 }
 
 /**
- * Convert a PHP date() format string (what Snipe-IT stores in
+ * Convert a PHP date() format string (what AMS stores in
  * settings.date_display_format and user overrides thereof) into a
  * FullCalendar / Cmdlet-style format string. Only handles the tokens
- * Snipe-IT actually uses in its shipped date-format options; unknown
+ * AMS actually uses in its shipped date-format options; unknown
  * tokens pass through as literal characters, which is safe because
  * the Cmdlet parser treats them as verbatim text.
  *
@@ -307,7 +307,7 @@ function init(elementId, config) {
     const urlStateEnabled = config.urlState !== false;
     const urlState = urlStateEnabled ? readUrlState() : { date: null, view: null, filter: null };
 
-    // Shared state that fetchEventsFromSnipeApi reads on each fetch.
+    // Shared state that fetchEventsFromAmsApi reads on each fetch.
     // The filter-buttons machinery below mutates state.filter and
     // triggers refetchEvents(), which re-runs the fetcher, which
     // picks up the new filter as a query param. Externalizing state
@@ -340,7 +340,7 @@ function init(elementId, config) {
     // themselves get to skip this and manage the fetch on their own.
     let eventsSource = config.events;
     if (typeof eventsSource === 'string') {
-        eventsSource = fetchEventsFromSnipeApi(eventsSource, state);
+        eventsSource = fetchEventsFromAmsApi(eventsSource, state);
     }
 
     // If the caller declared filter buttons, build a standalone DOM
@@ -392,11 +392,11 @@ function init(elementId, config) {
             height: 'auto',
             // firstDay follows the site-wide week_start (0=Sun, 1=Mon,
             // etc.) that layouts/default.blade.php already publishes
-            // via window.snipeit.settings.first_day_of_week. Falls back
+            // via window.ams.settings.first_day_of_week. Falls back
             // to 0 (Sunday) when the calendar is loaded on a page that
             // hasn't set it.
-            firstDay: (window.snipeit && window.snipeit.settings && typeof window.snipeit.settings.first_day_of_week === 'number')
-                ? window.snipeit.settings.first_day_of_week
+            firstDay: (window.ams && window.ams.settings && typeof window.ams.settings.first_day_of_week === 'number')
+                ? window.ams.settings.first_day_of_week
                 : 0,
             // If the event object carries a `url`, clicking it navigates
             // via a normal same-tab link rather than a popup. Individual
@@ -449,7 +449,7 @@ function init(elementId, config) {
     // for days that carry too many events to fit inline. When the
     // caller passes a phpDateFormat (from the site's setting or the
     // per-user override), convert to FullCalendar's token style so
-    // the popover date reads the same as dates elsewhere in Snipe-IT.
+    // the popover date reads the same as dates elsewhere in AMS.
     // Left as-is if the caller doesn't provide one - FullCalendar's
     // locale-aware default takes over.
     if (config.phpDateFormat && !options.dayPopoverFormat) {
@@ -478,4 +478,4 @@ function init(elementId, config) {
     return calendarInstance;
 }
 
-window.snipeitCalendar = { init };
+window.amsCalendar = { init };

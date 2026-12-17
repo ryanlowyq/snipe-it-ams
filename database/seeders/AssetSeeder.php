@@ -75,7 +75,7 @@ class AssetSeeder extends Seeder
         // Wipe every item file in the public uploads dir.
         $disk = Storage::disk('public');
         foreach ($disk->files('assets') as $del_file) {
-            Log::debug('Deleting: ' . $del_file);
+            Log::debug('Deleting: '.$del_file);
             try {
                 $disk->delete($del_file);
             } catch (\Exception $e) {
@@ -85,7 +85,7 @@ class AssetSeeder extends Seeder
 
         // Attached files on the private (default) disk.
         foreach (Storage::files('private_uploads/assets') as $del_file) {
-            Log::debug('Deleting: ' . $del_file);
+            Log::debug('Deleting: '.$del_file);
             try {
                 Storage::delete($del_file);
             } catch (\Exception $e) {
@@ -158,7 +158,7 @@ class AssetSeeder extends Seeder
         return function () {
             // Seeded assets are unassigned at creation, so location_id matches
             // rtd_location_id. Setting both here removes the need to run
-            // snipeit:sync-asset-locations after seeding (that command exists
+            // ams:sync-asset-locations after seeding (that command exists
             // as a manual maintenance tool for production drift, not as a seed
             // dependency).
             $locationId = $this->locationIds->random();

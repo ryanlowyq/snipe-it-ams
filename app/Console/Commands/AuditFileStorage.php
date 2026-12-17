@@ -48,7 +48,7 @@ use function Laravel\Prompts\warning;
  */
 class AuditFileStorage extends Command
 {
-    protected $signature = 'snipeit:audit-file-storage
+    protected $signature = 'ams:audit-file-storage
         {--summary : Show only totals, not the full per-file listing}
         {--json : Emit machine-readable JSON instead of tables}
         {--csv= : Write mismatched rows to a CSV at this path (empty = no CSV)}
@@ -269,7 +269,7 @@ class AuditFileStorage extends Command
         // live at the public disk root alongside non-logo top-level
         // keys (the per-install bucket root on S3, public/uploads/ on
         // local), so disk-enumeration there would false-positive on
-        // files written by non-Snipe-IT processes or future features.
+        // files written by non-AMS processes or future features.
 
         return array_map(fn (array $row) => ['direction' => 'orphan'] + $row, $rows);
     }

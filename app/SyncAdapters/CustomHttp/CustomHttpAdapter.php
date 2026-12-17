@@ -14,7 +14,7 @@ use Illuminate\Support\Facades\Log;
 /**
  * User-defined pull-only HTTP adapter. The admin points it at any
  * JSON HTTP API, picks an auth shape (bearer / basic / api-key /
- * none), enters a records-array dot-path plus a per-Snipe-IT-field
+ * none), enters a records-array dot-path plus a per-AMS-field
  * dot-path, and optionally declares extra fields as a JSON blob. The
  * generic pull() walks the response, extracts values by dot-path,
  * and yields normalized records the framework can save.
@@ -30,11 +30,11 @@ class CustomHttpAdapter extends PushableSyncAdapter
     private const PAGINATION_MAX_PAGES = 1000;
 
     /**
-     * Snipe-IT MappingTargets::FIELDS entries whose canonical source
+     * AMS MappingTargets::FIELDS entries whose canonical source
      * is a real user-editable column on the Asset (and its Model).
      * These are the fields we can meaningfully write back to a
      * vendor. Network and telemetry fields (mac, ip, os, os_version,
-     * last_seen) are vendor-authoritative in Snipe-IT, so
+     * last_seen) are vendor-authoritative in AMS, so
      * they aren't in the push set.
      */
 
@@ -438,9 +438,9 @@ class CustomHttpAdapter extends PushableSyncAdapter
             if (! str_starts_with($destination, 'custom:') && ! str_starts_with($destination, 'native:')) {
                 continue;
             }
-            if (!array_key_exists($destination, $pathsAfter)) {
+            if (! array_key_exists($destination, $pathsAfter)) {
                 SyncAdapterConfig::forget($this->instance->id, 'direction.'.$destination);
-                SyncAdapterConfig::forget($this->instance->id, 'mapping.' . $destination);
+                SyncAdapterConfig::forget($this->instance->id, 'mapping.'.$destination);
             }
         }
 
@@ -451,7 +451,7 @@ class CustomHttpAdapter extends PushableSyncAdapter
         // emit), so we re-write them here for the destinations the
         // admin kept.
         foreach (array_keys($pathsAfter) as $destination) {
-            if (!str_starts_with($destination, 'custom:') && !str_starts_with($destination, 'native:')) {
+            if (! str_starts_with($destination, 'custom:') && ! str_starts_with($destination, 'native:')) {
                 continue;
             }
 
@@ -495,7 +495,7 @@ class CustomHttpAdapter extends PushableSyncAdapter
     }
 
     /**
-     * Push Snipe-IT-authoritative field values to the admin's HTTP
+     * Push AMS-authoritative field values to the admin's HTTP
      * endpoint. Payload is built by placing each push-directed
      * field's value at its configured dot-path via Arr::set, so the
      * same admin-defined field_* dot-paths that drove pull() also
@@ -1161,7 +1161,7 @@ class CustomHttpAdapter extends PushableSyncAdapter
         }
 
         // Decode HTML entities before storing. Some APIs
-        // (Snipe-IT's own /api/v1/hardware is one of them) run their
+        // (AMS's own /api/v1/hardware is one of them) run their
         // JSON string values through htmlspecialchars() in the
         // transformer, so a model name like `MacBook Pro 13"` shows
         // up on the wire as `MacBook Pro 13&quot;`. Without decoding
@@ -1189,7 +1189,7 @@ class CustomHttpAdapter extends PushableSyncAdapter
     }
 
     /**
-     * Decode the field_paths JSON blob into a {snipe_field: path}
+     * Decode the field_paths JSON blob into a {ams_field: path}
      * map, keyed by every option in fieldPathOptions() plus the
      * standalone source_id_path credential. Missing fields default
      * to ''.
@@ -1221,7 +1221,7 @@ class CustomHttpAdapter extends PushableSyncAdapter
             // Standard fields and current custom/native destinations
             // pass the baseline check. Admin-added custom:/native:
             // entries whose target has since been deleted from
-            // Snipe-IT still deserialize so extraFields() can surface
+            // AMS still deserialize so extraFields() can surface
             // the orphan and the admin can clean up.
             if (array_key_exists($key, $baseline)
                 || str_starts_with($key, 'custom:')

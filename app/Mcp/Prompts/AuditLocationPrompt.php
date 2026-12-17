@@ -12,7 +12,7 @@ use Laravel\Mcp\Server\Prompts\Argument;
 #[Name('audit_location')]
 #[Title('Audit Location')]
 #[Description('Review all assets at a location, flag overdue audits and status anomalies')]
-class AuditLocationPrompt extends SnipePrompt
+class AuditLocationPrompt extends AmsPrompt
 {
     public function handle(Request $request): Response
     {

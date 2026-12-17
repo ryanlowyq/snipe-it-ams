@@ -3,7 +3,7 @@
 namespace App\Mcp\Tools;
 
 use App\Enums\McpScope;
-use App\Mcp\Traits\SnipeMcpTool;
+use App\Mcp\Traits\AmsMcpTool;
 use App\Models\Depreciation;
 use Illuminate\Contracts\JsonSchema\JsonSchema;
 use Laravel\Mcp\Request;
@@ -17,11 +17,11 @@ use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 
 #[Name('delete_depreciation')]
 #[Title('Delete Depreciation')]
-#[Description('Soft-delete a Snipe-IT depreciation schedule by numeric ID or name')]
+#[Description('Soft-delete a AMS depreciation schedule by numeric ID or name')]
 #[IsDestructive]
 class DeleteDepreciationTool extends Tool
 {
-    use SnipeMcpTool;
+    use AmsMcpTool;
 
     public function handle(Request $request): ResponseFactory
     {

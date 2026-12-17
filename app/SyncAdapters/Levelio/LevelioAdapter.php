@@ -12,7 +12,7 @@ use Illuminate\Support\Arr;
 /**
  * Level.io adapter. Pulls managed-device inventory from a Level.io
  * tenant via the v2 REST API and normalizes it into
- * HostInventoryRecord objects. Also pushes Snipe-IT-authoritative
+ * HostInventoryRecord objects. Also pushes AMS-authoritative
  * values back to Level.io when the admin configures a composed notes
  * template.
  *
@@ -21,7 +21,7 @@ use Illuminate\Support\Arr;
  * verbatim, no Bearer prefix.
  *
  * Push surface is small. Level.io's PATCH /v2/devices/{id} only
- * accepts `name`, `notes`, and `group_id`. Snipe-IT's composed notes
+ * accepts `name`, `notes`, and `group_id`. AMS's composed notes
  * template is routed to `notes`. Pushing `name` would rename the
  * device from Level's view (devices self-report hostname), so that
  * field stays read-only here.
@@ -363,7 +363,7 @@ class LevelioAdapter extends PushableSyncAdapter
     /**
      * Level.io exposes a freeform `notes` field on each device. The
      * composed notes template rendered by composeNotesForPush() is
-     * routed here so a Snipe-IT asset's tag + status + assigned user
+     * routed here so a AMS asset's tag + status + assigned user
      * surfaces on the Level device page.
      */
     public function notesFieldTarget(): ?string

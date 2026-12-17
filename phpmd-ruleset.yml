@@ -1,5 +1,5 @@
 # PHPMD configuration, see https://phpmd.org/documentation/creating-a-ruleset.html
-name: 'Snipe-IT PHPMD Ruleset'
+name: 'AMS PHPMD Ruleset'
 description: |-
   Targeted PHPMD rules for the classes of finding PHPStan doesn't cover.
   Scoped narrowly on purpose: broad PHPMD rulesets create thousands of

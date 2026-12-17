@@ -12,7 +12,7 @@ use Laravel\Mcp\Server\Prompts\Argument;
 #[Name('end_of_life_review')]
 #[Title('End of Life Review')]
 #[Description('Identify assets that have passed their EOL date or are fully depreciated, and recommend disposition actions')]
-class EndOfLifeReviewPrompt extends SnipePrompt
+class EndOfLifeReviewPrompt extends AmsPrompt
 {
     public function handle(Request $request): Response
     {

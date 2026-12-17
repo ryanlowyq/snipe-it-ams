@@ -25,7 +25,7 @@ use Illuminate\Support\Facades\Http;
  *
  *   On-prem (self-hosted): the admin generates an API Key /
  *   AuthToken in the Admin -> Integrations area of the on-prem
- *   console and pastes it into Snipe-IT. We send it as a
+ *   console and pastes it into AMS. We send it as a
  *   `Authorization: Zoho-authtoken {token}` header, and the on-prem
  *   console requires the vendor-namespaced media type
  *   `application/somComputersInfo.v1+json` on Accept + Content-Type
@@ -158,7 +158,7 @@ class EndpointCentralClient
     /**
      * Push an asset_tag update to one device. ME exposes a "Remarks"
      * freeform field on each computer that admins use for ad-hoc
-     * tagging. The push surface maps Snipe-IT's asset_tag onto that
+     * tagging. The push surface maps AMS's asset_tag onto that
      * remarks field via POST /dcapi/som/computers/updateRemarks.
      *
      * FIXME: unverified against a live tenant. The remarks endpoint

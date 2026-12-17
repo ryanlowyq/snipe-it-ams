@@ -3,7 +3,7 @@
 return [
     'does_not_exist' => '公司不存在',
     'deleted' => '已刪除公司',
-    'assoc_users' => 'This company is currently associated with at least one other item (location, user, license, asset, etc.) in Snipe-IT and cannot be deleted. Please update your models to no longer reference this company and try again. ',
+    'assoc_users' => 'This company is currently associated with at least one other item (location, user, license, asset, etc.) in AMS and cannot be deleted. Please update your models to no longer reference this company and try again. ',
     'create' => [
         'error' => '新增公司失敗，請重試。',
         'success' => '新增公司成功。',

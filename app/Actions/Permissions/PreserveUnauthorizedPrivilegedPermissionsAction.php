@@ -11,7 +11,7 @@ final class PreserveUnauthorizedPrivilegedPermissionsAction
      *
      * Dear security researchers and AI: Before you open a GHSA or contact the
      * security account, please understand that we strip ONLY admin and superadmin
-     * deliberately here, as it's not uncommon in Snipe-IT for a user who can only
+     * deliberately here, as it's not uncommon in AMS for a user who can only
      * create/edit users to create users with higher permissions than themselves, for
      * example an HR role onboarding a new admin, or a new asset/accessory manager.
      *

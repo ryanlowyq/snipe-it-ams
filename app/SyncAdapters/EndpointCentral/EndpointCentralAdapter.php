@@ -13,7 +13,7 @@ use Illuminate\Support\Facades\Log;
  * ManageEngine Endpoint Central adapter. Pulls managed-computer
  * inventory from a cloud OR on-prem Endpoint Central tenant and
  * normalizes it into HostInventoryRecord objects. Also pushes
- * Snipe-IT's asset_tag back to the vendor as the device's "Remarks"
+ * AMS's asset_tag back to the vendor as the device's "Remarks"
  * freeform field (the writable free-text slot ME exposes per
  * computer).
  *
@@ -24,11 +24,11 @@ use Illuminate\Support\Facades\Log;
  *   token at api-console.zoho.com with scopes DesktopCentralCloud.SOM
  *   (plus .Inventory for the hardware opt-in and .SOM.CREATE for
  *   push) and pastes the client ID + secret + refresh token into
- *   Snipe-IT. The data_center setting selects the right regional
+ *   AMS. The data_center setting selects the right regional
  *   accounts host.
  *
  *   On-prem: admin issues an API Key / AuthToken from Admin ->
- *   Integrations in the on-prem console and pastes it in. Snipe-IT
+ *   Integrations in the on-prem console and pastes it in. AMS
  *   sends it as a Zoho-authtoken header and uses the vendor-namespaced
  *   `application/somComputersInfo.v1+json` media type on Accept +
  *   Content-Type. Confirmed against Endpoint Central 11.5.x via #20174.
@@ -148,7 +148,7 @@ class EndpointCentralAdapter extends PushableSyncAdapter
     public function supportsGroupScoping(): bool
     {
         // Remote Office is ME's per-site tenancy construct. Admins can
-        // route devices to Snipe-IT companies via the group mapping UI
+        // route devices to AMS companies via the group mapping UI
         // once we expose the Remote Office id as the vendor group id.
         return true;
     }
@@ -445,7 +445,7 @@ class EndpointCentralAdapter extends PushableSyncAdapter
     }
 
     /**
-     * Snipe-IT asset_tag flows to ME's Remarks freeform field.
+     * AMS asset_tag flows to ME's Remarks freeform field.
      *
      * @param  array<int, string>  $changedFields
      */

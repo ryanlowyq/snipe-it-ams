@@ -15,6 +15,7 @@ use Tests\TestCase;
  * resulting array is handed to the installed MailManager, so a regression in the
  * file or in how Laravel passes the options to Symfony Mailer is caught. The wire
  * tests talk to a throw-away SMTP server on 127.0.0.1; nothing leaves the machine.
+ *
  * @SuppressWarnings(PHPMD.Superglobals)
  */
 class MailSmtpConfigurationTest extends TestCase
@@ -124,11 +125,11 @@ class MailSmtpConfigurationTest extends TestCase
     {
         $smtp = $this->loadSmtpConfig([
             'MAIL_HOST' => 'smtp.example.invalid',
-            'MAIL_EHLO_DOMAIN' => 'snipe-it.example.invalid',
+            'MAIL_EHLO_DOMAIN' => 'ams.example.invalid',
         ]);
 
-        $this->assertSame('snipe-it.example.invalid', $smtp['local_domain']);
-        $this->assertSame('snipe-it.example.invalid', $this->transportFor($smtp)->getLocalDomain());
+        $this->assertSame('ams.example.invalid', $smtp['local_domain']);
+        $this->assertSame('ams.example.invalid', $this->transportFor($smtp)->getLocalDomain());
     }
 
     public function test_unset_or_empty_ehlo_domain_keeps_the_symfony_default(): void
@@ -202,7 +203,7 @@ class MailSmtpConfigurationTest extends TestCase
 
     public function test_setting_the_ehlo_domain_does_not_change_tls_verification(): void
     {
-        $smtp = $this->loadSmtpConfig(['MAIL_HOST' => 'smtp.example.invalid', 'MAIL_EHLO_DOMAIN' => 'snipe-it.example.invalid']);
+        $smtp = $this->loadSmtpConfig(['MAIL_HOST' => 'smtp.example.invalid', 'MAIL_EHLO_DOMAIN' => 'ams.example.invalid']);
 
         $this->assertFalse($this->verifyPeerDisabled($this->transportFor($smtp)));
     }
@@ -214,14 +215,14 @@ class MailSmtpConfigurationTest extends TestCase
         $smtp = $this->loadSmtpConfig([
             'MAIL_HOST' => '127.0.0.1',
             'MAIL_PORT' => (string) $port,
-            'MAIL_EHLO_DOMAIN' => 'snipe-it.example.invalid',
+            'MAIL_EHLO_DOMAIN' => 'ams.example.invalid',
             'MAIL_USERNAME' => '${MAIL_ENV_USERNAME}',
             'MAIL_PASSWORD' => '${MAIL_ENV_PASSWORD}',
         ]);
         $this->sendTestMail($smtp);
 
         $commands = $this->serverCommands();
-        $this->assertContains('EHLO snipe-it.example.invalid', $commands);
+        $this->assertContains('EHLO ams.example.invalid', $commands);
         $this->assertContains('MAIL FROM', $commands);
         $this->assertNotContains('AUTH', $commands, 'the server offers AUTH, but no credentials are configured');
     }
@@ -241,7 +242,7 @@ class MailSmtpConfigurationTest extends TestCase
         $commands = $this->serverCommands();
         $this->assertContains('AUTH', $commands);
         $this->assertContains('MAIL FROM', $commands);
-        $this->assertNotContains('EHLO snipe-it.example.invalid', $commands);
+        $this->assertNotContains('EHLO ams.example.invalid', $commands);
     }
 
     private function sendTestMail(array $smtp): void
@@ -264,7 +265,7 @@ class MailSmtpConfigurationTest extends TestCase
      */
     private function startSmtpServer(): int
     {
-        $this->serverDirectory = sys_get_temp_dir().'/snipeit-smtp-'.bin2hex(random_bytes(6));
+        $this->serverDirectory = sys_get_temp_dir().'/ams-smtp-'.bin2hex(random_bytes(6));
         mkdir($this->serverDirectory, 0700);
 
         $script = $this->serverDirectory.'/server.php';

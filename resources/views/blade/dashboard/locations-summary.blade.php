@@ -23,7 +23,7 @@
                         data-sticky-header="false"
                         id="dashLocationSummary"
                         data-show-columns="false"
-                        class="table table-striped snipe-table"
+                        class="table table-striped ams-table"
                         data-url="{{ route('api.dashboard.locations', ['sort' => 'assets_count', 'order' => 'asc']) }}">
                         <thead>
                             <tr>

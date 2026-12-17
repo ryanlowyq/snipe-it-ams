@@ -8,6 +8,10 @@ app/storage/views/*
 vendor/*
 storage/framework/cache/*
 node_modules
+.env
+.env.testing
+storage/*.key
+database/*.sqlite
 .vagrant
 .idea
 

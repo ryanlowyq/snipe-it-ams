@@ -21,7 +21,7 @@
 
                 {{-- Check-all toggle. Uses the shared
                      data-toggle="check-all" handler from
-                     snipeit.js which toggles every non-disabled
+                     ams.js which toggles every non-disabled
                      checkbox in the enclosing form. Rows whose
                      available-asset set is empty render their
                      checkbox disabled so this toggle skips them.

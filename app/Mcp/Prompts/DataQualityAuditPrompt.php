@@ -18,13 +18,13 @@ use Laravel\Mcp\Server\Attributes\Title;
  */
 #[Name('data_quality_audit')]
 #[Title('Data Quality Audit')]
-#[Description('Scan the Snipe-IT database for common data quality problems across assets, users, and licenses, and produce a prioritized findings report')]
-class DataQualityAuditPrompt extends SnipePrompt
+#[Description('Scan the AMS database for common data quality problems across assets, users, and licenses, and produce a prioritized findings report')]
+class DataQualityAuditPrompt extends AmsPrompt
 {
     public function handle(Request $request): Response
     {
         $prompt = <<<'TEXT'
-        You are helping run a data quality audit across the Snipe-IT inventory. This is a read-only report. Do not modify any records.
+        You are helping run a data quality audit across the AMS inventory. This is a read-only report. Do not modify any records.
 
         Run the following checks using the available tools and report findings for each:
 

@@ -412,7 +412,7 @@ return [
     'integration_settings' => 'Integration Settings',
     'integration_settings_help' => 'Configure webhook settings for this company.',
     'webhook_msg_note' => 'Powiadomienie zostanie wysłane przez webhook',
-    'webhook_test_msg' => 'Wygląda na to, że Twoja integracja :app z Snipe-IT działa!',
+    'webhook_test_msg' => 'Wygląda na to, że Twoja integracja :app z AMS działa!',
     'some_features_disabled' => 'Wersja demonstracyjna: Pewne funkcje zostały wyłączone w tej instalacji.',
     'site_name' => 'Nazwa Witryny',
     'state' => 'Województwo',

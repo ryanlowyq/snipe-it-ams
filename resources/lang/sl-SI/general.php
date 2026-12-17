@@ -412,7 +412,7 @@ return [
     'integration_settings' => 'Integration Settings',
     'integration_settings_help' => 'Configure webhook settings for this company.',
     'webhook_msg_note' => 'A notification will be sent via webhook',
-    'webhook_test_msg' => 'Ojoj! Zdi se, da tvoja integracija :app s Snipe-IT deluje!',
+    'webhook_test_msg' => 'Ojoj! Zdi se, da tvoja integracija :app s AMS deluje!',
     'some_features_disabled' => 'DEMO MODE: nekatere funkcije so onemogočene za to namestitev.',
     'site_name' => 'Ime mesta',
     'state' => 'Stanje',

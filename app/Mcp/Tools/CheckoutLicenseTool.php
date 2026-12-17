@@ -5,7 +5,7 @@ namespace App\Mcp\Tools;
 use App\Enums\ActionType;
 use App\Enums\McpScope;
 use App\Events\CheckoutableCheckedOut;
-use App\Mcp\Traits\SnipeMcpTool;
+use App\Mcp\Traits\AmsMcpTool;
 use App\Models\Asset;
 use App\Models\License;
 use App\Models\User;
@@ -25,7 +25,7 @@ use Laravel\Mcp\Server\Tool;
 #[Description('Check out an available license seat to a user or asset')]
 class CheckoutLicenseTool extends Tool
 {
-    use SnipeMcpTool;
+    use AmsMcpTool;
 
     public function handle(Request $request): ResponseFactory
     {

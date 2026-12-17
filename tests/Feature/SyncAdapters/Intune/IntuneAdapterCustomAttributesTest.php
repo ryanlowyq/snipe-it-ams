@@ -198,7 +198,7 @@ class IntuneAdapterCustomAttributesTest extends TestCase
         $paths = ['custom:42' => 'customAttributes.Inventory Reference'];
         $this->saveMappingExtras($adapter, $paths);
 
-        // Snipe-IT can represent skip as an absent mapping.
+        // AMS can represent skip as an absent mapping.
         SyncAdapterConfig::forget($id, 'mapping.custom:42');
         $this->saveMappingExtras($adapter, $paths);
 

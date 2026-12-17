@@ -24,13 +24,13 @@ class UploadedFilesTransformer
 
     public function transformFile(Actionlog $file)
     {
-        $snipeModel = $file->item_type;
+        $amsModel = $file->item_type;
         $item = null;
 
-        if (class_exists($snipeModel)) {
-            $itemQuery = $snipeModel::query();
+        if (class_exists($amsModel)) {
+            $itemQuery = $amsModel::query();
 
-            if (in_array(SoftDeletes::class, class_uses_recursive($snipeModel), true)) {
+            if (in_array(SoftDeletes::class, class_uses_recursive($amsModel), true)) {
                 $itemQuery->withTrashed();
             }
 
@@ -69,7 +69,7 @@ class UploadedFilesTransformer
         ];
 
         $permissions_array['available_actions'] = [
-            'delete' => (Gate::allows('update', $item ?? $snipeModel) && ($file->deleted_at == '')),
+            'delete' => (Gate::allows('update', $item ?? $amsModel) && ($file->deleted_at == '')),
         ];
 
         $array += $permissions_array;

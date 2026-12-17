@@ -76,7 +76,7 @@ class ConsumableSoftDeletePreservesPivotTest extends TestCase
         $pivotId = ConsumableAssignment::where('consumable_id', $consumable->id)->firstOrFail()->id;
         $consumable->delete();
 
-        $this->artisan('snipeit:purge', ['--force' => 'true'])->assertExitCode(0);
+        $this->artisan('ams:purge', ['--force' => 'true'])->assertExitCode(0);
 
         $this->assertDatabaseMissing('consumables_users', ['id' => $pivotId]);
         $this->assertDatabaseMissing('consumables', ['id' => $consumable->id]);

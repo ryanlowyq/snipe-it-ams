@@ -35,7 +35,7 @@ class WorkspaceOneComposedNotesPushTest extends TestCase
         SyncAdapterConfig::put($instance->id, 'client_secret', Crypt::encrypt('secret'));
         SyncAdapterConfig::put($instance->id, 'direction.asset_tag', 'push');
         SyncAdapterConfig::put($instance->id, 'push_notes_template', 'Tag: {asset_tag}');
-        SyncAdapterConfig::put($instance->id, 'push_notes_target', 'SnipeInfo');
+        SyncAdapterConfig::put($instance->id, 'push_notes_target', 'AmsInfo');
 
         $adapter = new WorkspaceOneAdapter($instance->fresh());
 
@@ -75,7 +75,7 @@ class WorkspaceOneComposedNotesPushTest extends TestCase
             $attr = $request->data()['CustomAttributes'][0] ?? null;
 
             return $attr !== null
-                && $attr['Name'] === 'SnipeInfo'
+                && $attr['Name'] === 'AmsInfo'
                 && $attr['Value'] === 'Tag: WS1-42';
         });
     }
@@ -89,7 +89,7 @@ class WorkspaceOneComposedNotesPushTest extends TestCase
         SyncAdapterConfig::put($instance->id, 'client_secret', Crypt::encrypt('secret'));
         // No direction.asset_tag = 'push' -> AssetNumber not pushed
         SyncAdapterConfig::put($instance->id, 'push_notes_template', 'Just notes');
-        SyncAdapterConfig::put($instance->id, 'push_notes_target', 'SnipeInfo');
+        SyncAdapterConfig::put($instance->id, 'push_notes_target', 'AmsInfo');
 
         $adapter = new WorkspaceOneAdapter($instance->fresh());
 

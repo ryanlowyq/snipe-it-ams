@@ -2,10 +2,10 @@
 
 namespace Tests\Unit\Models;
 
-use App\Models\SnipeModel;
+use App\Models\AmsModel;
 
 test('sets purchase dates appropriately', function () {
-    $c = new SnipeModel;
+    $c = new AmsModel;
     $c->purchase_date = '';
     expect($c->purchase_date)->toBeNull();
     $c->purchase_date = null;
@@ -16,7 +16,7 @@ test('sets purchase dates appropriately', function () {
 });
 
 test('sets purchase costs appropriately', function () {
-    $c = new SnipeModel;
+    $c = new AmsModel;
     $c->purchase_cost = '';
     expect($c->purchase_cost)->toBeNull();
     $c->purchase_cost = null;
@@ -31,7 +31,7 @@ test('sets purchase costs appropriately', function () {
 
 test('sets purchase cost from us format with thousands', function () {
     $this->settings->set(['digit_separator' => '1,234.56']);
-    $c = new SnipeModel;
+    $c = new AmsModel;
 
     $c->purchase_cost = '8,888.00';
     expect((float) $c->purchase_cost)->toBe(8888.0);
@@ -42,7 +42,7 @@ test('sets purchase cost from us format with thousands', function () {
 
 test('sets purchase cost from eu format with thousands', function () {
     $this->settings->set(['digit_separator' => '1.234,56']);
-    $c = new SnipeModel;
+    $c = new AmsModel;
 
     $c->purchase_cost = '8.888,00';
     expect((float) $c->purchase_cost)->toBe(8888.0);
@@ -55,7 +55,7 @@ test('sets purchase cost from eu format with thousands', function () {
 });
 
 test('nulls blank location ids but not others', function () {
-    $c = new SnipeModel;
+    $c = new AmsModel;
     $c->location_id = '';
     expect($c->location_id === null)->toBeTrue();
     $c->location_id = '5';
@@ -63,7 +63,7 @@ test('nulls blank location ids but not others', function () {
 });
 
 test('nulls blank categories but not others', function () {
-    $c = new SnipeModel;
+    $c = new AmsModel;
     $c->category_id = '';
     expect($c->category_id === null)->toBeTrue();
     $c->category_id = '1';
@@ -71,7 +71,7 @@ test('nulls blank categories but not others', function () {
 });
 
 test('nulls blank suppliers but not others', function () {
-    $c = new SnipeModel;
+    $c = new AmsModel;
     $c->supplier_id = '';
     expect($c->supplier_id === null)->toBeTrue();
     $c->supplier_id = '4';
@@ -79,7 +79,7 @@ test('nulls blank suppliers but not others', function () {
 });
 
 test('nulls blank depreciations but not others', function () {
-    $c = new SnipeModel;
+    $c = new AmsModel;
     $c->depreciation_id = '';
     expect($c->depreciation_id === null)->toBeTrue();
     $c->depreciation_id = '4';
@@ -87,7 +87,7 @@ test('nulls blank depreciations but not others', function () {
 });
 
 test('nulls blank manufacturers but not others', function () {
-    $c = new SnipeModel;
+    $c = new AmsModel;
     $c->manufacturer_id = '';
     expect($c->manufacturer_id === null)->toBeTrue();
     $c->manufacturer_id = '4';

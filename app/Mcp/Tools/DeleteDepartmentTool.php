@@ -3,7 +3,7 @@
 namespace App\Mcp\Tools;
 
 use App\Enums\McpScope;
-use App\Mcp\Traits\SnipeMcpTool;
+use App\Mcp\Traits\AmsMcpTool;
 use App\Models\Department;
 use Illuminate\Contracts\JsonSchema\JsonSchema;
 use Laravel\Mcp\Request;
@@ -17,11 +17,11 @@ use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 
 #[Name('delete_department')]
 #[Title('Delete Department')]
-#[Description('Soft-delete a Snipe-IT department. The department must have no users assigned to it.')]
+#[Description('Soft-delete a AMS department. The department must have no users assigned to it.')]
 #[IsDestructive]
 class DeleteDepartmentTool extends Tool
 {
-    use SnipeMcpTool;
+    use AmsMcpTool;
 
     public function handle(Request $request): ResponseFactory
     {

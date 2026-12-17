@@ -3,7 +3,7 @@
 namespace App\Mcp\Tools;
 
 use App\Enums\McpScope;
-use App\Mcp\Traits\SnipeMcpTool;
+use App\Mcp\Traits\AmsMcpTool;
 use App\Models\Depreciation;
 use Illuminate\Contracts\JsonSchema\JsonSchema;
 use Illuminate\Support\Facades\Gate;
@@ -18,11 +18,11 @@ use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
 #[Name('list_depreciations')]
 #[Title('List Depreciations')]
-#[Description('Search and list Snipe-IT depreciation schedules with optional filtering and pagination')]
+#[Description('Search and list AMS depreciation schedules with optional filtering and pagination')]
 #[IsReadOnly]
 class ListDepreciationsTool extends Tool
 {
-    use SnipeMcpTool;
+    use AmsMcpTool;
 
     public function handle(Request $request): ResponseFactory
     {

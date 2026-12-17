@@ -51,7 +51,7 @@ class PurgeEulaPDFTest extends TestCase
             $disk->put($eulaPath.$acceptance->stored_eula_file, 'fake EULA');
         }
 
-        $this->artisan('snipeit:purge-eula-pdfs', [
+        $this->artisan('ams:purge-eula-pdfs', [
             '--older-than-days' => 30,
             '--only-deleted-users' => true,
             '--force' => true,
@@ -110,7 +110,7 @@ class PurgeEulaPDFTest extends TestCase
         Storage::put('private_uploads/signatures/other-signature.png', 'fake');
         Storage::put('private_uploads/eula-pdfs/other-eula.pdf', 'fake');
 
-        $this->artisan('snipeit:purge-eula-pdfs', [
+        $this->artisan('ams:purge-eula-pdfs', [
             '--older-than-days' => 0,
             '--company-id' => $targetCompany->id,
             '--force' => true,
@@ -180,7 +180,7 @@ class PurgeEulaPDFTest extends TestCase
             'updated_at' => $intervalDate->copy()->subDay(),
         ]);
 
-        $this->artisan('snipeit:purge-eula-pdfs', [
+        $this->artisan('ams:purge-eula-pdfs', [
             '--older-than-days' => 0,
             '--company-id' => $targetCompany->id,
             '--only-deleted-users' => true,
@@ -222,7 +222,7 @@ class PurgeEulaPDFTest extends TestCase
             'updated_at' => now()->subDay(), // <-- stays recent
         ]);
 
-        $this->artisan('snipeit:purge-eula-pdfs', [
+        $this->artisan('ams:purge-eula-pdfs', [
             '--older-than-days' => 0,
             '--only-deleted-users' => true,
             '--force' => true,

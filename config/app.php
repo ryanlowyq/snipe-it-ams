@@ -3,6 +3,7 @@
 use App\Helpers\Helper;
 use App\Helpers\IconHelper;
 use App\Helpers\StorageHelper;
+use App\Providers\AmsTranslationServiceProvider;
 use App\Providers\AppServiceProvider;
 use App\Providers\BladeServiceProvider;
 use App\Providers\BreadcrumbsServiceProvider;
@@ -10,7 +11,6 @@ use App\Providers\LivewireServiceProvider;
 use App\Providers\RouteServiceProvider;
 use App\Providers\SamlServiceProvider;
 use App\Providers\SettingsServiceProvider;
-use App\Providers\SnipeTranslationServiceProvider;
 use Illuminate\Auth\AuthServiceProvider;
 use Illuminate\Auth\Passwords\PasswordResetServiceProvider;
 use Illuminate\Broadcasting\BroadcastServiceProvider;
@@ -95,7 +95,8 @@ return [
     | any other location as required by the application or its packages.
     */
 
-    'name' => env('SITE_NAME', 'Snipe-IT'),
+    'name' => env('SITE_NAME', 'AMS'),
+    'source_url' => env('APP_SOURCE_URL', 'https://github.com/ryanlowyq/snipe-it-ams'),
 
     /*
     |--------------------------------------------------------------------------
@@ -225,7 +226,7 @@ return [
    |--------------------------------------------------------------------------
    |
    | Normal users will never need to edit this. This option lets you run
-   | Snipe-IT within an I-Frame, which is normally disabled by default for
+   | AMS within an I-Frame, which is normally disabled by default for
    | security reasons, to prevent clickjacking. It should normally be set to false.
    |
    */
@@ -244,7 +245,7 @@ return [
    | primitive against internal services or cloud metadata endpoints.
    |
    | Some operators legitimately run their own webhook receiver on the same
-   | private network as Snipe-IT (self-hosted Mattermost, Rocket.Chat, an
+   | private network as AMS (self-hosted Mattermost, Rocket.Chat, an
    | internal ChatOps bot, etc.). Setting this to true re-enables outbound
    | requests to those addresses. Scheme restrictions (http/https only) are
    | still enforced. Leave this off unless you know you need it.
@@ -260,7 +261,7 @@ return [
    | Same guard as WEBHOOK_ALLOW_INTERNAL_TARGETS above, but scoped to the
    | base URL of an HTTP sync adapter (NetBox, Zabbix, in-house MDMs, etc).
    | Many admins legitimately point sync adapters at on-prem infrastructure
-   | sitting on the same private network as Snipe-IT, which the default
+   | sitting on the same private network as AMS, which the default
    | ExternalUrl validator would otherwise reject.
    |
    | Scheme restrictions (http/https only) still apply. Leave this off
@@ -368,7 +369,7 @@ return [
     |--------------------------------------------------------------------------
     |
     | Normal users will never need to edit this. This option lets you run a
-    | version of Snipe-IT with limited functionality to prevent demo abuse.
+    | version of AMS with limited functionality to prevent demo abuse.
     |
     */
 
@@ -390,7 +391,7 @@ return [
     | Default: false. The test helpers resolve the hostname and reject any
     | URL that lands on a private / loopback / link-local / reserved range.
     |
-    | Set to true ONLY when the Snipe-IT installation is legitimately
+    | Set to true ONLY when the AMS installation is legitimately
     | pointed at services on the same private network (self-hosted on-prem
     | alongside internal AD/Slack/webhooks is the typical case). Never
     | enable on hosted / multi-tenant deployments.
@@ -480,7 +481,7 @@ return [
         RedisServiceProvider::class,
         PasswordResetServiceProvider::class,
         SessionServiceProvider::class,
-        SnipeTranslationServiceProvider::class, // we REPLACE the default Laravel translator with our own
+        AmsTranslationServiceProvider::class, // we REPLACE the default Laravel translator with our own
         ValidationServiceProvider::class,
         ViewServiceProvider::class,
         ConcurrencyServiceProvider::class,
@@ -661,7 +662,7 @@ return [
     | Force TLS / Allow Insecure Hosts
     |--------------------------------------------------------------------------
     | force_tls: forces the URL generator to emit https:// links regardless
-    | of the incoming request scheme. Snipe-IT already forces https when
+    | of the incoming request scheme. AMS already forces https when
     | APP_URL starts with https, this flag covers reverse-proxy setups where
     | APP_URL is http but is actually TLS. allow_insecure_hosts skips
     | the URL::forceRootUrl() lockdown that otherwise rejects requests whose

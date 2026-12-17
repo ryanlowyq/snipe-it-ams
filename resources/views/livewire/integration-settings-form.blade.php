@@ -108,7 +108,7 @@
                                     <label for="webhook_botname">{{ trans('admin/settings/general.webhook_botname',['app' => $webhook_name ]) }}</label>
                                 </div>
                                 <div class="col-md-9">
-                                    <input type="text" wire:model.change.live="webhook_botname" class='form-control' placeholder="Snipe-Bot" {{ Helper::isDemoMode() ? ' disabled' : ''}}>
+                                    <input type="text" wire:model.change.live="webhook_botname" class='form-control' placeholder="AMS-Bot" {{ Helper::isDemoMode() ? ' disabled' : ''}}>
                                     <x-form.error name="webhook_botname" />
                                 </div><!--col-md-10-->
                             </div>

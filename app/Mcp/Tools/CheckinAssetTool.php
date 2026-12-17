@@ -4,7 +4,7 @@ namespace App\Mcp\Tools;
 
 use App\Enums\McpScope;
 use App\Http\Requests\AssetCheckinRequest;
-use App\Mcp\Traits\SnipeMcpTool;
+use App\Mcp\Traits\AmsMcpTool;
 use App\Models\Asset;
 use Illuminate\Contracts\JsonSchema\JsonSchema;
 use Illuminate\Support\Facades\Gate;
@@ -18,10 +18,10 @@ use Laravel\Mcp\Server\Tool;
 
 #[Name('checkin_asset')]
 #[Title('Check In Asset')]
-#[Description('Check a currently checked-out Snipe-IT asset back in')]
+#[Description('Check a currently checked-out AMS asset back in')]
 class CheckinAssetTool extends Tool
 {
-    use SnipeMcpTool;
+    use AmsMcpTool;
 
     public function handle(Request $request): ResponseFactory
     {

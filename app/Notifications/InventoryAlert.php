@@ -12,16 +12,13 @@ class InventoryAlert extends Notification implements ShouldQueue
 {
     use Queueable;
 
-
     /**
      * Create a new notification instance.
      */
     public function __construct(
         public $items,
         public $threshold = 0
-    )
-    {
-    }
+    ) {}
 
     /**
      * Get the notification's delivery channels.
@@ -51,7 +48,7 @@ class InventoryAlert extends Notification implements ShouldQueue
             ->subject('⚠️ '.trans('mail.Low_Inventory_Report'))
             ->withSymfonyMessage(function (Email $message) {
                 $message->getHeaders()->addTextHeader(
-                    'X-System-Sender', 'Snipe-IT'
+                    'X-System-Sender', 'AMS'
                 );
             });
 

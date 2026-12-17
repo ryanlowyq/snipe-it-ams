@@ -217,7 +217,7 @@ class LoginController extends Controller
 
             // Refresh every mapped field from the LDAP payload. Shared
             // with Ldap::createUserFromLdap so the field list lives in
-            // one place. Bulk sync via snipe-it:ldap-sync remains the
+            // one place. Bulk sync via ams:ldap-sync remains the
             // canonical path for the fields that need a re-bind
             // (manager, active_flag, etc.).
             Ldap::applyLdapAttributesToUser($user, $ldap_attr);
@@ -422,7 +422,7 @@ class LoginController extends Controller
             $barcode->getBarcodeObj(
                 'QRCODE',
                 sprintf(
-                    'otpauth://totp/%s:%s?secret=%s&issuer=Snipe-IT&period=30',
+                    'otpauth://totp/%s:%s?secret=%s&issuer=AMS&period=30',
                     urlencode($settings->site_name),
                     urlencode($user->username),
                     urlencode($secret)
@@ -535,7 +535,7 @@ class LoginController extends Controller
             //
             // Exception!! when the IdP initiated the SLO, the stored URL
             // is the configured IdP SLO response endpoint (admin-trusted
-            // and by design off-origin to Snipe-IT). Running it through
+            // and by design off-origin to AMS). Running it through
             // sameOriginUrl nulls it out, leaves $sloRedirectUrl empty,
             // and trips the "initiate a new SLO" branch below instead
             // of completing the one in flight from the IdP.

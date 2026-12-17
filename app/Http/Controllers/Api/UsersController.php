@@ -515,8 +515,8 @@ class UsersController extends Controller
 
             $users->where(function ($query) use ($search) {
                 $query->SimpleNameSearch($search)
-                    ->orWhere('username', 'LIKE', '%' . $search . '%')
-                    ->orWhere('display_name', 'LIKE', '%' . $search . '%');
+                    ->orWhere('username', 'LIKE', '%'.$search.'%')
+                    ->orWhere('display_name', 'LIKE', '%'.$search.'%');
             });
         }
 
@@ -529,6 +529,7 @@ class UsersController extends Controller
             $user->setAttribute('use_text', $user->display_name);
             $user->setAttribute('use_image', null);
         }
+
         return (new SelectlistTransformer)->transformSelectlist($users);
     }
 
@@ -1189,7 +1190,7 @@ class UsersController extends Controller
         }
         // Call Artisan LDAP import command.
 
-        Artisan::call('snipeit:ldap-sync', ['--location_id' => $request->input('location_id'), '--json_summary' => true]);
+        Artisan::call('ams:ldap-sync', ['--location_id' => $request->input('location_id'), '--json_summary' => true]);
 
         // Collect and parse JSON summary.
         $ldap_results_json = Artisan::output();

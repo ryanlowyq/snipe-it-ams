@@ -13,7 +13,7 @@ test('a company can have users', function () {
 });
 
 test('get ids for current user returns requested ids when no auth user', function () {
-    // Regression for #19949: CLI contexts (snipeit:import, scheduled
+    // Regression for #19949: CLI contexts (ams:import, scheduled
     // tasks) run without an auth user. The gate must not crash on
     // $current_user->isSuperUser() when auth()->user() is null.
     $this->settings->enableMultipleFullCompanySupport();

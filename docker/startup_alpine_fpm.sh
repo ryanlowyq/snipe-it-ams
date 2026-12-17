@@ -79,36 +79,36 @@ for dir in \
   'dumps' \
   'keys'
 do
-  [ ! -d "/var/lib/snipeit/$dir" ] && mkdir -p "/var/lib/snipeit/$dir"
+  [ ! -d "/var/lib/ams/$dir" ] && mkdir -p "/var/lib/ams/$dir"
 done
 
-# Sync /var/lib/snipeit (docker volume) with /var/www/html directory
+# Sync /var/lib/ams (docker volume) with /var/www/html directory
 ln -fs \
-  "/var/lib/snipeit/data/private_uploads" "/var/www/html/storage/private_uploads"
+  "/var/lib/ams/data/private_uploads" "/var/www/html/storage/private_uploads"
 ln -fs \
-  "/var/lib/snipeit/data/uploads" "/var/www/html/public/uploads"
+  "/var/lib/ams/data/uploads" "/var/www/html/public/uploads"
 ln -fs \
-  "/var/lib/snipeit/dumps" "/var/www/html/storage/app/backups"
+  "/var/lib/ams/dumps" "/var/www/html/storage/app/backups"
 ln -fs \
-  "/var/lib/snipeit/keys/oauth-public.key" "/var/www/html/storage/oauth-public.key"
+  "/var/lib/ams/keys/oauth-public.key" "/var/www/html/storage/oauth-public.key"
 ln -fs \
-  "/var/lib/snipeit/keys/oauth-private.key" "/var/www/html/storage/oauth-private.key"
+  "/var/lib/ams/keys/oauth-private.key" "/var/www/html/storage/oauth-private.key"
 
 # Seed the bundled default avatar into the uploads volume on first start
 # (public/uploads is symlinked to the volume), but never overwrite a
 # default that an admin already uploaded
-if [ ! -f /var/lib/snipeit/data/uploads/default.png ]; then
-  cp /var/www/html/public/img/default.png /var/lib/snipeit/data/uploads/default.png
+if [ ! -f /var/lib/ams/data/uploads/default.png ]; then
+  cp /var/www/html/public/img/default.png /var/lib/ams/data/uploads/default.png
 fi
 
 # Add correct permissions for files and directories
 chown -R www-data:www-data \
-  /var/lib/snipeit/data \
-  /var/lib/snipeit/dumps \
-  /var/lib/snipeit/keys
+  /var/lib/ams/data \
+  /var/lib/ams/dumps \
+  /var/lib/ams/keys
 
-[ -f /var/lib/snipeit/keys/oauth-public.key ] && chmod 660 /var/lib/snipeit/keys/oauth-public.key
-[ -f /var/lib/snipeit/keys/oauth-private.key ] && chmod 600 /var/lib/snipeit/keys/oauth-private.key
+[ -f /var/lib/ams/keys/oauth-public.key ] && chmod 660 /var/lib/ams/keys/oauth-public.key
+[ -f /var/lib/ams/keys/oauth-private.key ] && chmod 600 /var/lib/ams/keys/oauth-private.key
 
 # Migrate/create database
 php artisan migrate --force

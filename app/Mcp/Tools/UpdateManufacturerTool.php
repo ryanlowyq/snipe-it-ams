@@ -3,7 +3,7 @@
 namespace App\Mcp\Tools;
 
 use App\Enums\McpScope;
-use App\Mcp\Traits\SnipeMcpTool;
+use App\Mcp\Traits\AmsMcpTool;
 use App\Models\Manufacturer;
 use Illuminate\Contracts\JsonSchema\JsonSchema;
 use Illuminate\Support\Facades\Gate;
@@ -20,11 +20,11 @@ use Laravel\Mcp\Server\Tools\Annotations\IsIdempotent;
 
 #[Name('update_manufacturer')]
 #[Title('Update Manufacturer')]
-#[Description('Update fields on a Snipe-IT manufacturer identified by numeric ID or name')]
+#[Description('Update fields on a AMS manufacturer identified by numeric ID or name')]
 #[IsIdempotent]
 class UpdateManufacturerTool extends Tool
 {
-    use SnipeMcpTool;
+    use AmsMcpTool;
 
     public function handle(Request $request): ResponseFactory
     {

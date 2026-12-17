@@ -42,7 +42,7 @@ $app = Application::configure(basePath: dirname(__DIR__))
 
         $middleware->authenticateSessions();
 
-        // IdPs POST signed assertions here with no Snipe-IT CSRF token.
+        // IdPs POST signed assertions here with no AMS CSRF token.
         // The assertion itself is the authenticity proof.
         $middleware->validateCsrfTokens(except: [
             'saml/acs',
@@ -90,7 +90,7 @@ $app = Application::configure(basePath: dirname(__DIR__))
     })
     ->create();
 
-// Keep Snipe-IT's own Console Kernel (custom schedule + command/route loading) and
+// Keep AMS's own Console Kernel (custom schedule + command/route loading) and
 // Exception Handler (SCIM, 2FA, API-JSON rendering) instead of Laravel's closure-based
 // withSchedule()/withExceptions() APIs - there's no "silently missing default" risk for
 // either of these the way there was for HTTP middleware, so rewriting them adds risk

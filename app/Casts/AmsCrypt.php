@@ -6,7 +6,7 @@ use Illuminate\Contracts\Database\Eloquent\CastsAttributes;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\Crypt;
 
-class SnipeCrypt implements CastsAttributes
+class AmsCrypt implements CastsAttributes
 {
     /**
      * Cast the given value.

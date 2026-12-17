@@ -16,7 +16,7 @@ use Tests\TestCase;
 /**
  * Credential-shape matrix for /api/v1 access.
  *
- * Every legitimate way a client can authenticate against Snipe-IT's
+ * Every legitimate way a client can authenticate against AMS's
  * REST API has one row here, and every row asserts the exact status
  * that credential shape is expected to receive against a minimal
  * authenticated endpoint. Any middleware change that breaks a legitimate

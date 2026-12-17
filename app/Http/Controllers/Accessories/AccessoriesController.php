@@ -15,7 +15,7 @@ use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Facades\Storage;
 
 /** This controller handles all actions related to Accessories for
- * the Snipe-IT Asset Management application.
+ * the AMS Asset Management application.
  *
  * @version    v1.0
  */
@@ -260,7 +260,7 @@ class AccessoriesController extends Controller
 
         if ($accessory->isDeletable()) {
             // Note: the image file is deliberately preserved across this
-            // soft-delete. Snipe-IT's `snipeit:purge` command permanently
+            // soft-delete. AMS's `ams:purge` command permanently
             // removes it later when the row is force-deleted. Keeping
             // the file here means a restored soft-deleted row still has
             // its image.

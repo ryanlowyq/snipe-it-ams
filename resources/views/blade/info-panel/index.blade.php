@@ -3,7 +3,7 @@
     'fieldset' => null,
     'img_path' => null,
     'qr_code_url' => null,
-    'snipeSettings' => \App\Models\Setting::getSettings()
+    'amsSettings' => \App\Models\Setting::getSettings()
 ])
 
 <!-- start side info-box -->
@@ -208,7 +208,7 @@
             $unitCost = $infoPanelObj->purchase_cost ?? $lastOrderInfoPanel['unit_cost'] ?? null;
             $unitCostCurrency = $lastOrderInfoPanel['currency']
                 ?? ($infoPanelObj->location->currency ?? null)
-                ?: $snipeSettings->default_currency;
+                ?: $amsSettings->default_currency;
         @endphp
         @if ($unitCost !== null && $unitCost !== '')
             <x-info-element>
@@ -232,7 +232,7 @@
                 <x-info-element>
                     <x-icon type="cost" class="fa-fw" title="{{ trans('general.total_cost') }}"/>
                     {{ trans('general.total_cost') }}
-                    {{ $currency !== '' ? $currency : $snipeSettings->default_currency }}
+                    {{ $currency !== '' ? $currency : $amsSettings->default_currency }}
                     <x-copy-to-clipboard copy_what="total_cost" class="pull-right">
                         {{ Helper::formatCurrencyOutput($totalsByCurrency[$currency]) }}
                     </x-copy-to-clipboard>
@@ -250,7 +250,7 @@
                     <x-info-element class="subitem well well-sm">
                         @foreach ($totalsByCurrency as $currency => $amount)
                             <div>
-                                {{ $currency !== '' ? $currency : $snipeSettings->default_currency }}
+                                {{ $currency !== '' ? $currency : $amsSettings->default_currency }}
                                 {{ Helper::formatCurrencyOutput($amount) }}
                             </div>
                         @endforeach
@@ -734,7 +734,7 @@
             {{ $after_list }}
         @endif
 
-        @if ($qr_code_url && $snipeSettings->isQrEnabled())
+        @if ($qr_code_url && $amsSettings->isQrEnabled())
             <div class="col-md-12 text-center asset-qr-img" style="padding-top: 15px;">
                 <img src="{{ $qr_code_url }}" class="img-thumbnail" style="height: 150px; width: 150px; margin-right: 10px;" alt="QR code for {{ $infoPanelObj->name }}">
             </div>

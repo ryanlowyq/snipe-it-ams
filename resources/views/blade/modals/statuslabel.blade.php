@@ -1,4 +1,4 @@
-{{-- See snipeit_modals.js for what powers this. $statuslabel_types is
+{{-- See ams_modals.js for what powers this. $statuslabel_types is
      passed in by ModalController::show. --}}
 <x-modals
     :title="trans('admin/statuslabels/table.create')"

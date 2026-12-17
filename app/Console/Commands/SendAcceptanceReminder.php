@@ -16,7 +16,7 @@ use Symfony\Component\Mailer\Exception\TransportException;
 
 class SendAcceptanceReminder extends Command
 {
-    protected $signature = 'snipeit:acceptance-reminder';
+    protected $signature = 'ams:acceptance-reminder';
 
     protected $description = 'This will resend users with unaccepted items a reminder to accept or decline them.';
 

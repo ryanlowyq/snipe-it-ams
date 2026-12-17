@@ -22,7 +22,7 @@ use Watson\Validating\ValidatingTrait;
 /**
  * @mixin IdeHelperSupplier
  */
-class Supplier extends SnipeModel implements Importable
+class Supplier extends AmsModel implements Importable
 {
     use HasFactory;
     use HasUploads;

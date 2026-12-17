@@ -20,7 +20,7 @@ trait Requestable
      * history around so an admin can still see who was asking for it,
      * and a subsequent restore keeps the requests intact.
      *
-     * The scheduled `snipeit:purge` command runs raw query-builder
+     * The scheduled `ams:purge` command runs raw query-builder
      * DELETEs against the models table, which bypasses Eloquent events,
      * so it does its own explicit cascade against `checkout_requests`
      * (see Purge::$childTables). This trait hook covers the direct
@@ -41,10 +41,9 @@ trait Requestable
         static::updated(function (self $model): void {
             // Archive-time request cleanup.
             if ($model->wasChanged('archived') && $model->getAttribute('archived')) {
-                $model->openRequests()->get()->each(fn(CheckoutRequest $request) => $request->cancelAndSync());
+                $model->openRequests()->get()->each(fn (CheckoutRequest $request) => $request->cancelAndSync());
             }
         });
-
 
         /**
          * Listen to the Requestable's deleting event. Mirrors the archive-time

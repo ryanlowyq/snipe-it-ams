@@ -412,7 +412,7 @@ return [
     'integration_settings' => 'Integration Settings',
     'integration_settings_help' => 'Configure webhook settings for this company.',
     'webhook_msg_note' => 'Beeksisa karaa webhook erguu ni taasifama',
-    'webhook_test_msg' => 'Eeeeee! yooyyaa! :app keessan Snipe-IT waliin wal quunnamee hojiirra jira!',
+    'webhook_test_msg' => 'Eeeeee! yooyyaa! :app keessan AMS waliin wal quunnamee hojiirra jira!',
     'some_features_disabled' => 'DEMO MODE: Some features are disabled for this installation.',
     'site_name' => 'Site Name',
     'state' => 'State',

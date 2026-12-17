@@ -812,7 +812,7 @@ class CustomHttpAdapterTest extends TestCase
 
     public function test_html_escaped_string_values_are_decoded_on_ingest()
     {
-        // Some APIs (Snipe-IT's own /api/v1/hardware is one) run
+        // Some APIs (AMS's own /api/v1/hardware is one) run
         // string values through htmlspecialchars(), so a model name
         // like `MacBook Pro 13"` shows up on the wire as
         // `MacBook Pro 13&quot;`. Decoding here keeps us from
@@ -1051,7 +1051,7 @@ class CustomHttpAdapterTest extends TestCase
         $adapter = $this->configuredAdapter([
             'push_path' => '/devices/{external_id}',
             'push_notes_target' => 'metadata.notes',
-            'push_notes_template' => 'Snipe tag: {asset_tag}',
+            'push_notes_template' => 'Ams tag: {asset_tag}',
         ]);
         SyncAdapterConfig::put(SyncAdapterInstance::where('slug', $adapter->name())->firstOrFail()->id, 'direction.asset_tag', 'push');
 
@@ -1069,7 +1069,7 @@ class CustomHttpAdapterTest extends TestCase
         Http::assertSent(function ($request) {
             $body = $request->data();
 
-            return ($body['metadata']['notes'] ?? null) === 'Snipe tag: NOTES-1';
+            return ($body['metadata']['notes'] ?? null) === 'Ams tag: NOTES-1';
         });
     }
 

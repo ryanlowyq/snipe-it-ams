@@ -1043,10 +1043,10 @@ thead th.css-field-encrypted > .th-inner::before {
 
 // Dynamic sidebar compensation for the mobile breakpoint (#19826 et
 // al.). AdminLTE 2 pads the mobile sidebar with a static 100px to
-// clear its own 100px header, but on narrow viewports Snipe-IT's
+// clear its own 100px header, but on narrow viewports AMS's
 // navbar wraps the logo, hamburger, search, nav icons and user menu
 // to several rows and the real header runs taller than the static
-// pad. snipeit.js measures .main-header's live height on load /
+// pad. ams.js measures .main-header's live height on load /
 // resize / mutation and publishes it as --main-header-height, so the
 // sidebar padding can track it instead of guessing at a static
 // number. The 100px fallback matches AdminLTE's base so pre-JS
@@ -1580,7 +1580,7 @@ Radio toggle styles for permission settings and check/uncheck all
       }
     }
 
-    li.snipetab {
+    li.amstab {
       margin-right: 0 !important;
     }
 
@@ -1628,12 +1628,12 @@ Radio toggle styles for permission settings and check/uncheck all
 // color toward the theme's link tint on :hover / :focus, which reads black on
 // the red pill background. Pin white in every interactive state so the pill
 // stays legible.
-.snipe-advanced-search-tags-clear-all,
-.snipe-advanced-search-tags-clear-all:link,
-.snipe-advanced-search-tags-clear-all:visited,
-.snipe-advanced-search-tags-clear-all:hover,
-.snipe-advanced-search-tags-clear-all:focus,
-.snipe-advanced-search-tags-clear-all:active {
+.ams-advanced-search-tags-clear-all,
+.ams-advanced-search-tags-clear-all:link,
+.ams-advanced-search-tags-clear-all:visited,
+.ams-advanced-search-tags-clear-all:hover,
+.ams-advanced-search-tags-clear-all:focus,
+.ams-advanced-search-tags-clear-all:active {
   color: #fff !important;
   text-decoration: none;
 }
@@ -2393,7 +2393,7 @@ its trigger in both modes.
    inactive-step dots (#f5f5f5) both wash out against the dark-mode
    body. Bump to the theme's mid-gray so wizard steps stay visible
    on setup, importer modal, and the LDAP settings wizard. Selector
-   uses [data-theme="dark"] — the actual attribute Snipe-IT toggles
+   uses [data-theme="dark"] — the actual attribute AMS toggles
    for dark mode. Disabled variant is called out explicitly because
    .bs-wizard-step.disabled > .bs-wizard-dot is a same-specificity
    rule from AdminLTE — the extra .disabled class ensures we win. */
@@ -2472,7 +2472,7 @@ its trigger in both modes.
 // Bootstrap 3's .table-hover hardcodes #f5f5f5 in _tables.scss which
 // reads as near-white on the dark theme and hides row text against
 // the hover background. Route it through the same theme-aware custom
-// property Snipe-IT uses for its striped-table alt row color so hover
+// property AMS uses for its striped-table alt row color so hover
 // flips correctly in both modes for every table across the app.
 .table-hover > tbody > tr:hover > td,
 .table-hover > tbody > tr:hover > th {
@@ -2582,8 +2582,8 @@ table rows
 // panel toggle). CSS position:sticky on the actual <td> cells can't
 // drift because the cells ARE the pinned cells.
 //
-// Tables that want pinned columns get the snipe-table--sticky-right-N
-// or snipe-table--sticky-left-N class (via <x-table>'s fixed_number /
+// Tables that want pinned columns get the ams-table--sticky-right-N
+// or ams-table--sticky-left-N class (via <x-table>'s fixed_number /
 // fixed_right_number props, or applied directly on a raw table).
 //
 // Body cells match the zebra background so the sticky column keeps the
@@ -2607,8 +2607,8 @@ table rows
 
 // Position-specific sticky rules. Recurses from @pos=1 up to @maxN.
 .gen-sticky-right(@maxN, @pos: 1) when (@pos <= @maxN) {
-    .snipe-table--sticky-right-@{maxN} > thead > tr > th:nth-last-child(@{pos}),
-    .snipe-table--sticky-right-@{maxN} > tbody > tr > td:nth-last-child(@{pos}) {
+    .ams-table--sticky-right-@{maxN} > thead > tr > th:nth-last-child(@{pos}),
+    .ams-table--sticky-right-@{maxN} > tbody > tr > td:nth-last-child(@{pos}) {
         position: sticky;
         right: var(~"--sticky-right-offset-@{pos}", 0);
         z-index: 2;
@@ -2623,8 +2623,8 @@ table rows
 .gen-sticky-right(5);
 
 .gen-sticky-left(@maxN, @pos: 1) when (@pos <= @maxN) {
-    .snipe-table--sticky-left-@{maxN} > thead > tr > th:nth-child(@{pos}),
-    .snipe-table--sticky-left-@{maxN} > tbody > tr > td:nth-child(@{pos}) {
+    .ams-table--sticky-left-@{maxN} > thead > tr > th:nth-child(@{pos}),
+    .ams-table--sticky-left-@{maxN} > tbody > tr > td:nth-child(@{pos}) {
         position: sticky;
         left: var(~"--sticky-left-offset-@{pos}", 0);
         z-index: 2;
@@ -2640,13 +2640,13 @@ table rows
 
 // Shared: header z-index bump and zebra-stripe overlay for all pinned columns.
 .gen-sticky-right-shared(@maxN) {
-    .snipe-table--sticky-right-@{maxN} > thead > tr > th:nth-last-child(-n+@{maxN}) {
+    .ams-table--sticky-right-@{maxN} > thead > tr > th:nth-last-child(-n+@{maxN}) {
         z-index: 3;
     }
-    .snipe-table--sticky-right-@{maxN}.table-striped > tbody > tr:nth-of-type(even) > td:nth-last-child(-n+@{maxN}) {
+    .ams-table--sticky-right-@{maxN}.table-striped > tbody > tr:nth-of-type(even) > td:nth-last-child(-n+@{maxN}) {
         background-image: linear-gradient(var(--table-stripe-bg), var(--table-stripe-bg));
     }
-    .snipe-table--sticky-right-@{maxN}.table-striped > tbody > tr:nth-of-type(odd) > td:nth-last-child(-n+@{maxN}) {
+    .ams-table--sticky-right-@{maxN}.table-striped > tbody > tr:nth-of-type(odd) > td:nth-last-child(-n+@{maxN}) {
         background-image: linear-gradient(var(--table-stripe-bg-alt), var(--table-stripe-bg-alt));
     }
 }
@@ -2657,13 +2657,13 @@ table rows
 .gen-sticky-right-shared(5);
 
 .gen-sticky-left-shared(@maxN) {
-    .snipe-table--sticky-left-@{maxN} > thead > tr > th:nth-child(-n+@{maxN}) {
+    .ams-table--sticky-left-@{maxN} > thead > tr > th:nth-child(-n+@{maxN}) {
         z-index: 3;
     }
-    .snipe-table--sticky-left-@{maxN}.table-striped > tbody > tr:nth-of-type(even) > td:nth-child(-n+@{maxN}) {
+    .ams-table--sticky-left-@{maxN}.table-striped > tbody > tr:nth-of-type(even) > td:nth-child(-n+@{maxN}) {
         background-image: linear-gradient(var(--table-stripe-bg), var(--table-stripe-bg));
     }
-    .snipe-table--sticky-left-@{maxN}.table-striped > tbody > tr:nth-of-type(odd) > td:nth-child(-n+@{maxN}) {
+    .ams-table--sticky-left-@{maxN}.table-striped > tbody > tr:nth-of-type(odd) > td:nth-child(-n+@{maxN}) {
         background-image: linear-gradient(var(--table-stripe-bg-alt), var(--table-stripe-bg-alt));
     }
 }
@@ -2674,7 +2674,7 @@ table rows
 .gen-sticky-left-shared(5);
 
 // Row-state overrides. Bootstrap-table adds `.selected` on click / checkbox
-// tick (see line ~2889 for the base rule), and Snipe-IT paints `.success`
+// tick (see line ~2889 for the base rule), and AMS paints `.success`
 // and `.danger` rows for the audit / restore flows. Without these
 // overrides, the sticky columns keep their zebra background painted on top
 // of the row-selected color and read as unselected even when the rest of
@@ -2682,16 +2682,16 @@ table rows
 // background-image (to clear the linear-gradient stripe overlay from the
 // -shared mixins) so the sticky cells pick up the row's highlight state.
 .gen-sticky-right-row-state(@maxN) {
-    .snipe-table--sticky-right-@{maxN} > tbody > tr.selected > td:nth-last-child(-n+@{maxN}) {
+    .ams-table--sticky-right-@{maxN} > tbody > tr.selected > td:nth-last-child(-n+@{maxN}) {
         background-color: ~"light-dark(hsl(from var(--main-theme-color) h s calc(l + 40)),hsl(from var(--main-theme-color) h s calc(l - 40)))" !important;
         background-image: none !important;
     }
-    .snipe-table--sticky-right-@{maxN} > tbody > tr.success > td:nth-last-child(-n+@{maxN}) {
+    .ams-table--sticky-right-@{maxN} > tbody > tr.success > td:nth-last-child(-n+@{maxN}) {
         background-color: #00a65a !important;
         background-image: none !important;
         color: white !important;
     }
-    .snipe-table--sticky-right-@{maxN} > tbody > tr.danger > td:nth-last-child(-n+@{maxN}) {
+    .ams-table--sticky-right-@{maxN} > tbody > tr.danger > td:nth-last-child(-n+@{maxN}) {
         background-color: var(--text-danger) !important;
         background-image: none !important;
         color: white !important;
@@ -2704,16 +2704,16 @@ table rows
 .gen-sticky-right-row-state(5);
 
 .gen-sticky-left-row-state(@maxN) {
-    .snipe-table--sticky-left-@{maxN} > tbody > tr.selected > td:nth-child(-n+@{maxN}) {
+    .ams-table--sticky-left-@{maxN} > tbody > tr.selected > td:nth-child(-n+@{maxN}) {
         background-color: ~"light-dark(hsl(from var(--main-theme-color) h s calc(l + 40)),hsl(from var(--main-theme-color) h s calc(l - 40)))" !important;
         background-image: none !important;
     }
-    .snipe-table--sticky-left-@{maxN} > tbody > tr.success > td:nth-child(-n+@{maxN}) {
+    .ams-table--sticky-left-@{maxN} > tbody > tr.success > td:nth-child(-n+@{maxN}) {
         background-color: #00a65a !important;
         background-image: none !important;
         color: white !important;
     }
-    .snipe-table--sticky-left-@{maxN} > tbody > tr.danger > td:nth-child(-n+@{maxN}) {
+    .ams-table--sticky-left-@{maxN} > tbody > tr.danger > td:nth-child(-n+@{maxN}) {
         background-color: var(--text-danger) !important;
         background-image: none !important;
         color: white !important;
@@ -2734,22 +2734,22 @@ table rows
 // to review other columns before deciding what to check.
 // -----------------------------------------------------------------------------
 
-.snipe-table > thead > tr > th.bs-checkbox,
-.snipe-table > tbody > tr > td.bs-checkbox {
+.ams-table > thead > tr > th.bs-checkbox,
+.ams-table > tbody > tr > td.bs-checkbox {
     position: sticky;
     left: 0;
     z-index: 2;
     background-color: var(--box-bg);
 }
 
-.snipe-table.table-striped > tbody > tr:nth-of-type(even) > td.bs-checkbox {
+.ams-table.table-striped > tbody > tr:nth-of-type(even) > td.bs-checkbox {
     background-image: linear-gradient(var(--table-stripe-bg), var(--table-stripe-bg));
 }
-.snipe-table.table-striped > tbody > tr:nth-of-type(odd) > td.bs-checkbox {
+.ams-table.table-striped > tbody > tr:nth-of-type(odd) > td.bs-checkbox {
     background-image: linear-gradient(var(--table-stripe-bg-alt), var(--table-stripe-bg-alt));
 }
 
-.snipe-table > thead > tr > th.bs-checkbox {
+.ams-table > thead > tr > th.bs-checkbox {
     z-index: 3;
 }
 
@@ -2759,16 +2759,16 @@ table rows
 // .danger highlights on the checkbox column, which is exactly the column
 // users click to toggle the selection state, so the mismatch is most
 // visible there.
-.snipe-table > tbody > tr.selected > td.bs-checkbox {
+.ams-table > tbody > tr.selected > td.bs-checkbox {
     background-color: ~"light-dark(hsl(from var(--main-theme-color) h s calc(l + 40)),hsl(from var(--main-theme-color) h s calc(l - 40)))" !important;
     background-image: none !important;
 }
-.snipe-table > tbody > tr.success > td.bs-checkbox {
+.ams-table > tbody > tr.success > td.bs-checkbox {
     background-color: #00a65a !important;
     background-image: none !important;
     color: white !important;
 }
-.snipe-table > tbody > tr.danger > td.bs-checkbox {
+.ams-table > tbody > tr.danger > td.bs-checkbox {
     background-color: var(--text-danger) !important;
     background-image: none !important;
     color: white !important;
@@ -2784,7 +2784,7 @@ table rows
 // extra chrome.
 // -----------------------------------------------------------------------------
 
-.snipe-top-scrollbar {
+.ams-top-scrollbar {
     // scroll (not auto) so the scrollbar thumb stays visible whenever
     // the container is displayed. auto lets macOS's trackpad-scrollbar
     // auto-hide take over on trackpad users even with the WebKit
@@ -2872,7 +2872,7 @@ table rows
     }
 }
 
-.snipe-top-scrollbar-inner {
+.ams-top-scrollbar-inner {
     // Height just enough to make the parent scrollable; width is set by
     // JS to match the underlying table's scrollWidth.
     height: 1px;
@@ -3591,7 +3591,7 @@ dl.table-display {
 // the rest of the app uses so login and password-reset screens carry
 // the tenant's chosen theme mode instead of a permanent light-mode
 // look. Also styles the .register-* classes since AdminLTE ships them
-// paired and future Snipe-IT signup flows may use them.
+// paired and future AMS signup flows may use them.
 .login-page,
 .register-page {
   background: var(--color-bg);
@@ -3925,7 +3925,7 @@ dl.table-display {
 // FullCalendar built-in toolbar buttons (today / prev / next / month /
 // week / day / list) use the shipped `.fc-button-primary` gray palette
 // out of the box, which looks unrelated to the rest of the app. Rebind
-// them to Snipe-IT's --main-theme-color palette so the whole calendar
+// them to AMS's --main-theme-color palette so the whole calendar
 // header reads as part of the same UI. `.fc-button-active` for the
 // currently-selected view gets a darker fill so it stays distinct.
 // ============================================================================
@@ -4050,7 +4050,7 @@ dl.table-display {
 // span that formatNoMatches emits when a data-empty-message is set.
 // ============================================================================
 
-.snipe-table-empty-state {
+.ams-table-empty-state {
   display: block;
   padding: 24px 12px;
   color: var(--text-legend-help, #888);
@@ -4078,13 +4078,13 @@ dl.table-display {
 
 // ============================================================================
 // FullCalendar filter buttons render as a native DOM row above the
-// calendar element (see buildFilterButtons in snipeit-calendar.js).
+// calendar element (see buildFilterButtons in ams-calendar.js).
 // Kept out of FullCalendar's headerToolbar so the calendar's own
 // prev/next/today/title/views row isn't pushed off-center by an
 // inline row of filter chips.
 // ============================================================================
 
-.snipeit-calendar-filters {
+.ams-calendar-filters {
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
@@ -4093,7 +4093,7 @@ dl.table-display {
   border-bottom: 1px solid var(--box-header-top-border-color, #ddd);
 }
 
-.snipeit-calendar-filter-button {
+.ams-calendar-filter-button {
   // Reserve horizontal space for the checkmark glyph up-front via a
   // transparent placeholder so the button doesn't grow when its
   // .active class is added. Without this the ::before content on
@@ -4114,7 +4114,7 @@ dl.table-display {
 //
 // buildFilterButtons flips `.active` on selected filters. Bootstrap 3's
 // stock `.btn-default.active` only nudges the background a few shades
-// darker, which reads as "hovered" not "selected" and Snipe reported she
+// darker, which reads as "hovered" not "selected" and Ams reported she
 // couldn't tell which filters were on. Force the active state to the
 // app's primary theme color with an inset border ring and a leading
 // checkmark glyph so a viewer can spot which filters are active without
@@ -4122,10 +4122,10 @@ dl.table-display {
 // rather than color alone (aria-pressed is toggled in JS on top of it).
 // ============================================================================
 
-.snipeit-calendar-filter-button.active,
-.snipeit-calendar-filter-button.active:hover,
-.snipeit-calendar-filter-button.active:focus,
-.snipeit-calendar-filter-button.active:active {
+.ams-calendar-filter-button.active,
+.ams-calendar-filter-button.active:hover,
+.ams-calendar-filter-button.active:focus,
+.ams-calendar-filter-button.active:active {
   background-color: var(--main-theme-color) !important;
   background-image: none !important;
   border-color: ~"hsl(from var(--main-theme-color) h s calc(l - 15))" !important;
@@ -4133,11 +4133,11 @@ dl.table-display {
   box-shadow: inset 0 0 0 2px ~"hsl(from var(--main-theme-color) h s calc(l - 25))" !important;
 }
 
-.snipeit-calendar-filter-button.active::before {
+.ams-calendar-filter-button.active::before {
   visibility: visible;
 }
 
-.snipeit-calendar-filter-button.active:focus {
+.ams-calendar-filter-button.active:focus {
   box-shadow: inset 0 0 0 2px ~"hsl(from var(--main-theme-color) h s calc(l - 25))",
               0 0 0 3px ~"hsl(from var(--main-theme-color) h s calc(l + 20) / 0.5)" !important;
 }
@@ -4246,7 +4246,7 @@ dl.table-display {
 
 
 /* Checkbox-multiselect skin for select2. See the
-   .js-select2-checkboxes init in snipeit.js. The dropdown rows get
+   .js-select2-checkboxes init in ams.js. The dropdown rows get
    a leading checkbox so the UX reads as "check what you want" rather
    than select2's tag-pill multi-select, and the input area shows a
    plain "N selected" count instead of pills. */
@@ -4408,7 +4408,7 @@ dl.table-display {
 
 /* Scrolling select2-checkboxes-scrollbox variant: an always-open panel with search +
    select-all + a scrolling body of checkbox rows. See the
-   .js-select2-checkboxes-scrollbox init in snipeit.js for behavior. */
+   .js-select2-checkboxes-scrollbox init in ams.js for behavior. */
 .js-select2-checkboxes-scrollbox-controls {
   display: flex;
   align-items: center;

@@ -2,10 +2,10 @@
 
 namespace App\Notifications;
 
+use App\Models\Company;
 use App\Models\Component;
 use App\Models\Setting;
 use App\Models\User;
-use App\Models\Company;
 use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Notifications\Channels\SlackWebhookChannel;
@@ -38,8 +38,7 @@ class CheckoutComponentNotification extends Notification implements ShouldQueue
         public $acceptance,
         public $note,
         public Company|Setting $webhookSource,
-    )
-    {
+    ) {
         $this->qty = $item->checkout_qty;
     }
 
@@ -74,7 +73,7 @@ class CheckoutComponentNotification extends Notification implements ShouldQueue
         $admin = $this->admin;
         $item = $this->item;
         $note = $this->note;
-        $botname = ($this->webhookSource->webhook_botname) ? $this->webhookSource->webhook_botname : 'Snipe-Bot';
+        $botname = ($this->webhookSource->webhook_botname) ? $this->webhookSource->webhook_botname : 'AMS-Bot';
         $channel = ($this->webhookSource->webhook_channel) ? $this->webhookSource->webhook_channel : '';
 
         $fields = [
@@ -108,7 +107,7 @@ class CheckoutComponentNotification extends Notification implements ShouldQueue
         $item = $this->item;
         $note = $this->note;
 
-        if (!Str::contains($this->webhookSource->webhook_endpoint, 'workflows')) {
+        if (! Str::contains($this->webhookSource->webhook_endpoint, 'workflows')) {
             return MicrosoftTeamsMessage::create()
                 ->to($this->webhookSource->webhook_endpoint)
                 ->type('success')

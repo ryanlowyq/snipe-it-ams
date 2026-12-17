@@ -19,8 +19,8 @@ use Illuminate\Support\Facades\Log;
  * `x-api-key` header (v2) rather than the retired v1 client-id +
  * client-secret pair.
  *
- * Push surface: Snipe-IT asset name -> Addigy device name via the Set
- * Device Name MDM command. End-user assignment (Snipe-IT assigned
+ * Push surface: AMS asset name -> Addigy device name via the Set
+ * Device Name MDM command. End-user assignment (AMS assigned
  * user -> Addigy end-user tied to the device) is opt-in per instance
  * because it requires an Addigy end-user ID lookup per push.
  */
@@ -200,12 +200,12 @@ class AddigyAdapter extends PushableSyncAdapter
     private function enrichFromAppleDb(HostInventoryRecord $record, array $handled): array
     {
         $modelName = $record->hardwareModel;
-        if (!is_string($modelName) || $modelName === '') {
+        if (! is_string($modelName) || $modelName === '') {
             return $handled;
         }
 
         $productType = $record->extra['addigy_product_name'] ?? null;
-        if (!is_string($productType) || $productType === '') {
+        if (! is_string($productType) || $productType === '') {
             return $handled;
         }
 
@@ -240,7 +240,7 @@ class AddigyAdapter extends PushableSyncAdapter
             osVersion: self::fact($device, 'os_version'),
             lastSeen: $this->parseTimestamp(self::fact($device, 'last_online_at')),
             // Addigy's "asset_tag" is the operator-assigned tag from
-            // their inventory settings, distinct from the Snipe-IT one.
+            // their inventory settings, distinct from the AMS one.
             assetTag: self::fact($device, 'asset_tag'),
             assignedUserEmail: self::fact($device, 'user_email'),
             vendorGroupId: ($policyId = self::fact($device, 'policy_id')) !== null ? (string) $policyId : null,
@@ -333,7 +333,7 @@ class AddigyAdapter extends PushableSyncAdapter
     }
 
     /**
-     * Push Snipe-IT-authoritative fields to Addigy. Two separate
+     * Push AMS-authoritative fields to Addigy. Two separate
      * surfaces, each toggled independently:
      *
      *  1. Hostname -> Set Device Name MDM command, when `hostname` is
@@ -437,7 +437,7 @@ class AddigyAdapter extends PushableSyncAdapter
     }
 
     /**
-     * Snipe-IT doesn't surface "assigned user" in changedFields today
+     * AMS doesn't surface "assigned user" in changedFields today
      * (it's not a mapping field). Treat an empty changedFields set as
      * "push everything configured" and let the end-user branch run.
      * When the caller sends a specific set, only run if `assigned_to`
@@ -463,7 +463,7 @@ class AddigyAdapter extends PushableSyncAdapter
         if (! ($asset->assignedTo instanceof User) || empty($asset->assignedTo->email)) {
             Log::channel('sync-adapters')->info(
                 $this->name().' push: skipped end-user assignment for asset '.$asset->id
-                .' - no assigned user with an email on the Snipe-IT side.',
+                .' - no assigned user with an email on the AMS side.',
             );
 
             return false;

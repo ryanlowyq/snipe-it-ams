@@ -349,27 +349,27 @@ namespace App\Models{
  * @property int $checkout_counter
  * @property int $requests_counter
  * @property int|null $byod
- * @property string|null $_snipeit_imei_1
- * @property string|null $_snipeit_phone_number_2
- * @property string|null $_snipeit_ram_3
- * @property string|null $_snipeit_cpu_4
- * @property string|null $_snipeit_mac_address_71fm99_5
- * @property string|null $_snipeit_test_encrypted_6
- * @property string|null $_snipeit_test_checkbox_7
- * @property string|null $_snipeit_test_radio_8
- * @property string|null $_snipeit_notes_9
- * @property string|null $_snipeit_sample_date_10
- * @property string|null $_snipeit_sample_datetime_11
- * @property string|null $_snipeit__12
- * @property string|null $_snipeit_ip_address_13
- * @property string|null $_snipeit_operating_system_14
- * @property string|null $_snipeit_os_version_15
- * @property string|null $_snipeit_last_check_in_16
- * @property string|null $_snipeit_storage_capacity_17
- * @property string|null $_snipeit_bluetooth_mac_18
- * @property string|null $_snipeit_ethernet_mac_19
- * @property string|null $_snipeit_meid_20
- * @property string|null $_snipeit_eid_21
+ * @property string|null $_ams_imei_1
+ * @property string|null $_ams_phone_number_2
+ * @property string|null $_ams_ram_3
+ * @property string|null $_ams_cpu_4
+ * @property string|null $_ams_mac_address_71fm99_5
+ * @property string|null $_ams_test_encrypted_6
+ * @property string|null $_ams_test_checkbox_7
+ * @property string|null $_ams_test_radio_8
+ * @property string|null $_ams_notes_9
+ * @property string|null $_ams_sample_date_10
+ * @property string|null $_ams_sample_datetime_11
+ * @property string|null $_ams__12
+ * @property string|null $_ams_ip_address_13
+ * @property string|null $_ams_operating_system_14
+ * @property string|null $_ams_os_version_15
+ * @property string|null $_ams_last_check_in_16
+ * @property string|null $_ams_storage_capacity_17
+ * @property string|null $_ams_bluetooth_mac_18
+ * @property string|null $_ams_ethernet_mac_19
+ * @property string|null $_ams_meid_20
+ * @property string|null $_ams_eid_21
  * @property-read \Illuminate\Database\Eloquent\Collection<int, \App\Models\Accessory> $accessories
  * @property-read int|null $accessories_count
  * @property-read \Illuminate\Database\Eloquent\Collection<int, \App\Models\Actionlog> $actionlog
@@ -540,27 +540,27 @@ namespace App\Models{
  * @method static \App\Models\Builders\AssetQueryBuilder<static>|Asset whereRequestsCounter($value)
  * @method static \App\Models\Builders\AssetQueryBuilder<static>|Asset whereRtdLocationId($value)
  * @method static \App\Models\Builders\AssetQueryBuilder<static>|Asset whereSerial($value)
- * @method static \App\Models\Builders\AssetQueryBuilder<static>|Asset whereSnipeit12($value)
- * @method static \App\Models\Builders\AssetQueryBuilder<static>|Asset whereSnipeitBluetoothMac18($value)
- * @method static \App\Models\Builders\AssetQueryBuilder<static>|Asset whereSnipeitCpu4($value)
- * @method static \App\Models\Builders\AssetQueryBuilder<static>|Asset whereSnipeitEid21($value)
- * @method static \App\Models\Builders\AssetQueryBuilder<static>|Asset whereSnipeitEthernetMac19($value)
- * @method static \App\Models\Builders\AssetQueryBuilder<static>|Asset whereSnipeitImei1($value)
- * @method static \App\Models\Builders\AssetQueryBuilder<static>|Asset whereSnipeitIpAddress13($value)
- * @method static \App\Models\Builders\AssetQueryBuilder<static>|Asset whereSnipeitLastCheckIn16($value)
- * @method static \App\Models\Builders\AssetQueryBuilder<static>|Asset whereSnipeitMacAddress71fm995($value)
- * @method static \App\Models\Builders\AssetQueryBuilder<static>|Asset whereSnipeitMeid20($value)
- * @method static \App\Models\Builders\AssetQueryBuilder<static>|Asset whereSnipeitNotes9($value)
- * @method static \App\Models\Builders\AssetQueryBuilder<static>|Asset whereSnipeitOperatingSystem14($value)
- * @method static \App\Models\Builders\AssetQueryBuilder<static>|Asset whereSnipeitOsVersion15($value)
- * @method static \App\Models\Builders\AssetQueryBuilder<static>|Asset whereSnipeitPhoneNumber2($value)
- * @method static \App\Models\Builders\AssetQueryBuilder<static>|Asset whereSnipeitRam3($value)
- * @method static \App\Models\Builders\AssetQueryBuilder<static>|Asset whereSnipeitSampleDate10($value)
- * @method static \App\Models\Builders\AssetQueryBuilder<static>|Asset whereSnipeitSampleDatetime11($value)
- * @method static \App\Models\Builders\AssetQueryBuilder<static>|Asset whereSnipeitStorageCapacity17($value)
- * @method static \App\Models\Builders\AssetQueryBuilder<static>|Asset whereSnipeitTestCheckbox7($value)
- * @method static \App\Models\Builders\AssetQueryBuilder<static>|Asset whereSnipeitTestEncrypted6($value)
- * @method static \App\Models\Builders\AssetQueryBuilder<static>|Asset whereSnipeitTestRadio8($value)
+ * @method static \App\Models\Builders\AssetQueryBuilder<static>|Asset whereAmsit12($value)
+ * @method static \App\Models\Builders\AssetQueryBuilder<static>|Asset whereAmsitBluetoothMac18($value)
+ * @method static \App\Models\Builders\AssetQueryBuilder<static>|Asset whereAmsitCpu4($value)
+ * @method static \App\Models\Builders\AssetQueryBuilder<static>|Asset whereAmsitEid21($value)
+ * @method static \App\Models\Builders\AssetQueryBuilder<static>|Asset whereAmsitEthernetMac19($value)
+ * @method static \App\Models\Builders\AssetQueryBuilder<static>|Asset whereAmsitImei1($value)
+ * @method static \App\Models\Builders\AssetQueryBuilder<static>|Asset whereAmsitIpAddress13($value)
+ * @method static \App\Models\Builders\AssetQueryBuilder<static>|Asset whereAmsitLastCheckIn16($value)
+ * @method static \App\Models\Builders\AssetQueryBuilder<static>|Asset whereAmsitMacAddress71fm995($value)
+ * @method static \App\Models\Builders\AssetQueryBuilder<static>|Asset whereAmsitMeid20($value)
+ * @method static \App\Models\Builders\AssetQueryBuilder<static>|Asset whereAmsitNotes9($value)
+ * @method static \App\Models\Builders\AssetQueryBuilder<static>|Asset whereAmsitOperatingSystem14($value)
+ * @method static \App\Models\Builders\AssetQueryBuilder<static>|Asset whereAmsitOsVersion15($value)
+ * @method static \App\Models\Builders\AssetQueryBuilder<static>|Asset whereAmsitPhoneNumber2($value)
+ * @method static \App\Models\Builders\AssetQueryBuilder<static>|Asset whereAmsitRam3($value)
+ * @method static \App\Models\Builders\AssetQueryBuilder<static>|Asset whereAmsitSampleDate10($value)
+ * @method static \App\Models\Builders\AssetQueryBuilder<static>|Asset whereAmsitSampleDatetime11($value)
+ * @method static \App\Models\Builders\AssetQueryBuilder<static>|Asset whereAmsitStorageCapacity17($value)
+ * @method static \App\Models\Builders\AssetQueryBuilder<static>|Asset whereAmsitTestCheckbox7($value)
+ * @method static \App\Models\Builders\AssetQueryBuilder<static>|Asset whereAmsitTestEncrypted6($value)
+ * @method static \App\Models\Builders\AssetQueryBuilder<static>|Asset whereAmsitTestRadio8($value)
  * @method static \App\Models\Builders\AssetQueryBuilder<static>|Asset whereStatusId($value)
  * @method static \App\Models\Builders\AssetQueryBuilder<static>|Asset whereSupplierId($value)
  * @method static \App\Models\Builders\AssetQueryBuilder<static>|Asset whereUpdatedAt($value)
@@ -2539,7 +2539,7 @@ namespace App\Models{
 
 namespace App\Models{
 /**
- * Snipe-IT OAuth client with an approval workflow on top of Passport's
+ * AMS OAuth client with an approval workflow on top of Passport's
  * base Client. The status + metadata columns are populated by the DCR
  * handler and read by the authorize/token middleware so a pending or
  * rejected client can't complete an OAuth exchange.
@@ -3544,14 +3544,14 @@ namespace App\Models{
  * @property-write mixed $status_id
  * @property-write mixed $supplier_id
  * @property-write mixed $warranty_months
- * @method static \Illuminate\Database\Eloquent\Builder<static>|SnipeModel applyOffsetAndLimit(int $total)
- * @method static \Illuminate\Database\Eloquent\Builder<static>|SnipeModel newModelQuery()
- * @method static \Illuminate\Database\Eloquent\Builder<static>|SnipeModel newQuery()
- * @method static \Illuminate\Database\Eloquent\Builder<static>|SnipeModel query()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|AmsModel applyOffsetAndLimit(int $total)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|AmsModel newModelQuery()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|AmsModel newQuery()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|AmsModel query()
  * @mixin \Eloquent
  */
 	#[\AllowDynamicProperties]
-	class IdeHelperSnipeModel {}
+	class IdeHelperAmsModel {}
 }
 
 namespace App\Models{

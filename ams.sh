@@ -1,21 +1,21 @@
 #!/bin/bash
-#/ Usage: snipeit.sh [-vh]
+#/ Usage: ams.sh [-vh]
 #/
-#/ Install Snipe-IT open source asset management.
+#/ Install AMS open source asset management.
 #/
 #/ OPTIONS:
 #/   -v | --verbose    Enable verbose output.
 #/   -h | --help       Show this message.
 
 ######################################################
-#           Snipe-It Install Script                  #
+#           AMS Install Script                  #
 #          Script created by Mike Tucker             #
 #            mtucker6784@gmail.com                   #
 #                                                    #
 # Feel free to modify, but please give               #
 # credit where it's due. Thanks!                     #
 #                                                    #
-#         Updated Snipe-IT Install Script            #
+#         Updated AMS Install Script            #
 #          Update created by Aaron Myers             #
 # Change log                                         #
 # * verify support for Ubuntu 24.04 -> 25.04         #
@@ -86,10 +86,10 @@ fi
 
 clear
 
-readonly APP_USER="snipeitapp"
-readonly APP_NAME="snipeit"
+readonly APP_USER="amsapp"
+readonly APP_NAME="ams"
 readonly APP_PATH="/var/www/html/$APP_NAME"
-readonly APP_LOG="/var/log/snipeit-install.log"
+readonly APP_LOG="/var/log/ams-install.log"
 readonly COMPOSER_PATH="/home/$APP_USER"
 is_mint=false
 
@@ -111,9 +111,9 @@ progress () {
 
 log () {
   if [ -n "$verbose" ]; then
-    eval "$@" |& tee -a /var/log/snipeit-install.log
+    eval "$@" |& tee -a /var/log/ams-install.log
   else
-    eval "$@" |& tee -a /var/log/snipeit-install.log >/dev/null 2>&1
+    eval "$@" |& tee -a /var/log/ams-install.log >/dev/null 2>&1
   fi
 }
 
@@ -176,12 +176,12 @@ create_virtualhost () {
 }
 
 create_user () {
-  echo "* Creating Snipe-IT user."
+  echo "* Creating AMS user."
 
   if [[ "$distro" == "Ubuntu" ]] || [[ "$distro" == "Debian" ]] || [[ "$distro" == "Raspbian" ]] ; then
-    /usr/sbin/adduser --quiet --disabled-password --gecos 'Snipe-IT User' "$APP_USER"
+    /usr/sbin/adduser --quiet --disabled-password --gecos 'AMS User' "$APP_USER"
   else
-    adduser -c "Snipe-IT User" "$APP_USER"
+    adduser -c "AMS User" "$APP_USER"
   fi
 
   # Add the user to the apache group so the app can write to any files apache
@@ -234,13 +234,13 @@ install_composer () {
   mv "$(eval echo ~$APP_USER)"/composer.phar /usr/local/bin/composer
 }
 
-install_snipeit () {
+install_ams () {
   create_user
   echo "* Creating MariaDB Database/User."
-  mysql -u root --execute="CREATE DATABASE snipeit;CREATE USER snipeit_dbuser@localhost IDENTIFIED BY '$mysqluserpw'; GRANT ALL PRIVILEGES ON snipeit.* TO snipeit_dbuser@localhost;"
+  mysql -u root --execute="CREATE DATABASE ams;CREATE USER ams_dbuser@localhost IDENTIFIED BY '$mysqluserpw'; GRANT ALL PRIVILEGES ON ams.* TO ams_dbuser@localhost;"
 
-  echo -e "\n\n* Cloning Snipe-IT from github to the web directory."
-  log "git clone https://github.com/grokability/snipe-it $APP_PATH" & pid=$!
+  echo -e "\n\n* Cloning AMS from github to the web directory."
+  log "git clone https://github.com/ryanlowyq/snipe-it-ams $APP_PATH" & pid=$!
   progress
   pushd $APP_PATH
   git checkout master
@@ -250,11 +250,11 @@ install_snipeit () {
   cp "$APP_PATH/.env.example" "$APP_PATH/.env"
 
   #TODO escape SED delimiter in variables
-  sed -i '1 i\#Created By Snipe-it Installer' "$APP_PATH/.env"
+  sed -i '1 i\#Created By AMS Installer' "$APP_PATH/.env"
   sed -i "s|^\\(APP_TIMEZONE=\\).*|\\1$tzone|" "$APP_PATH/.env"
   sed -i "s|^\\(DB_HOST=\\).*|\\1localhost|" "$APP_PATH/.env"
-  sed -i "s|^\\(DB_DATABASE=\\).*|\\1snipeit|" "$APP_PATH/.env"
-  sed -i "s|^\\(DB_USERNAME=\\).*|\\1snipeit_dbuser|" "$APP_PATH/.env"
+  sed -i "s|^\\(DB_DATABASE=\\).*|\\1ams|" "$APP_PATH/.env"
+  sed -i "s|^\\(DB_USERNAME=\\).*|\\1ams_dbuser|" "$APP_PATH/.env"
   sed -i "s|^\\(DB_PASSWORD=\\).*|\\1'$mysqluserpw'|" "$APP_PATH/.env"
   sed -i "s|^\\(APP_URL=\\).*|\\1http://$fqdn|" "$APP_PATH/.env"
 
@@ -321,7 +321,7 @@ set_hosts () {
 
 rename_default_vhost () {
     log "mv /etc/apache2/sites-enabled/000-default.conf /etc/apache2/sites-enabled/111-default.conf"
-    log "mv /etc/apache2/sites-enabled/snipeit.conf /etc/apache2/sites-enabled/000-snipeit.conf"
+    log "mv /etc/apache2/sites-enabled/ams.conf /etc/apache2/sites-enabled/000-ams.conf"
 }
 
 
@@ -367,7 +367,7 @@ echo '
 '
 
 echo ""
-echo "  Welcome to Snipe-IT Inventory Installer for CentOS, Rocky, Debian, and Ubuntu!"
+echo "  Welcome to AMS Inventory Installer for CentOS, Rocky, Debian, and Ubuntu!"
 echo ""
 echo "  Installation log located: $APP_LOG"
 echo ""
@@ -428,7 +428,7 @@ set_fqdn () {
 set_dbpass () {
    ans=default
    until [[ $ans == "yes" ]] || [[ $ans == "no" ]]; do
-      echo -n "  Q. Do you want to automatically create the SnipeIT database user password? (y/n) "
+      echo -n "  Q. Do you want to automatically create the AMS database user password? (y/n) "
       read -r setpw
 
       case $setpw in
@@ -438,7 +438,7 @@ set_dbpass () {
          ans="yes"
       ;;
       [nN] | [n|N][O|o] )
-         echo -n  "  Q. What do you want your snipeit user password to be?"
+         echo -n  "  Q. What do you want your ams user password to be?"
          read -rs mysqluserpw
          echo ""
          ans="no"
@@ -478,7 +478,7 @@ case $distro in
 
         set_hosts
 
-        install_snipeit
+        install_ams
 
         echo "* Restarting Apache httpd."
         /usr/sbin/service apache2 restart
@@ -515,7 +515,7 @@ case $distro in
 
         set_hosts
 
-        install_snipeit
+        install_ams
 
         echo "* Restarting Apache httpd."
         /usr/sbin/service apache2 restart
@@ -552,7 +552,7 @@ case $distro in
 
         set_hosts
 
-        install_snipeit
+        install_ams
 
         echo "* Restarting Apache httpd."
         /usr/sbin/service apache2 restart
@@ -589,7 +589,7 @@ case $distro in
 
         set_hosts
 
-        install_snipeit
+        install_ams
 
         echo "* Restarting Apache httpd."
         /usr/sbin/service apache2 restart
@@ -639,7 +639,7 @@ case $distro in
         echo "* Starting MariaDB."
         log "systemctl start mariadb.service"
 
-        install_snipeit
+        install_ams
 
         echo "* Restarting Apache httpd."
         log "systemctl restart apache2"
@@ -690,7 +690,7 @@ case $distro in
         echo "* Starting MariaDB."
         log "systemctl start mariadb.service"
 
-        install_snipeit
+        install_ams
 
         echo "* Restarting Apache httpd."
         log "systemctl restart apache2"
@@ -731,7 +731,7 @@ case $distro in
         echo "* Starting MariaDB."
         log "systemctl start mariadb.service"
 
-        install_snipeit
+        install_ams
 
         echo "* Restarting Apache httpd."
         log "systemctl restart apache2"
@@ -775,7 +775,7 @@ case $distro in
         echo "* Starting MariaDB."
         log "systemctl start mariadb.service"
 
-        install_snipeit
+        install_ams
 
         echo "* Restarting Apache httpd."
         log "systemctl restart apache2"
@@ -836,7 +836,7 @@ EOL
         echo "* Securing MariaDB."
         /usr/bin/mysql_secure_installation
 
-        install_snipeit
+        install_ams
 
         echo "* Restarting Apache httpd."
         log "systemctl restart apache2"
@@ -870,7 +870,7 @@ EOL
         log "systemctl enable mariadb.service"
         log "systemctl start mariadb.service"
 
-        install_snipeit
+        install_ams
 
         set_firewall
 
@@ -911,7 +911,7 @@ EOL
         log "systemctl enable mariadb.service"
         log "systemctl start mariadb.service"
 
-        install_snipeit
+        install_ams
 
         set_firewall
 
@@ -954,7 +954,7 @@ EOL
         log "systemctl enable mariadb.service"
         log "systemctl start mariadb.service"
 
-        install_snipeit
+        install_ams
 
         set_firewall
 
@@ -997,7 +997,7 @@ EOL
         log "systemctl enable mariadb.service"
         log "systemctl start mariadb.service"
 
-        install_snipeit
+        install_ams
 
         set_firewall & pid=$!
         progress
@@ -1044,7 +1044,7 @@ EOL
         log "systemctl enable mariadb.service"
         log "systemctl start mariadb.service"
 
-        install_snipeit
+        install_ams
 
         set_firewall & pid=$!
         progress
@@ -1138,7 +1138,7 @@ esac
 done
 
 echo ""
-echo "  ***Open http://$fqdn to login to Snipe-IT.***"
+echo "  ***Open http://$fqdn to login to AMS.***"
 echo ""
 echo ""
 echo "* Installation log located in $APP_LOG."

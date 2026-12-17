@@ -15,7 +15,7 @@ class UploadCleanupTest extends TestCase
     #[DataProvider('snapshotStates')]
     public function test_cleanup_preserves_existing_uploads_when_setup_fails(bool $capturedSnapshot): void
     {
-        $directory = sys_get_temp_dir().'/snipe-upload-cleanup-'.bin2hex(random_bytes(8));
+        $directory = sys_get_temp_dir().'/ams-upload-cleanup-'.bin2hex(random_bytes(8));
         mkdir($directory.'/public/uploads', 0700, true);
         mkdir($directory.'/private', 0700);
         $existing = [$directory.'/public/uploads/existing.txt', $directory.'/private/existing.txt'];

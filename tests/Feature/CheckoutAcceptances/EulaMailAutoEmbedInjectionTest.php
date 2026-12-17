@@ -13,7 +13,7 @@ use Tests\TestCase;
 /**
  * Regression coverage for the arbitrary local-file read + SSRF reported by
  * W1nterFr3ak (Chris Byron Otieno) on 2026-08-02. Category eula_text was
- * passed raw through SnipeModel::getEula, echoed via `{!! $eula !!}` into
+ * passed raw through AmsModel::getEula, echoed via `{!! $eula !!}` into
  * every checkout mail template, and the resulting HTML was walked by
  * `laravel-mail-auto-embed`, which fetched every `<img src="">`
  * server-side (file_get_contents for local paths, curl with TLS
@@ -24,7 +24,7 @@ use Tests\TestCase;
  * file contents (or any URL's response body, including cloud metadata) as
  * a MIME attachment.
  *
- * The fix sanitizes at the model boundary: `SnipeModel::getEula` now
+ * The fix sanitizes at the model boundary: `AmsModel::getEula` now
  * pipes through `Helper::parseEscapedMarkedown` (strip_tags + Parsedown
  * safe mode) and additionally strips `<img>` from the Parsedown output,
  * killing both attack vectors before eula content reaches any mail

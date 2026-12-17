@@ -7,11 +7,11 @@ use App\Models\Asset;
 use App\Models\AssetModel;
 use App\Models\CheckoutAcceptance;
 use App\Models\CheckoutRequest;
-// Aliased as SnipeComponent to sidestep the Livewire\Component
-// collision below. Project convention: reach for SnipeComponent when
-// a Livewire class needs the Snipe-IT Component model, never plain
+// Aliased as AmsComponent to sidestep the Livewire\Component
+// collision below. Project convention: reach for AmsComponent when
+// a Livewire class needs the AMS Component model, never plain
 // `Component` in that context.
-use App\Models\Component as SnipeComponent;
+use App\Models\Component as AmsComponent;
 use App\Models\Consumable;
 use App\Models\License;
 use App\Models\LicenseSeat;
@@ -150,7 +150,7 @@ class NeedsAttention extends Component
         // what they'd see if they clicked through.
         if (Gate::allows('canCheckoutAtLeastOneItemType')) {
             $acceptanceTypes = array_filter(
-                [Asset::class, LicenseSeat::class, Accessory::class, SnipeComponent::class, Consumable::class],
+                [Asset::class, LicenseSeat::class, Accessory::class, AmsComponent::class, Consumable::class],
                 fn (string $type) => auth()->user()->can('checkout', $type === LicenseSeat::class ? License::class : $type),
             );
             if ($acceptanceTypes !== []) {
@@ -172,7 +172,7 @@ class NeedsAttention extends Component
         // machine (source of truth) instead of the pre-refactor
         // canceled_at + fulfilled_at columns.
         $requestTypes = array_filter(
-            [Asset::class, AssetModel::class, Accessory::class, Consumable::class, SnipeComponent::class, License::class],
+            [Asset::class, AssetModel::class, Accessory::class, Consumable::class, AmsComponent::class, License::class],
             fn (string $type) => Gate::allows('view', $type),
         );
         if ($requestTypes !== []) {

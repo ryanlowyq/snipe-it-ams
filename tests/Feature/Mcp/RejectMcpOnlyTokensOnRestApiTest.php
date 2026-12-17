@@ -85,7 +85,7 @@ class RejectMcpOnlyTokensOnRestApiTest extends TestCase
 
     public function test_empty_scope_first_party_oauth_token_is_allowed(): void
     {
-        // The Snipe-IT mobile app does authorization_code with no
+        // The AMS mobile app does authorization_code with no
         // scope parameter and lands at /api/v1/* with an empty-scope
         // bearer. Its com.grokability.snipeitmobile:// redirect is in
         // the hardcoded trusted schemes list, so the middleware
@@ -161,7 +161,7 @@ class RejectMcpOnlyTokensOnRestApiTest extends TestCase
     public function test_session_bound_transient_token_is_allowed(): void
     {
         // A web-authenticated user calling /api/v1/* via the
-        // `snipeit_passport_token` cookie attaches a TransientToken
+        // `ams_passport_token` cookie attaches a TransientToken
         // on the user, which implements ScopeAuthorizable but carries
         // empty scopes and no client. The middleware must not treat
         // that shape as an unauthorized OAuth-flow token.
@@ -175,7 +175,7 @@ class RejectMcpOnlyTokensOnRestApiTest extends TestCase
     /**
      * Seed an OAuth client with an explicit `grant_types` column
      * value, simulating Passport 13's schema (the column is part of
-     * Passport 13 but not Snipe-IT's legacy oauth_clients migration).
+     * Passport 13 but not AMS's legacy oauth_clients migration).
      * Adds the column on the fly if the test DB doesn't carry it
      * yet so this helper works on both schemas.
      *

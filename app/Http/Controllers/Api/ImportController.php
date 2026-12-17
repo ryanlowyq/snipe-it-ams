@@ -329,7 +329,7 @@ class ImportController extends Controller
                     ]);
                 } else {
                     Log::debug('Backup manually requested via importer');
-                    Artisan::call('snipeit:backup', ['--filename' => 'pre-import-backup-'.date('Y-m-d-H-i-s')]);
+                    Artisan::call('ams:backup', ['--filename' => 'pre-import-backup-'.date('Y-m-d-H-i-s')]);
                 }
             } finally {
                 $this->releaseOperationLock(self::BACKUP_RESTORE_LOCK);

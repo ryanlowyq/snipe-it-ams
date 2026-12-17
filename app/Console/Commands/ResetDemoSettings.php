@@ -14,14 +14,14 @@ class ResetDemoSettings extends Command
      *
      * @var string
      */
-    protected $signature = 'snipeit:demo-settings';
+    protected $signature = 'ams:demo-settings';
 
     /**
      * The console command description.
      *
      * @var string
      */
-    protected $description = 'This will reset the Snipe-IT demo settings back to default. ';
+    protected $description = 'This will reset the AMS demo settings back to default. ';
 
     /**
      * Create a new command instance.
@@ -44,10 +44,10 @@ class ResetDemoSettings extends Command
         $this->info('Resetting the demo settings.');
         $settings = Setting::first();
         $settings->per_page = 20;
-        $settings->site_name = 'Snipe-IT Asset Management Demo';
+        $settings->site_name = 'AMS Asset Management Demo';
         $settings->auto_increment_assets = 1;
-        $settings->logo = 'snipe-logo.png';
-        $settings->alert_email = 'service@snipe-it.io';
+        $settings->logo = 'ams-logo.png';
+        $settings->alert_email = 'service@example.invalid';
         $settings->login_note = "Use any of the following credentials to login to the demo:\n\n- `admin` / `password`\n- `assets` / `password`\n- `testuser` / `password`";
         $settings->header_color = '#3c8dbc';
         $settings->link_dark_color = '#5fa4cc';
@@ -79,7 +79,7 @@ class ResetDemoSettings extends Command
         $settings->labels_pagewidth = 8.50000;
         $settings->labels_pageheight = 11.00000;
         $settings->label2_fields = 'name=name;serial=serial;model=model.name';
-        $settings->email_domain = 'snipeitapp.com';
+        $settings->email_domain = 'example.invalid';
         $settings->email_format = 'filastname';
         $settings->username_format = 'filastname';
         $settings->date_display_format = 'D M d, Y';
@@ -144,8 +144,8 @@ class ResetDemoSettings extends Command
         ]);
         $testUser->save();
 
-        \Storage::disk('public')->put('snipe-logo.png', file_get_contents(public_path('img/demo/snipe-logo.png')));
-        \Storage::disk('public')->put('snipe-logo-lg.png', file_get_contents(public_path('img/demo/snipe-logo-lg.png')));
+        \Storage::disk('public')->put('ams-logo.png', file_get_contents(public_path('img/demo/ams-logo.png')));
+        \Storage::disk('public')->put('ams-logo-lg.png', file_get_contents(public_path('img/demo/ams-logo-lg.png')));
 
     }
 }

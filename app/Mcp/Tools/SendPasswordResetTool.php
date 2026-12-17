@@ -3,7 +3,7 @@
 namespace App\Mcp\Tools;
 
 use App\Enums\McpScope;
-use App\Mcp\Traits\SnipeMcpTool;
+use App\Mcp\Traits\AmsMcpTool;
 use App\Models\User;
 use Illuminate\Contracts\JsonSchema\JsonSchema;
 use Illuminate\Support\Facades\Gate;
@@ -18,10 +18,10 @@ use Laravel\Mcp\Server\Tool;
 
 #[Name('send_password_reset')]
 #[Title('Send Password Reset Email')]
-#[Description('Send a password reset link to a Snipe-IT user identified by numeric ID, username, or email address. The user must be active, have an email address, and not be an LDAP-imported account.')]
+#[Description('Send a password reset link to a AMS user identified by numeric ID, username, or email address. The user must be active, have an email address, and not be an LDAP-imported account.')]
 class SendPasswordResetTool extends Tool
 {
-    use SnipeMcpTool;
+    use AmsMcpTool;
 
     public function handle(Request $request): ResponseFactory
     {

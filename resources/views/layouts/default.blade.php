@@ -6,7 +6,7 @@
     <title>
         @section('title')
         @show
-        :: {{ $snipeSettings->site_name }}
+        :: {{ $amsSettings->site_name }}
     </title>
     <!-- Tell the browser to be responsive to screen width -->
     <meta content="width=device-width, initial-scale=1" name="viewport">
@@ -16,18 +16,18 @@
 
 
     <link rel="apple-touch-icon"
-          href="{{ ($snipeSettings) && ($snipeSettings->favicon!='') ?  Storage::disk('public')->url(e($snipeSettings->logo)) :  config('app.url').'/img/snipe-logo-bug.png' }}">
+          href="{{ ($amsSettings) && ($amsSettings->favicon!='') ?  Storage::disk('public')->url(e($amsSettings->favicon)) :  config('app.url').'/img/ams-logo-bug.png' }}">
     <link rel="apple-touch-startup-image"
-          href="{{ ($snipeSettings) && ($snipeSettings->favicon!='') ?  Storage::disk('public')->url(e($snipeSettings->logo)) :  config('app.url').'/img/snipe-logo-bug.png' }}">
+          href="{{ ($amsSettings) && ($amsSettings->favicon!='') ?  Storage::disk('public')->url(e($amsSettings->favicon)) :  config('app.url').'/img/ams-logo-bug.png' }}">
     <link rel="shortcut icon" type="image/ico"
-          href="{{ ($snipeSettings) && ($snipeSettings->favicon!='') ?  Storage::disk('public')->url(e($snipeSettings->favicon)) : config('app.url').'/favicon.ico' }}">
+          href="{{ ($amsSettings) && ($amsSettings->favicon!='') ?  Storage::disk('public')->url(e($amsSettings->favicon)) : config('app.url').'/favicon.ico' }}">
 
 
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <meta name="language" content="{{ Helper::mapBackToLegacyLocale(app()->getLocale()) }}">
     <meta name="language-direction" content="{{ Helper::determineLanguageDirection() }}">
     <meta name="baseUrl" content="{{ config('app.url') }}/">
-    <meta name="theme-color" content="{{ $snipeSettings->header_color ?? '#5fa4cc' }}">
+    <meta name="theme-color" content="{{ $amsSettings->header_color ?? '#5fa4cc' }}">
 
     <script nonce="{{ csrf_token() }}">
         window.Laravel = {csrfToken: '{{ csrf_token() }}'};
@@ -45,18 +45,18 @@
     @include('partials.theme-mode-tenant-vars')
 
     {{-- Custom CSS --}}
-    @if (($snipeSettings) && ($snipeSettings->custom_css))
+    @if (($amsSettings) && ($amsSettings->custom_css))
         <style>
-            {!! $snipeSettings->show_custom_css() !!}
+            {!! $amsSettings->show_custom_css() !!}
         </style>
     @endif
 
 
     <script nonce="{{ csrf_token() }}">
-        window.snipeit = {
+        window.ams = {
             settings: {
-                "per_page": {{ $snipeSettings->per_page }},
-                "first_day_of_week": {{ (int) $snipeSettings->week_start }}
+                "per_page": {{ $amsSettings->per_page }},
+                "first_day_of_week": {{ (int) $amsSettings->week_start }}
             },
             i18n: {
                 "processing": @json(trans('general.processing'))
@@ -89,27 +89,27 @@
                     </a>
                     <div class="nav navbar-nav navbar-left">
                         <div class="left-navblock">
-                            @if ($snipeSettings->brand == '3')
+                            @if ($amsSettings->brand == '3')
                                 <a class="logo navbar-brand no-hover" href="{{ config('app.url') }}">
-                                    @if ($snipeSettings->logo!='')
+                                    @if ($amsSettings->logo!='')
                                         <img class="navbar-brand-img"
-                                             src="{{ Storage::disk('public')->url($snipeSettings->logo) }}"
-                                             alt="{{ $snipeSettings->site_name }} logo">
+                                             src="{{ Storage::disk('public')->url($amsSettings->logo) }}"
+                                             alt="{{ $amsSettings->site_name }} logo">
                                     @endif
-                                    {{ $snipeSettings->site_name }}
+                                    {{ $amsSettings->site_name }}
                                 </a>
-                            @elseif ($snipeSettings->brand == '2')
+                            @elseif ($amsSettings->brand == '2')
                                 <a class="logo navbar-brand no-hover" href="{{ config('app.url') }}">
-                                    @if ($snipeSettings->logo!='')
+                                    @if ($amsSettings->logo!='')
                                         <img class="navbar-brand-img"
-                                             src="{{ Storage::disk('public')->url($snipeSettings->logo) }}"
-                                             alt="{{ $snipeSettings->site_name }} logo">
+                                             src="{{ Storage::disk('public')->url($amsSettings->logo) }}"
+                                             alt="{{ $amsSettings->site_name }} logo">
                                     @endif
-                                    <span class="sr-only">{{ $snipeSettings->site_name }}</span>
+                                    <span class="sr-only">{{ $amsSettings->site_name }}</span>
                                 </a>
                             @else
                                 <a class="logo navbar-brand no-hover" href="{{ config('app.url') }}">
-                                    {{ $snipeSettings->site_name }}
+                                    {{ $amsSettings->site_name }}
                                 </a>
                             @endif
                         </div>
@@ -130,7 +130,7 @@
 
                             @can('index', \App\Models\Asset::class)
                                 <li aria-hidden="true"{!! (request()->is('hardware*') ? ' class="active" aria-current="page"' : '') !!}>
-                                    <a href="{{ url('hardware') }}" {{$snipeSettings->shortcuts_enabled == 1 ? "accesskey=1" : ''}} tabindex="-1" data-tooltip="true" data-placement="bottom" data-title="{{ trans('general.assets') }}">
+                                    <a href="{{ url('hardware') }}" {{$amsSettings->shortcuts_enabled == 1 ? "accesskey=1" : ''}} tabindex="-1" data-tooltip="true" data-placement="bottom" data-title="{{ trans('general.assets') }}">
                                         <x-icon type="assets" class="fa-fw" />
                                         <span class="sr-only">{{ trans('general.assets') }}</span>
                                     </a>
@@ -138,7 +138,7 @@
                             @endcan
                             @can('view', \App\Models\License::class)
                                 <li aria-hidden="true"{!! (request()->is('licenses*') ? ' class="active" aria-current="page"' : '') !!}>
-                                    <a href="{{ route('licenses.index') }}" {{$snipeSettings->shortcuts_enabled == 1 ? "accesskey=2" : ''}} tabindex="-1" data-tooltip="true" data-placement="bottom" data-title="{{ trans('general.licenses') }}">
+                                    <a href="{{ route('licenses.index') }}" {{$amsSettings->shortcuts_enabled == 1 ? "accesskey=2" : ''}} tabindex="-1" data-tooltip="true" data-placement="bottom" data-title="{{ trans('general.licenses') }}">
                                         <x-icon type="licenses" class="fa-fw" />
                                         <span class="sr-only">{{ trans('general.licenses') }}</span>
                                     </a>
@@ -146,7 +146,7 @@
                             @endcan
                             @can('index', \App\Models\Accessory::class)
                                 <li aria-hidden="true"{!! (request()->is('accessories*') ? ' class="active" aria-current="page"' : '') !!}>
-                                    <a href="{{ route('accessories.index') }}" {{$snipeSettings->shortcuts_enabled == 1 ? "accesskey=3" : ''}} tabindex="-1" data-tooltip="true" data-placement="bottom" data-title="{{ trans('general.accessories') }}">
+                                    <a href="{{ route('accessories.index') }}" {{$amsSettings->shortcuts_enabled == 1 ? "accesskey=3" : ''}} tabindex="-1" data-tooltip="true" data-placement="bottom" data-title="{{ trans('general.accessories') }}">
                                         <x-icon type="accessories" class="fa-fw" />
                                         <span class="sr-only">{{ trans('general.accessories') }}</span>
                                     </a>
@@ -154,7 +154,7 @@
                             @endcan
                             @can('index', \App\Models\Consumable::class)
                                 <li aria-hidden="true"{!! (request()->is('consumables*') ? ' class="active" aria-current="page"' : '') !!}>
-                                    <a href="{{ url('consumables') }}" {{$snipeSettings->shortcuts_enabled == 1 ? "accesskey=4" : ''}} tabindex="-1" data-tooltip="true" data-placement="bottom" data-title="{{ trans('general.consumables') }}">
+                                    <a href="{{ url('consumables') }}" {{$amsSettings->shortcuts_enabled == 1 ? "accesskey=4" : ''}} tabindex="-1" data-tooltip="true" data-placement="bottom" data-title="{{ trans('general.consumables') }}">
                                         <x-icon type="consumables" class="fa-fw" />
                                         <span class="sr-only">{{ trans('general.consumables') }}</span>
                                     </a>
@@ -162,7 +162,7 @@
                             @endcan
                             @can('view', \App\Models\Component::class)
                                 <li aria-hidden="true"{!! (request()->is('components*') ? ' class="active" aria-current="page"' : '') !!}>
-                                    <a href="{{ route('components.index') }}" {{$snipeSettings->shortcuts_enabled == 1 ? "accesskey=5" : ''}} tabindex="-1" data-tooltip="true" data-placement="bottom" data-title="{{ trans('general.components') }}">
+                                    <a href="{{ route('components.index') }}" {{$amsSettings->shortcuts_enabled == 1 ? "accesskey=5" : ''}} tabindex="-1" data-tooltip="true" data-placement="bottom" data-title="{{ trans('general.components') }}">
                                         <x-icon type="components" class="fa-fw" />
                                         <span class="sr-only">{{ trans('general.components') }}</span>
                                     </a>
@@ -171,7 +171,7 @@
 
                             @can('index', \App\Models\User::class)
                                 <li aria-hidden="true"{!! (request()->is('users*') ? ' class="active" aria-current="page"' : '') !!}>
-                                    <a href="{{ route('users.index') }}" {{$snipeSettings->shortcuts_enabled == 1 ? "accesskey=6" : ''}} tabindex="-1" data-tooltip="true" data-placement="bottom" data-title="{{ trans('general.users') }}">
+                                    <a href="{{ route('users.index') }}" {{$amsSettings->shortcuts_enabled == 1 ? "accesskey=6" : ''}} tabindex="-1" data-tooltip="true" data-placement="bottom" data-title="{{ trans('general.users') }}">
                                         <x-icon type="users" class="fa-fw" />
                                         <span class="sr-only">{{ trans('general.users') }}</span>
                                     </a>
@@ -260,7 +260,7 @@
                             @endcan
 
                             @can('admin')
-                                @if ($snipeSettings->show_alerts_in_menu == '1')
+                                @if ($amsSettings->show_alerts_in_menu == '1')
                                     <livewire:alert-menu/>
                                 @endif
                             @endcan
@@ -620,7 +620,7 @@
 
                         @can('view', \App\Models\User::class)
                                 <li class="treeview{{ (request()->is('users*') ? ' active' : '') }}" id="users-sidenav-option">
-                                    <a href="#" {{$snipeSettings->shortcuts_enabled == 1 ? "accesskey=6" : ''}}>
+                                    <a href="#" {{$amsSettings->shortcuts_enabled == 1 ? "accesskey=6" : ''}}>
                                         <x-icon type="users" class="fa-fw" />
                                         <span>{{ trans('general.people') }}</span>
                                         <x-icon type="angle-left" class="pull-right fa-fw"/>
@@ -982,27 +982,14 @@
             </div><!-- /.content-wrapper -->
             <footer class="main-footer hidden-print" style="display:grid;flex-direction:column;">
 
-                <div class="hidden-xs pull-left">
+                <div class="pull-left">
                     <div class="pull-left footer-links">
-                         {!! trans('general.footer_credit') !!}
-
-                        <a target="_blank" href="https://bsky.app/profile/snipeitapp.com" rel="noopener" data-tooltip="true" data-title="Join us on Bluesky">
-                            <i class="fa-brands fa-square-bluesky fa-fw"></i>
-                        </a>
-                        <a target="_blank" href="https://github.com/grokability/snipe-it/" rel="noopener" data-tooltip="true" data-title="Join us on Github">
-                            <i class="fa-brands fa-square-github fa-fw"></i>
-                        </a>
-                        <a target="_blank" href="https://hachyderm.io/@grokability" rel="noopener" data-tooltip="true" data-title="Join us on Mastodon">
-                            <i class="fa-brands fa-mastodon fa-fw"></i>
-                        </a>
-                        <a target="_blank" href="https://discord.gg/yZFtShAcKk" rel="noopener" data-tooltip="true" data-title="Join us on Discord">
-                            <i class="fa-brands fa-discord fa-fw"></i>
-                        </a>
-
+                        <a href="{{ config('app.source_url') }}" target="_blank" rel="noopener">{{ trans('general.source_code') }}</a>
+                        <span class="hidden-xs"> · {!! trans('general.footer_credit') !!}</span>
                     </div>
                     <div class="pull-right">
-                    @if ($snipeSettings->version_footer!='off')
-                        @if (($snipeSettings->version_footer=='on') || (($snipeSettings->version_footer=='admin') && (Auth::user()->isSuperUser()=='1')))
+                    @if ($amsSettings->version_footer!='off')
+                        @if (($amsSettings->version_footer=='on') || (($amsSettings->version_footer=='admin') && (Auth::user()->isSuperUser()=='1')))
                             &nbsp; {{ trans('general.version') }} {{ config('version.app_version') }} -
                             {{ trans('general.build') }} {{ config('version.build_version') }} ({{ config('version.branch') }})
                         @endif
@@ -1015,26 +1002,26 @@
 
 
 
-                    @if ($snipeSettings->support_footer!='off')
-                        @if (($snipeSettings->support_footer=='on') || (($snipeSettings->support_footer=='admin') && (Auth::user()->isSuperUser()=='1')))
+                    @if ($amsSettings->support_footer!='off')
+                        @if (($amsSettings->support_footer=='on') || (($amsSettings->support_footer=='admin') && (Auth::user()->isSuperUser()=='1')))
                             <a target="_blank" class="label label-default"
                                href="https://snipe-it.readme.io/docs/overview"
                                rel="noopener">{{ trans('general.user_manual') }}</a>
-                            <a target="_blank" class="label label-default" href="https://snipeitapp.com/support/"
+                            <a target="_blank" class="label label-default" href="{{ config('app.source_url') }}#support"
                                rel="noopener">{{ trans('general.bug_report') }}</a>
                         @endif
                     @endif
 
-                    @if ($snipeSettings->privacy_policy_link!='')
+                    @if ($amsSettings->privacy_policy_link!='')
                         <a target="_blank" class="label label-default" rel="noopener"
-                           href="{{  $snipeSettings->privacy_policy_link }}"
+                           href="{{  $amsSettings->privacy_policy_link }}"
                            target="_new">{{ trans('admin/settings/general.privacy_policy') }}</a>
                     @endif
                     </div>
                     <br>
-                    @if ($snipeSettings->footer_text!='')
+                    @if ($amsSettings->footer_text!='')
                         <div class="pull-left">
-                            {!!  Helper::parseEscapedMarkedown($snipeSettings->footer_text)  !!}
+                            {!!  Helper::parseEscapedMarkedown($amsSettings->footer_text)  !!}
                         </div>
                     @endif
                 </div>
@@ -1113,18 +1100,18 @@
             // redirect()->withFragment('tab-name') and the user lands
             // back on the tab they were working in. Fall back to the
             // first tab on the page when no hash is present or the
-            // hash doesn't match a snipetab-pane.
-            var hashTarget = window.location.hash && $('.snipetab-pane' + window.location.hash).length
+            // hash doesn't match a amstab-pane.
+            var hashTarget = window.location.hash && $('.amstab-pane' + window.location.hash).length
                 ? window.location.hash
                 : null;
 
             if (hashTarget) {
-                $('li.snipetab a[href="' + hashTarget + '"]').closest('li').addClass('active');
-                $(hashTarget + '.snipetab-pane').addClass('in active');
-            } else if ($('li.snipetab').is(':first-of-type')) {
-                var hash = $('li.snipetab:first-of-type').children().attr('href');
-                $('li.snipetab:first-of-type').addClass('active');
-                $('div'+hash+'.snipetab-pane').addClass('in active');
+                $('li.amstab a[href="' + hashTarget + '"]').closest('li').addClass('active');
+                $(hashTarget + '.amstab-pane').addClass('in active');
+            } else if ($('li.amstab').is(':first-of-type')) {
+                var hash = $('li.amstab:first-of-type').children().attr('href');
+                $('li.amstab:first-of-type').addClass('active');
+                $('div'+hash+'.amstab-pane').addClass('in active');
             }
 
 
@@ -1150,7 +1137,7 @@
             // `adapter-form-<slug>`. Everyone needs the same error styling +
             // select2 error placement, so we init in a loop instead of
             // duplicating the options block.
-            var snipeValidatorOptions = {
+            var amsValidatorOptions = {
                 ignore: 'input[type=hidden]',
                 errorClass: 'alert-msg',
                 errorElement: 'div',
@@ -1207,7 +1194,7 @@
             };
 
             $('#create-form, #checkout_form, #userForm, #adjustQuantityForm, form[id^="adapter-form-"]').each(function () {
-                $(this).validate(snipeValidatorOptions);
+                $(this).validate(amsValidatorOptions);
             });
 
             $.extend($.validator.messages, {
@@ -1417,7 +1404,7 @@
                 $(this).ekkoLightbox();
             });
             // Anti-double-click on checkout forms is handled by the
-            // global double-submit guard in snipeit.js
+            // global double-submit guard in ams.js
 
             // Select encrypted custom fields to hide them in the asset list
             $(document).ready(function() {

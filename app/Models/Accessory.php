@@ -32,9 +32,10 @@ use Watson\Validating\ValidatingTrait;
  * Model for Accessories.
  *
  * @version v1.0
+ *
  * @mixin IdeHelperAccessory
  */
-class Accessory extends SnipeModel implements Checkoutable, Importable
+class Accessory extends AmsModel implements Checkoutable, Importable
 {
     /**
      * Passthrough to the child (AccessoryCheckout)

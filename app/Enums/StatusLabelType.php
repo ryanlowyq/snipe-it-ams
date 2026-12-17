@@ -15,7 +15,7 @@ enum StatusLabelType: string
     case Undeployable = 'undeployable';
 
     /**
-     * Snipe-IT stores the semantic as three boolean columns. This
+     * AMS stores the semantic as three boolean columns. This
      * returns the row-shape the DB expects so callers can merge it
      * into the fill() input without reconstructing the mapping.
      *

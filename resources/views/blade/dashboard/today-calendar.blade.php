@@ -1,6 +1,6 @@
 {{-- Today widget: agenda-style list of everything happening today
      across every HasCalendarEvents source. Uses the same reusable
-     snipeit-calendar bundle as the main /calendar page, initialized
+     ams-calendar bundle as the main /calendar page, initialized
      with listUpcoming (rolling 7 days from today). Renders just the
      box. Parent dashboard blade owns the row + col wrapper. --}}
 @can('canViewUsersAndCheckoutables')

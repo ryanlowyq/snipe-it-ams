@@ -13,7 +13,7 @@ use Watson\Validating\ValidatingTrait;
 /**
  * @mixin IdeHelperMaintenanceType
  */
-class MaintenanceType extends SnipeModel
+class MaintenanceType extends AmsModel
 {
     use HasFactory;
     use Presentable;

@@ -23,7 +23,7 @@ use Tests\TestCase;
  * user never flipped to inactive even though the active=false op was
  * well-formed, because PATCH is all-or-nothing.
  *
- * SnipeRootComplex::patch now scans every AttributeSchema sub-node
+ * AmsRootComplex::patch now scans every AttributeSchema sub-node
  * for the attribute by name before deferring to the vendor, mirroring
  * the schema-aware routing already in add() / replace() /
  * applyComparison() from #19347.

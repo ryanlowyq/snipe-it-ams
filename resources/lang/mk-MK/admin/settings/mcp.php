@@ -12,7 +12,7 @@ return [
     'settings_intro' => 'OAuth clients that self-register via Dynamic Client Registration (DCR) land in the pending queue below if their redirect URL is not a loopback address (<code>localhost</code>, <code>127.0.0.1</code>) or a trusted URI scheme. Pending clients cannot complete an OAuth flow until you approve them. Admin-created clients and auto-approved registrations go straight to the Approved tab.',
 
     'trusted_schemes_label' => 'Trusted Custom URI Schemes',
-    'trusted_schemes_help' => 'One scheme per line (for example: <code>com.example.myapp</code>). Mobile apps that register with a scheme on this list skip the pending queue. The first-party Snipe-IT mobile app is always trusted. Lines starting with # are treated as comments.',
+    'trusted_schemes_help' => 'One scheme per line (for example: <code>com.example.myapp</code>). Mobile apps that register with a scheme on this list skip the pending queue. The first-party AMS mobile app is always trusted. Lines starting with # are treated as comments.',
     'trusted_domains_label' => 'Trusted Redirect Domain Prefixes',
     'trusted_domains_help' => 'One http(s) prefix per line (for example: <code>https://client.example.com</code>). Any redirect URI starting with one of these prefixes skips the pending queue. Loopback (localhost, 127.0.0.1, [::1]) is always trusted. Lines starting with # are treated as comments.',
     'trusted_lists_saved' => 'Trusted lists saved.',
@@ -44,7 +44,7 @@ return [
     'client_not_approved_title' => 'OAuth Client Not Approved',
     'client_not_approved_name' => 'Client name:',
     'client_not_approved_redirect' => 'Redirect URI:',
-    'client_pending_message' => 'This OAuth client is awaiting administrator approval. Contact your Snipe-IT administrator if you expected this app to be approved.',
+    'client_pending_message' => 'This OAuth client is awaiting administrator approval. Contact your AMS administrator if you expected this app to be approved.',
     'client_rejected_message' => 'This OAuth client has been rejected by the administrator and can no longer be used.',
 
     // MCP consent screen callout + REST API rejection message.

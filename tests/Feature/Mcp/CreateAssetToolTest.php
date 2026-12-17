@@ -2,7 +2,7 @@
 
 namespace Tests\Feature\Mcp;
 
-use App\Mcp\Servers\SnipeMCPServer;
+use App\Mcp\Servers\AmsMCPServer;
 use App\Mcp\Tools\CreateAssetTool;
 use App\Models\AssetModel;
 use App\Models\Company;
@@ -173,7 +173,7 @@ class CreateAssetToolTest extends TestCase
         AssetModel::factory()->count(2)->create(['name' => 'MacBook Pro']);
         $status = Statuslabel::factory()->create();
 
-        $response = SnipeMCPServer::tool(CreateAssetTool::class, [
+        $response = AmsMCPServer::tool(CreateAssetTool::class, [
             'model_name' => 'MacBook Pro',
             'status_id' => $status->id,
             'asset_tag' => 'TAG-AMBIG-001',
@@ -194,7 +194,7 @@ class CreateAssetToolTest extends TestCase
         config(['app.debug' => false]);
         $status = Statuslabel::factory()->create();
 
-        $response = SnipeMCPServer::tool(CreateAssetTool::class, [
+        $response = AmsMCPServer::tool(CreateAssetTool::class, [
             'model_name' => 'Nonexistent Model Name',
             'status_id' => $status->id,
             'asset_tag' => 'TAG-NOMATCH-001',
@@ -222,7 +222,7 @@ class CreateAssetToolTest extends TestCase
         $this->actingAs(User::factory()->forCompany($company)->createAssets()->create());
         $this->settings->enableScopedLocationsWithFullMultipleCompanySupport();
 
-        $response = SnipeMCPServer::tool(CreateAssetTool::class, [
+        $response = AmsMCPServer::tool(CreateAssetTool::class, [
             'model_id' => $model->id,
             'status_id' => $status->id,
             'location_name' => $location->name,

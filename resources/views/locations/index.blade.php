@@ -11,7 +11,7 @@
     <x-container>
         <x-box name="locations" sr_only_title>
             {{-- Convert hand-rolled <table> to the shared x-table.locations
-                 component so sticky-column CSS (snipe-table--sticky-right-1)
+                 component so sticky-column CSS (ams-table--sticky-right-1)
                  is wired the same way as every other list page. Preserves
                  the company_id / status query-string filtering the index
                  has always supported. --}}

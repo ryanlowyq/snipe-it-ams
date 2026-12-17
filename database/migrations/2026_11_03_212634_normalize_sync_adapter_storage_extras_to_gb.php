@@ -34,7 +34,7 @@ return new class extends Migration
                     continue;
                 }
                 $target = $config[$oldKey];
-                if (is_string($target) && str_starts_with($target, '_snipeit_')) {
+                if (is_string($target) && \Illuminate\Support\Str::startsWith($target, ['_ams_', '_snipeit_'])) {
                     $targetColumns[$target] = true;
                 }
                 $config[$newKey] = $target;

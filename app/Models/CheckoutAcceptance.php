@@ -66,7 +66,7 @@ class CheckoutAcceptance extends Model
      */
     public function isAccessibleToCurrentUser(): bool
     {
-        if (!Company::isFullMultipleCompanySupportEnabled()) {
+        if (! Company::isFullMultipleCompanySupportEnabled()) {
             return true;
         }
 
@@ -264,7 +264,7 @@ class CheckoutAcceptance extends Model
             return $query;
         }
 
-        $like = '%' . $term . '%';
+        $like = '%'.$term.'%';
 
         return $query->where(function (Builder $outer) use ($like) {
             $outer->whereHas('assignedTo', function (Builder $user) use ($like) {
@@ -286,8 +286,8 @@ class CheckoutAcceptance extends Model
                         // parent license's, so walk the relation.
                         $w->whereHas('license', function (Builder $l) use ($like) {
                             $l->where('name', 'LIKE', $like)
-                                ->orWhereHas('category', fn(Builder $c) => $c->where('name', 'LIKE', $like))
-                                ->orWhereHas('company', fn(Builder $co) => $co->where('name', 'LIKE', $like));
+                                ->orWhereHas('category', fn (Builder $c) => $c->where('name', 'LIKE', $like))
+                                ->orWhereHas('company', fn (Builder $co) => $co->where('name', 'LIKE', $like));
                         });
 
                         return;
@@ -303,17 +303,17 @@ class CheckoutAcceptance extends Model
                         $w->orWhere('asset_tag', 'LIKE', $like)
                             ->orWhereHas('model', function (Builder $mm) use ($like) {
                                 $mm->where('name', 'LIKE', $like)
-                                    ->orWhereHas('category', fn(Builder $c) => $c->where('name', 'LIKE', $like));
+                                    ->orWhereHas('category', fn (Builder $c) => $c->where('name', 'LIKE', $like));
                             })
-                            ->orWhereHas('company', fn(Builder $co) => $co->where('name', 'LIKE', $like));
+                            ->orWhereHas('company', fn (Builder $co) => $co->where('name', 'LIKE', $like));
 
                         return;
                     }
 
                     // Accessory / Component / Consumable all have direct
                     // `category` and `company` relations on the row.
-                    $w->orWhereHas('category', fn(Builder $c) => $c->where('name', 'LIKE', $like))
-                        ->orWhereHas('company', fn(Builder $co) => $co->where('name', 'LIKE', $like));
+                    $w->orWhereHas('category', fn (Builder $c) => $c->where('name', 'LIKE', $like))
+                        ->orWhereHas('company', fn (Builder $co) => $co->where('name', 'LIKE', $like));
                 });
             });
         });
@@ -331,11 +331,11 @@ class CheckoutAcceptance extends Model
         $pdf->setRTL(false);
         $pdf->setLanguageArray($lg);
         $pdf->SetFontSubsetting(true);
-        $pdf->SetCreator('Snipe-IT Asset Management System');
+        $pdf->SetCreator('AMS Asset Management System');
         $pdf->SetAuthor($data['assigned_to']);
         $pdf->SetTitle('Asset Acceptance: '.$data['item_tag']);
         $pdf->SetSubject('Asset Acceptance: '.$data['item_tag']);
-        $pdf->SetKeywords('Snipe-IT, assets, acceptance, eula, tos');
+        $pdf->SetKeywords('AMS, assets, acceptance, eula, tos');
         $pdf->SetFont('dejavusans', '', 8, '', true);
         $pdf->SetPrintHeader(false);
         $pdf->SetPrintFooter(false);
@@ -347,13 +347,13 @@ class CheckoutAcceptance extends Model
             // clipPath references in exports from Figma / Sketch /
             // Illustrator.
             try {
-                $pdf->writeHTML('<img src="@' . $data['logo'] . '">', true, 0, true, 0, '');
+                $pdf->writeHTML('<img src="@'.$data['logo'].'">', true, 0, true, 0, '');
                 $renderedLogo = true;
             } catch (\Throwable $e) {
-                \Log::warning('Failed to render acceptance-PDF logo, falling back to site name: ' . $e->getMessage());
+                \Log::warning('Failed to render acceptance-PDF logo, falling back to site name: '.$e->getMessage());
             }
         }
-        if (!$renderedLogo) {
+        if (! $renderedLogo) {
             $pdf->writeHTML('<h3>'.e($data['site_name']).'</h3><br /><br />', true, 0, true, 0, 'C');
         }
 
@@ -405,7 +405,7 @@ class CheckoutAcceptance extends Model
         $pdf->writeHTML('<hr>', true, 0, true, 0, '');
 
         // $data['eula'] arrives here as pre-rendered, sanitized HTML
-        // (SnipeModel::getEula routes through sanitizeEulaForRender which
+        // (AmsModel::getEula routes through sanitizeEulaForRender which
         // runs parseEscapedMarkedown + strips img tags before returning).
         // The old block-split + parseEscapedMarkedown-per-block path only
         // made sense when the input was raw markdown with blank-line block

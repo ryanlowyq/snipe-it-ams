@@ -15,7 +15,7 @@ class SendCurrentInventoryToUsers extends Command
      *
      * @var string
      */
-    protected $signature = 'snipeit:user-inventory';
+    protected $signature = 'ams:user-inventory';
 
     /**
      * The console command description.

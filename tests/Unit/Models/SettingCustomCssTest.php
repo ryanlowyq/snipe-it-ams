@@ -317,7 +317,7 @@ test('var indirection through custom property is blocked', function () {
 
 test('custom property declaration alone is blocked', function () {
     /*
-     * A planter could override one of Snipe-IT's own :root variables
+     * A planter could override one of AMS's own :root variables
      * to redirect any builtin rule that reads it, so refuse the
      * declaration shape outright even without a visible url().
      */
@@ -328,7 +328,7 @@ test('custom property declaration alone is blocked', function () {
 
 test('reading an existing variable still works', function () {
     /*
-     * Admin branding CSS legitimately reads existing Snipe-IT
+     * Admin branding CSS legitimately reads existing AMS
      * variables (e.g. to recolor nav elements). The fix must not
      * break that use case.
      */

@@ -26,7 +26,7 @@ use Illuminate\Support\Facades\Log;
  * label so a single URL config drives both.
  *
  * Non-secret credentials (tenant + client id) stay plain-text at rest
- * so admins can audit which Azure app registration a Snipe-IT instance
+ * so admins can audit which Azure app registration a AMS instance
  * is talking to without a decrypt step. Only client_secret is encrypted.
  */
 class IntuneAdapter extends PushableSyncAdapter
@@ -181,7 +181,7 @@ class IntuneAdapter extends PushableSyncAdapter
     }
 
     /**
-     * Automatically map newly added Custom Extras to their selected Snipe-IT
+     * Automatically map newly added Custom Extras to their selected AMS
      * destination. No additional field-mapping row is required.
      *
      * Existing mappings (including an explicit "skip") are preserved.
@@ -485,7 +485,7 @@ class IntuneAdapter extends PushableSyncAdapter
             'intune_jail_broken' => Arr::get($device, 'jailBroken'),
             'intune_is_supervised' => Arr::get($device, 'isSupervised'),
             // Azure AD identity. Useful for admins who cross-reference
-            // Snipe-IT assets with Entra ID devices or conditional
+            // AMS assets with Entra ID devices or conditional
             // access policies.
             'intune_azure_ad_device_id' => Arr::get($device, 'azureADDeviceId'),
             'intune_azure_ad_registered' => Arr::get($device, 'azureADRegistered'),
@@ -516,7 +516,7 @@ class IntuneAdapter extends PushableSyncAdapter
 
         // Do not propagate missing macOS custom attribute values.
         // Failed or unavailable Graph results must not clear existing
-        // Snipe-IT custom field values.
+        // AMS custom field values.
         foreach ($this->adminDefinedExtras() as $fieldKey => $path) {
             if (! str_starts_with($path, 'customAttributes.')) {
                 continue;

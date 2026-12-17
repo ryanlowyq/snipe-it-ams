@@ -51,7 +51,7 @@ test('nonlegacy backup locale', function () {
 test('trans choice plural on informal locale', function () {
     // Regression coverage for GH #18260: Laravel's MessageSelector doesn't
     // know the `-if` informal-variant codes, so it used to fall through to
-    // `default: return 0` and always pick the singular form. SnipeTranslator
+    // `default: return 0` and always pick the singular form. AmsTranslator
     // strips the `-if` suffix before the plural-rule lookup so the base
     // language's rule kicks in.
     expect(trans_choice('general.months_plural', 1, [], 'de-if'))->toEqual('1 Monat');

@@ -78,7 +78,7 @@ class UnacceptedAcceptancesController extends Controller
 
     /**
      * Send reminder emails to users with unaccepted items. No `ids`
-     * supplied: delegates to snipeit:acceptance-reminder so the
+     * supplied: delegates to ams:acceptance-reminder so the
      * send-all shape is identical to the console command. With ids:
      * routes through UnacceptedAssetReminderNotification::dispatchForAcceptanceIds
      * which dedupes by assignee and surfaces a skip tally.

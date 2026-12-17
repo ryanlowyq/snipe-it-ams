@@ -11,7 +11,7 @@ use Laravel\Mcp\Server\Attributes\Title;
 #[Name('low_stock_alert')]
 #[Title('Low Stock Alert')]
 #[Description('Enumerate accessories and consumables whose current quantity is at or below the configured minimum, and suggest reorder quantities')]
-class LowStockAlertPrompt extends SnipePrompt
+class LowStockAlertPrompt extends AmsPrompt
 {
     public function handle(Request $request): Response
     {

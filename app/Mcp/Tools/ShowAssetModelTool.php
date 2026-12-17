@@ -3,7 +3,7 @@
 namespace App\Mcp\Tools;
 
 use App\Enums\McpScope;
-use App\Mcp\Traits\SnipeMcpTool;
+use App\Mcp\Traits\AmsMcpTool;
 use App\Models\AssetModel;
 use Illuminate\Contracts\JsonSchema\JsonSchema;
 use Illuminate\Support\Facades\Gate;
@@ -18,11 +18,11 @@ use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
 #[Name('show_asset_model')]
 #[Title('Show Asset Model Details')]
-#[Description('Look up a single Snipe-IT asset model by numeric ID or name and return its full details')]
+#[Description('Look up a single AMS asset model by numeric ID or name and return its full details')]
 #[IsReadOnly]
 class ShowAssetModelTool extends Tool
 {
-    use SnipeMcpTool;
+    use AmsMcpTool;
 
     public function handle(Request $request): ResponseFactory
     {

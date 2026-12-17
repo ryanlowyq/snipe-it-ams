@@ -112,7 +112,7 @@ class NetBoxClient
     }
 
     /**
-     * Patch one device. Used by the push path to write Snipe-IT's
+     * Patch one device. Used by the push path to write AMS's
      * asset_tag back into NetBox's own asset_tag field.
      *
      * @param  array<string, mixed>  $payload

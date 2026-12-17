@@ -158,7 +158,7 @@ abstract class SyncAdapter
      * Type slug -> {label, docs_url, direction} catalog. Powers the
      * help pane's list of supported adapters so admins can jump into
      * either the "Add adapter" modal with the type pre-selected or
-     * the docs page (vendor's own for named adapters, Snipe-IT's own
+     * the docs page (vendor's own for named adapters, AMS's own
      * for Custom HTTP). docs_url is null for adapters whose vendor
      * has no stable public reference URL or gates its docs behind a
      * login. direction is derived from whether the class extends
@@ -277,7 +277,7 @@ abstract class SyncAdapter
     /**
      * Admin-defined extras surfaced as mapping targets. Every adapter
      * gets a Custom Extras widget below its mapping table where admins
-     * can pair a Snipe-IT destination (custom:X or native:X) with a
+     * can pair a AMS destination (custom:X or native:X) with a
      * vendor-record dot-path. extraFields() includes these alongside
      * the adapter's own presetExtraFields() so the mapping picker
      * shows both groups.
@@ -577,7 +577,7 @@ abstract class SyncAdapter
     /**
      * Rules the controller enforces before saveConfig() runs.
      * ExternalUrl blocks loopback / RFC-1918 / cloud-metadata targets
-     * so an admin can't turn Snipe-IT into an SSRF primitive by
+     * so an admin can't turn AMS into an SSRF primitive by
      * pointing at 127.0.0.1 or 169.254.169.254. Credential fields
      * stay nullable at rules-time so admins can save a URL-only
      * draft while they go fetch credentials from the vendor console.
@@ -593,7 +593,7 @@ abstract class SyncAdapter
             $slug.'_default_fieldset_id' => ['nullable', 'integer', 'exists:custom_fieldsets,id'],
             $slug.'_user_match_strategy' => ['nullable', 'string', 'in:none,email,username,username_then_email'],
             $slug.'_adopt_by_serial' => ['nullable', 'boolean'],
-            $slug.'_create_snipeit_assets_on_pull' => ['nullable', 'boolean'],
+            $slug.'_create_ams_assets_on_pull' => ['nullable', 'boolean'],
             // Auto-archive opt-in
             $slug.'_archive_missing_enabled' => ['nullable', 'boolean'],
             $slug.'_archive_missing_threshold' => [
@@ -678,7 +678,7 @@ abstract class SyncAdapter
             }
 
             // Field-map repeater posts as an associative array of
-            // {snipe_field: vendor_path}. Values are trimmed strings
+            // {ams_field: vendor_path}. Values are trimmed strings
             // (dot-paths). Empty submissions produce an empty array,
             // which persists as "{}" and reads back as no mappings.
             if ($type === 'field_map') {
@@ -991,11 +991,11 @@ abstract class SyncAdapter
         );
 
         // Opt-out: skip asset creation on pull when the vendor record
-        // has no existing Snipe-IT counterpart.
+        // has no existing AMS counterpart.
         SyncAdapterConfig::put(
             $this->instance->id,
-            'create_snipeit_assets_on_pull',
-            $request->boolean($slug.'_create_snipeit_assets_on_pull') ? '1' : '0',
+            'create_ams_assets_on_pull',
+            $request->boolean($slug.'_create_ams_assets_on_pull') ? '1' : '0',
         );
 
         // Per-device enrichment opt-in. Only persisted for adapters
@@ -1069,7 +1069,7 @@ abstract class SyncAdapter
     }
 
     /**
-     * Per-vendor-group Snipe-IT company mappings. Form emits one input
+     * Per-vendor-group AMS company mappings. Form emits one input
      * per group (name = {slug}_group_mapping[{vendor_group_id}]).
      * Blank / "unassigned" values clear that group's mapping so it
      * falls back to the instance company_id at sync time.
@@ -1244,7 +1244,7 @@ abstract class SyncAdapter
     /**
      * Per-request override for the dry-run flags. Set by callers that
      * want to force a dry run without flipping the persisted config
-     * (CLI --dry-run flag on snipeit:pull-inventory, UI toggle inside a
+     * (CLI --dry-run flag on ams:pull-inventory, UI toggle inside a
      * single click, etc.).
      * Null means "fall back to the persisted config value". Lives on
      * the adapter instance so it's scoped to one adapter object for
@@ -1271,7 +1271,7 @@ abstract class SyncAdapter
      * Whether this adapter's settings form should render the
      * "<Adapter>-specific fields" mapping-picker section. True by
      * default - the picker lets admins route adapter-declared extras
-     * to Snipe-IT slots. CustomHttp returns false because its extras
+     * to AMS slots. CustomHttp returns false because its extras
      * are admin-defined via the field_paths widget rather than
      * declared statically by the adapter: the picker there would just
      * duplicate what Vendor Response Paths already captures.
@@ -1325,7 +1325,7 @@ abstract class SyncAdapter
 
     /**
      * Default category id for auto-created AssetModels from this
-     * adapter. Vendors don't send Snipe-IT's category concept, but
+     * adapter. Vendors don't send AMS's category concept, but
      * every AssetModel needs one. When null, SyncAdapter
      * falls back to a get-or-create "Discovered Hardware" category.
      */
@@ -1386,7 +1386,7 @@ abstract class SyncAdapter
     }
 
     /**
-     * How the sync path resolves a Snipe-IT user from the vendor's
+     * How the sync path resolves a AMS user from the vendor's
      * assigned-user data. Returns one of:
      * - 'none'                 no assignment attempted (default)
      * - 'username'             match against users.username only
@@ -1763,7 +1763,7 @@ abstract class SyncAdapter
 
     /**
      * Migration aid: when on, the sync loop looks for an existing
-     * Snipe-IT asset with a matching serial before creating a new
+     * AMS asset with a matching serial before creating a new
      * shell asset for a first-time sync vendor host.
      */
     public function adoptsBySerial(): bool
@@ -1778,15 +1778,16 @@ abstract class SyncAdapter
 
     /**
      * When off, pull-side vendor records with no `asset_external_sources`
-     * link are logged and skipped rather than creating a new Snipe-IT
+     * link are logged and skipped rather than creating a new AMS
      * asset. Default on so existing installs behave unchanged. Admins
      * flip it off when their vendor data contains rows that shouldn't
-     * become Snipe-IT assets (e.g. Intune devices with generic serials
+     * become AMS assets (e.g. Intune devices with generic serials
      * that would duplicate manually-entered rows).
      */
-    public function createsSnipeitAssetsOnPull(): bool
+    public function createsAmsAssetsOnPull(): bool
     {
-        $stored = SyncAdapterConfig::get($this->instance->id, 'create_snipeit_assets_on_pull');
+        $stored = SyncAdapterConfig::get($this->instance->id, 'create_ams_assets_on_pull')
+            ?? SyncAdapterConfig::get($this->instance->id, 'create_snipeit_assets_on_pull');
 
         return $stored === null ? true : $stored === '1';
     }
@@ -1794,7 +1795,7 @@ abstract class SyncAdapter
     /**
      * Whether this adapter's vendor exposes a groups concept
      * (Fleet Teams, Jamf Sites, Kandji Blueprints, etc.) that
-     * admins can map to Snipe-IT companies. Default false so
+     * admins can map to AMS companies. Default false so
      * adapters without group support don't render the mapping
      * section on the settings page. Adapters override to true and
      * implement fetchGroups() + populate vendorGroupId in normalize.
@@ -1872,7 +1873,7 @@ abstract class SyncAdapter
     }
 
     /**
-     * Per-instance vendor-group to Snipe-IT-company mappings, keyed
+     * Per-instance vendor-group to AMS-company mappings, keyed
      * by vendor group id. Empty when the admin has not configured any
      * mappings.
      *
@@ -1895,7 +1896,7 @@ abstract class SyncAdapter
     }
 
     /**
-     * Snipe-IT company id for a vendor group id, or null when the
+     * AMS company id for a vendor group id, or null when the
      * group has no mapping. Callers (SyncAdapter) fall back
      * to the instance's own company_id in that case.
      */
@@ -1929,7 +1930,7 @@ abstract class SyncAdapter
      * concept that scopes the pull to one chosen entry. UniFi
      * Network's Site, Jamf School's Location, Microsoft Entra Tenant,
      * etc. Different from supportsGroupScoping(): sites choose ONE
-     * entry to pull from, groups map many vendor groups to Snipe-IT
+     * entry to pull from, groups map many vendor groups to AMS
      * companies. Adapters that opt in render Site ID as a select
      * backed by cachedSites() and implement fetchSites().
      */

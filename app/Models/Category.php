@@ -28,7 +28,7 @@ use Watson\Validating\ValidatingTrait;
  *
  * @mixin IdeHelperCategory
  */
-class Category extends SnipeModel implements Importable
+class Category extends AmsModel implements Importable
 {
     use HasFactory;
 
@@ -466,8 +466,8 @@ class Category extends SnipeModel implements Importable
      */
     public function getEula()
     {
-        // Route through SnipeModel::sanitizeEulaForRender (protected on
-        // the parent) so this override matches SnipeModel::getEula's
+        // Route through AmsModel::sanitizeEulaForRender (protected on
+        // the parent) so this override matches AmsModel::getEula's
         // rendered-output shape: parseEscapedMarkedown + <img> tag strip.
         // Without the strip, callsites that render this method's output
         // (users/print.blade.php, etc.) would emit <img> tags the parent

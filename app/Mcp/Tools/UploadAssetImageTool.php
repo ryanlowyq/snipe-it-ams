@@ -4,7 +4,7 @@ namespace App\Mcp\Tools;
 
 use App\Enums\McpScope;
 use App\Http\Requests\ImageUploadRequest;
-use App\Mcp\Traits\SnipeMcpTool;
+use App\Mcp\Traits\AmsMcpTool;
 use App\Models\Asset;
 use Illuminate\Contracts\JsonSchema\JsonSchema;
 use Illuminate\Http\UploadedFile;
@@ -34,10 +34,10 @@ use Throwable;
  */
 #[Name('upload_asset_image')]
 #[Title('Upload Asset Image')]
-#[Description('Attach an image to a Snipe-IT asset. The image is accepted as base64-encoded bytes plus a MIME type. The same sanitization path as the HTTP upload endpoint is used (resize, re-encode, EXIF strip, SVG scrub). Replaces any existing image on the asset.')]
+#[Description('Attach an image to a AMS asset. The image is accepted as base64-encoded bytes plus a MIME type. The same sanitization path as the HTTP upload endpoint is used (resize, re-encode, EXIF strip, SVG scrub). Replaces any existing image on the asset.')]
 class UploadAssetImageTool extends Tool
 {
-    use SnipeMcpTool;
+    use AmsMcpTool;
 
     private const MAX_BASE64_BYTES = 5_000_000;
 
@@ -118,7 +118,7 @@ class UploadAssetImageTool extends Tool
             $imageRequest->files->set('image', $uploadedFile);
 
             // handleImages() returns the same instance it was handed
-            // (SnipeModel on the base-class signature, Asset in
+            // (AmsModel on the base-class signature, Asset in
             // practice). Ignoring the return keeps $asset narrowed to
             // Asset so the downstream property access stays typed.
             $imageRequest->handleImages($asset);

@@ -17,7 +17,7 @@ class NormalizeSyncAdapterStorageExtrasToGbTest extends TestCase
 
     private function freshCustomFieldColumn(string $suffix): string
     {
-        $column = '_snipeit_test_'.str_replace(' ', '_', strtolower($suffix)).'_'.uniqid();
+        $column = '_ams_test_'.str_replace(' ', '_', strtolower($suffix)).'_'.uniqid();
         Schema::table('assets', function ($table) use ($column) {
             $table->text($column)->nullable();
         });
@@ -105,7 +105,7 @@ class NormalizeSyncAdapterStorageExtrasToGbTest extends TestCase
             'adapter_type' => 'abm',
             'label' => 'Test AxM',
             'config' => [
-                'mapping.abm_mdm_storage_total' => '_snipeit_nonexistent_column_999',
+                'mapping.abm_mdm_storage_total' => '_ams_nonexistent_column_999',
             ],
         ]);
 

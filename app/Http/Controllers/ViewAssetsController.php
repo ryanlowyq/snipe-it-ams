@@ -25,7 +25,7 @@ use Illuminate\Support\Facades\Log;
 
 /**
  * This controller handles all actions related to the ability for users
- * to view their own assets in the Snipe-IT Asset Management application.
+ * to view their own assets in the AMS Asset Management application.
  *
  * @version    v1.0
  */
@@ -67,7 +67,7 @@ class ViewAssetsController extends Controller
      */
     private function getSelectedUserId(Request $request, User $authUser): int
     {
-        if (!$request->filled('user_id')) {
+        if (! $request->filled('user_id')) {
             return $authUser->id;
         }
 

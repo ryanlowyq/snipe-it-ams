@@ -37,7 +37,7 @@
 
     {{-- Shared adjust-quantity modal, opened by the Adjust Quantity
          button on each request row (see the replenish branch of
-         checkoutRequestActionsFormatter). Snipeit.js binds to
+         checkoutRequestActionsFormatter). ams.js binds to
          .adjust-quantity and hydrates the modal from the button's
          data-* attrs. --}}
     <x-modals.adjust-quantity />

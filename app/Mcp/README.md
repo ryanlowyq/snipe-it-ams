@@ -1,6 +1,6 @@
-# Snipe-IT MCP Server
+# AMS MCP Server
 
-This directory contains the Model Context Protocol (MCP) server implementation for Snipe-IT. It exposes the Snipe-IT asset management database to AI assistants through a standard interface, allowing them to look up assets, manage users, process checkouts and check-ins, and run common IT workflows, all in plain language.
+This directory contains the Model Context Protocol (MCP) server implementation for AMS. It exposes the AMS asset management database to AI assistants through a standard interface, allowing them to look up assets, manage users, process checkouts and check-ins, and run common IT workflows, all in plain language.
 
 ## Table of Contents
 
@@ -35,7 +35,7 @@ This directory contains the Model Context Protocol (MCP) server implementation f
 The MCP server is available at:
 
 ```
-https://your-snipeit-domain.com/mcp/snipe-it
+https://ams.example.com/mcp/ams
 ```
 
 It uses **OAuth 2.0** for authentication (see [Authentication](#authentication) below). Any MCP-compatible client that supports OAuth and the Streamable HTTP transport can connect to it.
@@ -47,8 +47,8 @@ Add the server to your `claude_desktop_config.json`:
 ```json
 {
   "mcpServers": {
-    "snipe-it": {
-      "url": "https://your-snipeit-domain/mcp/snipe-it"
+    "ams": {
+      "url": "https://ams.example.com/mcp/ams"
     }
   }
 }
@@ -66,7 +66,7 @@ in conversation:
 The [MCP Inspector](https://laravel.com/docs/12.x/mcp#mcp-inspector) is useful for exploring and testing tools before
 integrating with a client:
 
-1. Run `php artisan mcp:inspector mcp/snipe-it` in your terminal
+1. Run `php artisan mcp:inspector mcp/ams` in your terminal
 2. Open the provided URL in your browser
 
 ### Cursor / VS Code / Other MCP Clients
@@ -81,10 +81,10 @@ The server uses **OAuth 2.0 with dynamic client registration**. Clients that sup
 
 1. The client discovers the OAuth server via `/.well-known/oauth-authorization-server`
 2. It registers itself dynamically via `/oauth/register`
-3. The user is redirected to Snipe-IT's login page to authorize access, including which capability scopes to grant
+3. The user is redirected to AMS's login page to authorize access, including which capability scopes to grant
 4. The client receives a bearer token and uses it for all subsequent requests
 
-The authenticated user's Snipe-IT permissions apply. A user without `delete assets` permission cannot call `delete_asset`, for example.
+The authenticated user's AMS permissions apply. A user without `delete assets` permission cannot call `delete_asset`, for example.
 
 ### Scopes
 
@@ -104,7 +104,7 @@ Semantics:
 
 - **Session gate is separate.** `mcp:use` only gets the token past the connection handshake. On its own it calls nothing. Tokens issued pre-scope (before this release) hit the handshake gate and reauthorize from there.
 - **Exact capability match.** A token with `mcp:write` cannot call a read tool, and vice versa. There is no superset relationship between capability scopes. A token with `mcp:superadmin` does NOT implicitly grant any other capability.
-- **Both layers enforce.** The scope check runs first. If it passes, the tool's existing Snipe-IT permission check (via `Gate::allows`) still runs. Both must pass for the tool to execute.
+- **Both layers enforce.** The scope check runs first. If it passes, the tool's existing AMS permission check (via `Gate::allows`) still runs. Both must pass for the tool to execute.
 - **Grant what's needed.** During OAuth consent, grant `mcp:use` plus only the capability scopes the client will use. For a read-only reporting assistant that's `mcp:use` + `mcp:read`. For a full-capability admin tool it may be the whole set.
 - **Why the split.** Some MCP clients (notably ChatGPT's connector) only request a single hardcoded scope. `mcp:use` is what those clients request, which is why it exists as a session-only gate rather than being collapsed into the capability scopes.
 
@@ -112,7 +112,7 @@ Scope errors return the generic `scope_denied` message and do not reveal which s
 
 ### Route middleware chain
 
-Every request to `/mcp/snipe-it` passes through this chain, in order:
+Every request to `/mcp/ams` passes through this chain, in order:
 
 | Middleware | Response on failure | Purpose |
 |---|---|---|
@@ -122,7 +122,7 @@ Every request to `/mcp/snipe-it` passes through this chain, in order:
 | `mcp.scope.handshake` | HTTP 401 + `WWW-Authenticate: Bearer error="insufficient_scope", scope="..."` | Rejects tokens that carry zero `mcp:*` scopes. The WWW-Authenticate header advertises all available MCP scopes so OAuth-compliant clients can re-initiate authorization. This is the gate pre-scope tokens (issued before this release) hit. |
 | `api-throttle:api` | HTTP 429 | Rate limiting plus JSON response-header setup. |
 
-Per-tool scope checks (via `SnipeMcpTool`) run **inside** the MCP tool handler, so their errors come back as JSON-RPC-level tool errors inside an HTTP 200 response. Session-level failures (the four middleware above) short-circuit at the HTTP layer with the appropriate status + headers, which is what compliant OAuth clients need to trigger a reauthorization flow.
+Per-tool scope checks (via `AmsMcpTool`) run **inside** the MCP tool handler, so their errors come back as JSON-RPC-level tool errors inside an HTTP 200 response. Session-level failures (the four middleware above) short-circuit at the HTTP layer with the appropriate status + headers, which is what compliant OAuth clients need to trigger a reauthorization flow.
 
 ---
 
@@ -519,7 +519,7 @@ Bulk-mode shared parameters:
 
 All multi-row commits run inside one DB transaction. Each deleted row still goes through its own policy check (`Gate::allows('delete', $row)`) via `isDeletable()`, so FMCS scoping and per-row permissions apply exactly like the single-identifier path.
 
-Snipe-IT's soft-deletes have no retention cap: `restore_*` stays available on every row until an admin manually purges it. See the `bulk_cleanup` prompt below for a guided version of this flow.
+AMS's soft-deletes have no retention cap: `restore_*` stays available on every row until an admin manually purges it. See the `bulk_cleanup` prompt below for a guided version of this flow.
 
 ---
 
@@ -822,7 +822,7 @@ Restore a soft-deleted user.
 Return information about the currently authenticated user. No parameters.
 
 #### `update_profile`
-Update the authenticated user's own profile. Fields protected by the `self.profile` gate (`first_name`, `last_name`, `phone`, `website`, `gravatar`) require profile editing to be enabled in Snipe-IT settings. `location_id` requires the `self.edit_location` permission.
+Update the authenticated user's own profile. Fields protected by the `self.profile` gate (`first_name`, `last_name`, `phone`, `website`, `gravatar`) require profile editing to be enabled in AMS settings. `location_id` requires the `self.edit_location` permission.
 
 | Parameter | Type | Required | Description |
 |-----------|------|----------|-------------|
@@ -1625,7 +1625,7 @@ Response includes `name`.
 | `offset` | number | No | Results to skip |
 
 #### `list_history`
-List the activity history for a specific Snipe-IT object. Narrower + object-centric alternative to `get_activity_log`, which is cross-object. The acting user must have `history` permission on the target object.
+List the activity history for a specific AMS object. Narrower + object-centric alternative to `get_activity_log`, which is cross-object. The acting user must have `history` permission on the target object.
 
 | Parameter | Type | Required | Description |
 |-----------|------|----------|-------------|
@@ -1637,7 +1637,7 @@ List the activity history for a specific Snipe-IT object. Narrower + object-cent
 | `offset` | number | No | Results to skip |
 
 #### `list_uploads`
-List files attached to a Snipe-IT object. The acting user must have view access to the target object.
+List files attached to a AMS object. The acting user must have view access to the target object.
 
 | Parameter | Type | Required | Description |
 |-----------|------|----------|-------------|

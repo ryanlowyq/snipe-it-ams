@@ -2,7 +2,7 @@
 
 namespace App\Policies;
 
-class CustomFieldsetPolicy extends SnipePermissionsPolicy
+class CustomFieldsetPolicy extends AmsPermissionsPolicy
 {
     protected function columnName()
     {

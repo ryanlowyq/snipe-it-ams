@@ -58,7 +58,7 @@
         </div>
 
         <div class="col-md-6">
-            @if (($snipeSettings->scope_locations_fmcs != '1') && ($snipeSettings->full_multiple_companies_support == '1'))
+            @if (($amsSettings->scope_locations_fmcs != '1') && ($amsSettings->full_multiple_companies_support == '1'))
                 <x-dashboard.companies-summary/>
             @else
                 <x-dashboard.locations-summary/>

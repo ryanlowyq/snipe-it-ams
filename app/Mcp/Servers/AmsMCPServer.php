@@ -139,10 +139,10 @@ use Laravel\Mcp\Server\Attributes\Instructions;
 use Laravel\Mcp\Server\Attributes\Name;
 use Laravel\Mcp\Server\Attributes\Version;
 
-#[Name('Snipe-IT MCP Server')]
+#[Name('AMS MCP Server')]
 #[Version('0.0.1')]
-#[Instructions('This server allows you to interact with the Snipe-IT asset management database. You can list, view, check out, and check in assets.')]
-class SnipeMCPServer extends Server
+#[Instructions('This server allows you to interact with the AMS asset management database. You can list, view, check out, and check in assets.')]
+class AmsMCPServer extends Server
 {
     protected array $tools = [
         // Assets

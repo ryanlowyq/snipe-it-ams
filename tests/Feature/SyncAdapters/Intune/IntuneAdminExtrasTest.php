@@ -14,7 +14,7 @@ use Tests\TestCase;
 
 /**
  * Issue #19745: Intune admins want to map arbitrary Graph fields
- * (both MACs, storage, TPM, encryption, etc.) to Snipe-IT custom
+ * (both MACs, storage, TPM, encryption, etc.) to AMS custom
  * fields. Coverage splits into three parts:
  *
  *   1. Preset extras: fields the adapter extracts by default from
@@ -158,7 +158,7 @@ class IntuneAdminExtrasTest extends TestCase
     {
         // Admin configures a Custom Extras row pointing at a Graph
         // field the adapter doesn't preset (processorArchitecture),
-        // mapped to a Snipe-IT custom field.
+        // mapped to a AMS custom field.
         $customField = CustomField::factory()->create(['element' => 'text', 'name' => 'CPU arch']);
         $adapter = $this->configuredAdapter();
         $instance = SyncAdapterInstance::where('slug', 'intune')->firstOrFail();

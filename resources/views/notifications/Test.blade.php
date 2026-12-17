@@ -5,7 +5,7 @@
 {{ trans('mail.test_mail_text') }}
 
 {{ trans('mail.best_regards') }}
-{{ $snipeSettings->site_name }}
+{{ $amsSettings->site_name }}
 @if ($setupCompleted)
 @endcomponent
 @endif

@@ -14,7 +14,7 @@ class SendExpirationAlertsTest extends TestCase
 {
     public function test_command_suppresses_alerts_when_alert_interval_is_null(): void
     {
-       
+
         $this->settings->set([
             'alerts_enabled' => 1,
             'alert_email' => 'ops@example.test',
@@ -27,7 +27,7 @@ class SendExpirationAlertsTest extends TestCase
 
         Mail::fake();
 
-        $this->artisan('snipeit:expiring-alerts')
+        $this->artisan('ams:expiring-alerts')
             ->expectsOutput('No alert interval configured in settings. No alerts will be sent.')
             ->assertExitCode(0);
 
@@ -47,7 +47,7 @@ class SendExpirationAlertsTest extends TestCase
 
         Mail::fake();
 
-        $this->artisan('snipeit:expiring-alerts')
+        $this->artisan('ams:expiring-alerts')
             ->expectsOutput('No alert interval configured in settings. No alerts will be sent.')
             ->assertExitCode(0);
 
@@ -76,7 +76,7 @@ class SendExpirationAlertsTest extends TestCase
 
         Log::spy();
 
-        $this->artisan('snipeit:expiring-alerts')->assertExitCode(0);
+        $this->artisan('ams:expiring-alerts')->assertExitCode(0);
 
         Log::shouldHaveReceived('warning')->atLeast()->once();
     }

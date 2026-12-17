@@ -17,7 +17,7 @@ use Laravel\Mcp\Server\Http\Controllers\OAuthRegisterController;
 use Throwable;
 
 /**
- * Snipe-IT's Dynamic Client Registration controller. Replaces the
+ * AMS's Dynamic Client Registration controller. Replaces the
  * laravel/mcp vendor controller so we can take the pending-approval
  * path instead of hard-rejecting off-allow-list redirect URIs:
  *
@@ -29,7 +29,7 @@ use Throwable;
  *     (com.grokability.snipeitmobile) ships in the trusted list by
  *     default so it works out of the box.
  *   - Admin-configured HTTPS redirect-domain prefixes are auto-
- *     approved. Snipe-IT shops that run their own hosted MCP client
+ *     approved. AMS shops that run their own hosted MCP client
  *     can pre-trust their callback host via Settings -> MCP.
  *   - Everything else lands in the pending queue (status=pending)
  *     and cannot complete the authorize/token exchange until a

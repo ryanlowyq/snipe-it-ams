@@ -4,7 +4,7 @@ namespace App\Mcp\Tools;
 
 use App\Enums\McpScope;
 use App\Events\CheckoutableCheckedIn;
-use App\Mcp\Traits\SnipeMcpTool;
+use App\Mcp\Traits\AmsMcpTool;
 use App\Models\AccessoryCheckout;
 use App\Models\Asset;
 use App\Models\Company;
@@ -35,7 +35,7 @@ use Throwable;
  * to make any changes.
  *
  * Final step is a soft-delete on the user (sets deleted_at), not a
- * flip of the `activated` column. In Snipe-IT `activated` only means
+ * flip of the `activated` column. In AMS `activated` only means
  * "can log in through the web UI" and many installs never set it on
  * real users (orgs that only use the system for asset tracking and
  * never have end-users log in), so clearing it is a no-op for those
@@ -53,7 +53,7 @@ use Throwable;
 #[IsDestructive]
 class OffboardUserTool extends Tool
 {
-    use SnipeMcpTool;
+    use AmsMcpTool;
 
     public function handle(Request $request): ResponseFactory
     {

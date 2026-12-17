@@ -412,7 +412,7 @@ return [
     'integration_settings' => 'Налаштування інтеграції',
     'integration_settings_help' => 'Налаштуйте параметри вебхука для цієї компанії.',
     'webhook_msg_note' => 'Повідомлення буде надіслано через webhook',
-    'webhook_test_msg' => 'О, клас! Здається, що ваша інтеграція з Snipe-IT працює!',
+    'webhook_test_msg' => 'О, клас! Здається, що ваша інтеграція з AMS працює!',
     'some_features_disabled' => 'РЕЖИМ ДЕМО: Деякі функції відключені.',
     'site_name' => 'Назва сайту',
     'state' => 'Статус',

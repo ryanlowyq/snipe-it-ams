@@ -35,7 +35,7 @@ class NinjaOnePushTest extends TestCase
 
     public function test_push_asset_tag_writes_to_configured_custom_field()
     {
-        $adapter = $this->configuredNinja(customFieldName: 'snipeAssetTag');
+        $adapter = $this->configuredNinja(customFieldName: 'amsAssetTag');
         $instance = SyncAdapterInstance::where('slug', 'ninjaone')->firstOrFail();
         SyncAdapterConfig::put($instance->id, 'direction.asset_tag', 'push');
 
@@ -62,7 +62,7 @@ class NinjaOnePushTest extends TestCase
         Http::assertSent(function ($request) {
             return $request->method() === 'PATCH'
                 && str_contains($request->url(), '/v2/device/42/custom-fields')
-                && ($request->data()['snipeAssetTag'] ?? null) === 'SNIPE-NIN-1234';
+                && ($request->data()['amsAssetTag'] ?? null) === 'SNIPE-NIN-1234';
         });
     }
 

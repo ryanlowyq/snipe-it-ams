@@ -12,7 +12,7 @@ use Laravel\Mcp\Server\Prompts\Argument;
 #[Name('capacity_check')]
 #[Title('Capacity Check')]
 #[Description('Check whether current Ready-to-Deploy inventory can cover a projected demand (e.g. equipping N new hires in a category)')]
-class CapacityCheckPrompt extends SnipePrompt
+class CapacityCheckPrompt extends AmsPrompt
 {
     public function handle(Request $request): Response
     {

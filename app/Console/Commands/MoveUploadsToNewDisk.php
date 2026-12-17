@@ -18,7 +18,7 @@ use function Laravel\Prompts\warning;
 
 class MoveUploadsToNewDisk extends Command
 {
-    protected $signature = 'snipeit:move-uploads
+    protected $signature = 'ams:move-uploads
         {--delete-local : Delete the local source files after a successful copy. Prompts if omitted.}
         {--overwrite : Overwrite destination files that already exist. Prompts if omitted.}';
 
@@ -60,6 +60,7 @@ class MoveUploadsToNewDisk extends Command
             glob('public/uploads/setting*.*') ?: [],
             file_exists('public/uploads/default.png') ? ['public/uploads/default.png'] : [],
             file_exists('public/uploads/snipe-logo.png') ? ['public/uploads/snipe-logo.png'] : [],
+            file_exists('public/uploads/ams-logo.png') ? ['public/uploads/ams-logo.png'] : [],
         );
 
         $this->copyPublic($publicSources);

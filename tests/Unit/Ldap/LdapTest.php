@@ -32,7 +32,7 @@ function mockSaslExternalAvailable(): void
  */
 function useTempStoragePath(): void
 {
-    $tempStoragePath = sys_get_temp_dir().'/snipeit-ldap-'.uniqid('', true);
+    $tempStoragePath = sys_get_temp_dir().'/ams-ldap-'.uniqid('', true);
 
     test()->originalStoragePath = storage_path();
     test()->tempStoragePath = $tempStoragePath;

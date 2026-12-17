@@ -48,7 +48,7 @@ return new class extends Migration
         // actually have, orders placed years ago may have been in a
         // different currency than the install's current setting.
         // Downstream display code can fall back to
-        // $snipeSettings->default_currency at render time (matching how
+        // $amsSettings->default_currency at render time (matching how
         // the pre-Orders info panels rendered purchase_cost anyway).
         //
         // Order iteration is purely cosmetic: a chronological report

@@ -36,7 +36,7 @@ class SamlController extends Controller
     }
 
     /**
-     * Return SAML SP metadata for Snipe-IT
+     * Return SAML SP metadata for AMS
      *
      * /saml/metadata
      *
@@ -56,7 +56,7 @@ class SamlController extends Controller
 
         return response()->streamDownload(function () use ($metadata) {
             echo $metadata;
-        }, 'snipe-it-metadata.xml', ['Content-Type' => 'text/xml']);
+        }, 'ams-metadata.xml', ['Content-Type' => 'text/xml']);
     }
 
     /**
@@ -127,7 +127,7 @@ class SamlController extends Controller
             // and other XML parsers whose PHP 8+ validation throws
             // ValueError / TypeError, neither of which extends
             // Exception.
-            Log::warning('Throwable caught in SAML login: ' . $e->getMessage());
+            Log::warning('Throwable caught in SAML login: '.$e->getMessage());
             $saml_exception = true;
         }
         $errors = $auth->getErrors();
@@ -167,7 +167,7 @@ class SamlController extends Controller
         //   - SAMLRequest (IdP-initiated SLO): the toolkit built a
         //     LogoutResponse, and returned `getSLOResponseUrl()` from
         //     the SP settings as the redirect target. By design that
-        //     URL points away from Snipe-IT to the configured IdP and must
+        //     URL points away from AMS to the configured IdP and must
         //     NOT pass through same-origin sanitization, otherwise
         //     the Response is dropped and the LoginController's SLO
         //     branch starts a brand-new LogoutRequest to the IdP

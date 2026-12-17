@@ -45,7 +45,7 @@ class UserSeeder extends Seeder
         $departmentIds = Department::pluck('id');
 
         // Named admins get multiple companies. They manage assets across several organisations.
-        foreach (['firstAdmin', 'snipeAdmin', 'testAdmin'] as $state) {
+        foreach (['firstAdmin', 'amsAdmin', 'testAdmin'] as $state) {
             $user = User::factory()->{$state}()->withoutCompany()->create([
                 'department_id' => $departmentIds->random(),
             ]);
@@ -152,7 +152,7 @@ class UserSeeder extends Seeder
         // Wipe every item file in the public uploads dir.
         $disk = Storage::disk('public');
         foreach ($disk->files(rtrim($dst, '/')) as $del_file) {
-            Log::debug('Deleting: ' . $del_file);
+            Log::debug('Deleting: '.$del_file);
             try {
                 $disk->delete($del_file);
             } catch (\Exception $e) {
@@ -162,7 +162,7 @@ class UserSeeder extends Seeder
 
         // Attached files on the private (default) disk.
         foreach (Storage::files('private_uploads/users') as $del_file) {
-            Log::debug('Deleting: ' . $del_file);
+            Log::debug('Deleting: '.$del_file);
             try {
                 Storage::delete($del_file);
             } catch (\Exception $e) {

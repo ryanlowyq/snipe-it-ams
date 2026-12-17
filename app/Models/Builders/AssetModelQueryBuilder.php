@@ -83,7 +83,7 @@ class AssetModelQueryBuilder extends Builder
      *
      * PostgreSQL note: this expression references SELECT-list aliases
      * inside a compound ORDER BY expression, which PostgreSQL rejects
-     * per SQL standard. Snipe-IT officially supports MySQL/MariaDB and
+     * per SQL standard. AMS officially supports MySQL/MariaDB and
      * tests on SQLite (both allow this). Moving to PostgreSQL would
      * require inlining the subqueries or wrapping the query in an
      * outer SELECT.

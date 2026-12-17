@@ -5,7 +5,7 @@ namespace App\Http\Requests;
 use App\Helpers\Helper;
 use App\Helpers\SvgHelper;
 use App\Http\Traits\ConvertsBase64ToFiles;
-use App\Models\SnipeModel;
+use App\Models\AmsModel;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Storage;
@@ -107,9 +107,9 @@ class ImageUploadRequest extends Request
     /**
      * Handle and store any images attached to request
      *
-     * @param  SnipeModel  $item  Item the image is associated with
+     * @param  AmsModel  $item  Item the image is associated with
      * @param  string  $path  location for uploaded images, defaults to uploads/plural of item type.
-     * @return SnipeModel Target asset is being checked out to.
+     * @return AmsModel Target asset is being checked out to.
      */
     public function handleImages($item, $w = 600, $form_fieldname = 'image', $path = null, $db_fieldname = 'image')
     {

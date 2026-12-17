@@ -20,7 +20,7 @@ use Watson\Validating\ValidatingTrait;
 /**
  * @mixin IdeHelperStatuslabel
  */
-class Statuslabel extends SnipeModel
+class Statuslabel extends AmsModel
 {
     use HasFactory;
     use Presentable;

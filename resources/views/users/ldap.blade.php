@@ -9,7 +9,7 @@
 @section('content')
 
 <x-container columns="1" class="col-md-8 col-md-offset-2">
-    @if ($snipeSettings->ldap_enabled == 0)
+    @if ($amsSettings->ldap_enabled == 0)
         {{ trans('admin/users/message.ldap_not_configured') }}
     @else
         @if ($ldapSyncRunning)
@@ -69,7 +69,7 @@
             data-show-refresh="false"
             id="customFieldsTable"
             data-advanced-search="false"
-            class="table table-striped snipe-table"
+            class="table table-striped ams-table"
             data-export-options='{
             "fileName": "ldap-sync-results-{{ date('Y-m-d') }}"
         }'>

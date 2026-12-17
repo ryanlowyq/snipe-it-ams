@@ -12,7 +12,7 @@ use Tests\TestCase;
 
 /**
  * Issue #19754: Apple returns MAC addresses without colons (which
- * Snipe-IT's `mac_address` custom-field validator rejects) and IMEIs
+ * AMS's `mac_address` custom-field validator rejects) and IMEIs
  * as a JSON array (dual-SIM iPhones carry two, older devices one).
  * The adapter normalizes both before yielding records.
  */

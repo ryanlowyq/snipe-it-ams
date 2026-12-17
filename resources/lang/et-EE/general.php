@@ -412,7 +412,7 @@ return [
     'integration_settings' => 'Integratsiooni seaded',
     'integration_settings_help' => 'Seadista selle ettevõtte veebikonksu seaded.',
     'webhook_msg_note' => 'Veebikonksu kaudu saadetakse teavitus',
-    'webhook_test_msg' => 'Juhhuu! Näib, et teie :app integratsioon Snipe-IT-ga töötab!',
+    'webhook_test_msg' => 'Juhhuu! Näib, et teie :app integratsioon AMS-ga töötab!',
     'some_features_disabled' => 'DEMOVERSIOON: Selles installatsioonis mõned funktsioonid ei tööta.',
     'site_name' => 'Saidi nimi',
     'state' => 'Maakond',

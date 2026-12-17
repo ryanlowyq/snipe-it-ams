@@ -21,7 +21,7 @@ use Illuminate\Console\Command;
  */
 class PrunePendingOauthClients extends Command
 {
-    protected $signature = 'snipeit:prune-pending-oauth-clients {--days=30 : Pending/rejected clients older than this many days are deleted}';
+    protected $signature = 'ams:prune-pending-oauth-clients {--days=30 : Pending/rejected clients older than this many days are deleted}';
 
     protected $description = 'Delete pending or rejected OAuth clients older than the given age.';
 

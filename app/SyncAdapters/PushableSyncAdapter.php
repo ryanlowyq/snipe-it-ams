@@ -9,9 +9,9 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Log;
 
 /**
- * Marker + contract for adapters that support pushing Snipe-IT-owned
- * field values back to the vendor (Snipe-IT asset_tag -> vendor
- * asset_tag, Snipe-IT notes -> vendor notes, etc.). Kept separate
+ * Marker + contract for adapters that support pushing AMS-owned
+ * field values back to the vendor (AMS asset_tag -> vendor
+ * asset_tag, AMS notes -> vendor notes, etc.). Kept separate
  * from SyncAdapter so pull-only vendors (osctrl, Zentral,
  * UniFi) don't have to stub anything.
  *
@@ -80,7 +80,6 @@ abstract class PushableSyncAdapter extends SyncAdapter
 
     // default implementations for 'push', can be overridden
 
-
     public function pushableFields(): array
     {
         return MappingTargets::FIELDS;
@@ -96,7 +95,7 @@ abstract class PushableSyncAdapter extends SyncAdapter
         SyncAdapterConfig::put(
             $this->instance->id,
             'push_dry_run',
-            $request->boolean($slug . '_push_dry_run') ? '1' : '0',
+            $request->boolean($slug.'_push_dry_run') ? '1' : '0',
         );
 
         // Push notes template. Blade-ish {placeholder} string that
@@ -106,7 +105,7 @@ abstract class PushableSyncAdapter extends SyncAdapter
         SyncAdapterConfig::put(
             $this->instance->id,
             'push_notes_template',
-            (string) $request->input($slug . '_push_notes_template', ''),
+            (string) $request->input($slug.'_push_notes_template', ''),
         );
 
         // Optional override for which vendor field the composed
@@ -118,7 +117,7 @@ abstract class PushableSyncAdapter extends SyncAdapter
         SyncAdapterConfig::put(
             $this->instance->id,
             'push_notes_target',
-            (string) $request->input($slug . '_push_notes_target', ''),
+            (string) $request->input($slug.'_push_notes_target', ''),
         );
     }
 
@@ -133,24 +132,24 @@ abstract class PushableSyncAdapter extends SyncAdapter
      */
     protected function persistFieldDirections(Request $request, string $slug, array $validFields): void
     {
-        $posted = (array) $request->input($slug . '_direction', []);
+        $posted = (array) $request->input($slug.'_direction', []);
 
         // Widgets' picker rows submit their unfinished pair under
         // <slug>_<map_key>_pending[key|value] so admins can save
         // without clicking + to commit the row first.
-        $pairedMapKeys = [$slug . '_mapping_pending'];
+        $pairedMapKeys = [$slug.'_mapping_pending'];
         foreach ($this->settingsSchema() as $field) {
             if (($field['type'] ?? '') === 'field_map') {
-                $pairedMapKeys[] = $slug . '_' . $field['key'] . '_pending';
+                $pairedMapKeys[] = $slug.'_'.$field['key'].'_pending';
             }
         }
-        $directionPending = (array) $request->input($slug . '_direction_pending', []);
+        $directionPending = (array) $request->input($slug.'_direction_pending', []);
         $pendingDir = is_string($directionPending['value'] ?? null) ? trim($directionPending['value']) : '';
         foreach ($pairedMapKeys as $pendingField) {
             $pairedPending = (array) $request->input($pendingField, []);
             $pendingKey = is_string($pairedPending['key'] ?? null) ? trim($pairedPending['key']) : '';
             $pendingValue = is_string($pairedPending['value'] ?? null) ? trim($pairedPending['value']) : '';
-            if ($pendingKey !== '' && $pendingValue !== '' && $pendingDir !== '' && !array_key_exists($pendingKey, $posted)) {
+            if ($pendingKey !== '' && $pendingValue !== '' && $pendingDir !== '' && ! array_key_exists($pendingKey, $posted)) {
                 $posted[$pendingKey] = $pendingDir;
             }
         }
@@ -163,20 +162,20 @@ abstract class PushableSyncAdapter extends SyncAdapter
         $pushable = $this->pushableFields();
 
         foreach ($posted as $field => $direction) {
-            if (!in_array($field, $validFields, true)) {
+            if (! in_array($field, $validFields, true)) {
                 continue;
             }
-            if (!in_array($direction, ['pull', 'push', 'skip', 'both'], true)) {
+            if (! in_array($direction, ['pull', 'push', 'skip', 'both'], true)) {
                 continue;
             }
             if (
                 in_array($field, MappingTargets::FIELDS, true)
-                && !in_array($field, $pushable, true)
+                && ! in_array($field, $pushable, true)
                 && in_array($direction, ['push', 'both'], true)
             ) {
                 $direction = 'pull';
             }
-            SyncAdapterConfig::put($this->instance->id, 'direction.' . $field, (string) $direction);
+            SyncAdapterConfig::put($this->instance->id, 'direction.'.$field, (string) $direction);
         }
 
         // Same forget-on-omit rule as persistFieldMappings for extras:
@@ -184,12 +183,11 @@ abstract class PushableSyncAdapter extends SyncAdapter
         // POST, and their direction needs clearing so it doesn't
         // linger on the next sync if the extra gets re-added.
         foreach (array_keys($this->extraFields()) as $extraKey) {
-            if (!array_key_exists($extraKey, $posted)) {
-                SyncAdapterConfig::forget($this->instance->id, 'direction.' . $extraKey);
+            if (! array_key_exists($extraKey, $posted)) {
+                SyncAdapterConfig::forget($this->instance->id, 'direction.'.$extraKey);
             }
         }
     }
-
 
     /**
      * Dry-run mode for push: when true, PushableSyncAdapter::push()
@@ -210,7 +208,7 @@ abstract class PushableSyncAdapter extends SyncAdapter
     /**
      * Per-request override for the dry-run flags. Set by callers that
      * want to force a dry run without flipping the persisted config
-     * (CLI --dry-run flag on snipeit:push-inventory, UI toggle inside
+     * (CLI --dry-run flag on ams:push-inventory, UI toggle inside
      * a single click, etc.).
      * Null means "fall back to the persisted config value". Lives on
      * the adapter instance so it's scoped to one adapter object for
@@ -229,7 +227,7 @@ abstract class PushableSyncAdapter extends SyncAdapter
      * Valid placeholder keys for the composed-notes push template.
      * Admins wrap these tokens in {curly-braces} inside their
      * push_notes_template to build a single-field notes blob from
-     * many Snipe-IT fields. `{custom.Field Name}` accesses any
+     * many AMS fields. `{custom.Field Name}` accesses any
      * CustomField by its exact display name (case-sensitive).
      * Unknown placeholders and null values render as empty so a
      * template referencing missing fields degrades gracefully.
@@ -297,12 +295,11 @@ abstract class PushableSyncAdapter extends SyncAdapter
         return $out;
     }
 
-
     /**
      * Resolve one of the standard source-field names (hostname,
      * asset_tag, serial, model, notes, etc.) to the matching value
      * on the asset. Push implementations call this when building
-     * their outgoing payload so every adapter reads Snipe-IT values
+     * their outgoing payload so every adapter reads AMS values
      * the same way. Returns null for unknown source-field names,
      * for extras (vendor-specific keys the base class can't map),
      * or when the asset has no value for that field.
@@ -334,7 +331,7 @@ abstract class PushableSyncAdapter extends SyncAdapter
         // custom:X, etc.) consult the per-field mapping target so the
         // middleman push scenario (pull from vendor A, push to vendor
         // B) can actually surface the stored value. The mapping is
-        // the admin's choice of "where in Snipe-IT does this field
+        // the admin's choice of "where in AMS does this field
         // live" - we read from that slot.
         $target = $this->mappingFor($field);
         if ($target === '' || $target === 'skip') {
@@ -446,7 +443,7 @@ abstract class PushableSyncAdapter extends SyncAdapter
      */
     protected function buildPushPayload(Asset $asset): array
     {
-        throw new \LogicException(static::class . ' calls pushViaSinglePayload() but does not override buildPushPayload().');
+        throw new \LogicException(static::class.' calls pushViaSinglePayload() but does not override buildPushPayload().');
     }
 
     /**
@@ -460,7 +457,7 @@ abstract class PushableSyncAdapter extends SyncAdapter
      */
     protected function dispatchPush(\App\Models\AssetExternalSource $externalSource, array $payload): void
     {
-        throw new \LogicException(static::class . ' calls pushViaSinglePayload() but does not override dispatchPush().');
+        throw new \LogicException(static::class.' calls pushViaSinglePayload() but does not override dispatchPush().');
     }
 
     /**
@@ -488,7 +485,7 @@ abstract class PushableSyncAdapter extends SyncAdapter
         $pushFields = $this->pushDirectedFields();
         $notesConfigured = $this->hasComposedNotesConfigured();
 
-        if ($pushFields === [] && !$notesConfigured) {
+        if ($pushFields === [] && ! $notesConfigured) {
             // Nothing directed push and no composed-notes template.
             // Logged at info because this is a config-shape issue
             // the admin should see in the per-run log + file log
@@ -751,5 +748,4 @@ abstract class PushableSyncAdapter extends SyncAdapter
     {
         return $this->canPush();
     }
-
 }

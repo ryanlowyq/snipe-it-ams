@@ -22,17 +22,17 @@ use Illuminate\Support\Facades\Log;
  * That means hostname, OS version, last-seen, and MAC address are
  * null in every record: those become populated later once the device
  * enrolls in an MDM (Jamf, Kandji, Mosyle, Intune, etc). The point of
- * the ABM adapter is to pre-populate Snipe-IT with the authoritative
+ * the ABM adapter is to pre-populate AMS with the authoritative
  * "we own this serial" list before an MDM enrolls it, or to pick up
  * devices the MDM never sees (spares, decommissioned, in-transit).
  *
  * Groups: ABM has Organizations/Sites concepts, but the device record
  * doesn't expose an org-scoped foreign key today. Group scoping is
- * off. If admins want per-Snipe-IT-company routing, they run one
+ * off. If admins want per-AMS-company routing, they run one
  * adapter instance per company for now.
  *
  * Push: not implemented. Apple's write endpoints (device metadata,
- * MDM server assignment) are outside Snipe-IT's authoritative scope.
+ * MDM server assignment) are outside AMS's authoritative scope.
  */
 class AppleBusinessManagerAdapter extends SyncAdapter
 {
@@ -57,7 +57,7 @@ class AppleBusinessManagerAdapter extends SyncAdapter
      * Per-category-selector config keys -> friendly display name.
      * Distinct from PRODUCT_FAMILIES because Mac's productFamily
      * collapses laptops and desktops into one bucket, but admins
-     * usually want to route them to different Snipe-IT categories
+     * usually want to route them to different AMS categories
      * ("Laptops" vs "Desktops"), so the "Mac" family gets split
      * into two selectors driven by deviceModel prefix.
      * categoryConfigKeyForFamily() encodes the mapping in the other
@@ -148,7 +148,7 @@ class AppleBusinessManagerAdapter extends SyncAdapter
         // fixed enum, so admins can route iPads to "Tablets", Watches
         // to "Wearables", etc. Mac is split into laptop + desktop
         // because Apple lumps them together and admins usually want
-        // them in separate Snipe-IT categories. Empty selection falls
+        // them in separate AMS categories. Empty selection falls
         // back to default_category_id. Label + help share one
         // :family-templated translation each so localizers translate
         // the strings once rather than seven times.
@@ -247,7 +247,7 @@ class AppleBusinessManagerAdapter extends SyncAdapter
             // Desktop Macs with two Ethernet NICs (Mac Pro, iMac Pro)
             // return ethernetMacAddress as a two-element array. Split
             // positionally so admins can map each physical port to its
-            // own Snipe-IT custom field. #19877.
+            // own AMS custom field. #19877.
             'abm_ethernet_mac_1' => ['label_key' => 'admin/settings/sync_adapters.abm_extra_ethernet_mac_1'],
             'abm_ethernet_mac_2' => ['label_key' => 'admin/settings/sync_adapters.abm_extra_ethernet_mac_2'],
             // Apple returns IMEIs as an array (dual-SIM iPhones carry
@@ -972,7 +972,7 @@ class AppleBusinessManagerAdapter extends SyncAdapter
     }
 
     /**
-     * Insert the colons Snipe-IT's MAC custom-field validator
+     * Insert the colons AMS's MAC custom-field validator
      * requires. Apple's APIs return bare 12-hex-char strings
      * (`0123456789AB`) and occasionally the 16-char EUI-64 shape for
      * Bluetooth. Both get normalized to colon-separated uppercase
@@ -1063,7 +1063,7 @@ class AppleBusinessManagerAdapter extends SyncAdapter
     /**
      * Pick the most relevant AppleCare coverage plan for a device.
      * A device can carry multiple overlapping plans (renewals,
-     * add-ons, prior canceled ones). Ranking mirrors axm2snipe's
+     * add-ons, prior canceled ones). Ranking mirrors axm2ams's
      * approach so an org migrating from that tool sees the same
      * coverage on each asset:
      *   1. ACTIVE status beats INACTIVE
@@ -1182,7 +1182,7 @@ class AppleBusinessManagerAdapter extends SyncAdapter
             // normalized primaryMac field. Ethernet and Bluetooth
             // stay in extras for admins who want to route them to
             // custom fields. normalizeMacAddress() inserts the colons
-            // Snipe-IT's MAC custom-field validator requires.
+            // AMS's MAC custom-field validator requires.
             primaryMac: self::normalizeMacAddress(Arr::get($attrs, 'wifiMacAddress')),
             primaryIp: null,
             os: null,

@@ -19,7 +19,7 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 /**
  * @mixin IdeHelperLicenseSeat
  */
-class LicenseSeat extends SnipeModel implements Checkoutable, CompanyableChild
+class LicenseSeat extends AmsModel implements Checkoutable, CompanyableChild
 {
     public static function allowedCheckoutTargetTypes(): array
     {

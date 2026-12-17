@@ -18,7 +18,7 @@ class DedupeAssetsTest extends TestCase
         // Raw write: validation does not allow a second asset with the same tag
         DB::table('assets')->where('id', $duplicate->id)->update(['asset_tag' => $original->asset_tag]);
 
-        $this->artisan('snipeit:dedupe-assets')->assertExitCode(0);
+        $this->artisan('ams:dedupe-assets')->assertExitCode(0);
 
         $this->assertNotSoftDeleted($original);
         $this->assertSoftDeleted($duplicate);

@@ -412,7 +412,7 @@ return [
     'integration_settings' => 'Integration Settings',
     'integration_settings_help' => 'Configure webhook settings for this company.',
     'webhook_msg_note' => 'შეტყობინება გაიგზავნება ვებჰუკის საშუალებით',
-    'webhook_test_msg' => 'ჰეი! ჩანს, რომ თქვენი :app ინტეგრაცია Snipe-IT-თან მუშაობს!',
+    'webhook_test_msg' => 'ჰეი! ჩანს, რომ თქვენი :app ინტეგრაცია AMS-თან მუშაობს!',
     'some_features_disabled' => 'დემო რეჟიმი: ზოგიერთი ფუნქცია გათიშულია.',
     'site_name' => 'საიტის სახელი',
     'state' => 'მდგომარეობა',

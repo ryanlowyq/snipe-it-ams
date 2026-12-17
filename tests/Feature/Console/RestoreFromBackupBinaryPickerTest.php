@@ -12,7 +12,7 @@ class RestoreFromBackupBinaryPickerTest extends TestCase
     protected function setUp(): void
     {
         parent::setUp();
-        $this->tmpDir = sys_get_temp_dir().'/snipeit-restore-picker-'.uniqid();
+        $this->tmpDir = sys_get_temp_dir().'/ams-restore-picker-'.uniqid();
         mkdir($this->tmpDir, 0755, true);
     }
 

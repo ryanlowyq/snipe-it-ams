@@ -3,7 +3,7 @@
 return [
     'does_not_exist' => 'Ettevõtet pole olemas.',
     'deleted' => 'Kustutatud ettevõte',
-    'assoc_users' => 'See ettevõte on praegu seotud vähemalt ühe muu kirjega (asukoht, kasutaja, litsents, vahend jne) Snipe-IT-s ning seda ei saa kustutada. Uuenda mudeleid nii, et need ei viitaks enam sellele ettevõttele, ja proovi uuesti. ',
+    'assoc_users' => 'See ettevõte on praegu seotud vähemalt ühe muu kirjega (asukoht, kasutaja, litsents, vahend jne) AMS-s ning seda ei saa kustutada. Uuenda mudeleid nii, et need ei viitaks enam sellele ettevõttele, ja proovi uuesti. ',
     'create' => [
         'error' => 'Ettevõtet ei loodud, proovi uuesti.',
         'success' => 'Ettevõtte loomine õnnestus.',

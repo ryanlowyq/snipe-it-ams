@@ -18,7 +18,7 @@ use Tests\TestCase;
  * hard-delete wipes them.
  *
  * Two hooks cover the two entry points:
- *   - snipeit:purge iterates raw query-builder DELETEs (bypasses
+ *   - ams:purge iterates raw query-builder DELETEs (bypasses
  *     Eloquent events), so Purge::$childTables has its own explicit
  *     cascade entry.
  *   - Direct forceDelete() bypasses the purge command; the trait's
@@ -113,7 +113,7 @@ class PurgePendingRequestsTest extends TestCase
         $this->assertDatabaseHas('checkout_requests', ['id' => $req->id]);
     }
 
-    public function test_snipeit_purge_cascades_pending_requests_for_every_requestable_type(): void
+    public function test_ams_purge_cascades_pending_requests_for_every_requestable_type(): void
     {
         // Purge walks raw query-builder DELETEs (no model events), so
         // this pins the explicit Purge::$childTables entry for every
@@ -168,7 +168,7 @@ class PurgePendingRequestsTest extends TestCase
             'requestable_type' => License::class,
         ]);
 
-        $this->artisan('snipeit:purge', ['--force' => 'true'])->assertExitCode(0);
+        $this->artisan('ams:purge', ['--force' => 'true'])->assertExitCode(0);
 
         $this->assertDatabaseMissing('checkout_requests', ['id' => $trashedAssetRequest->id]);
         $this->assertDatabaseMissing('checkout_requests', ['id' => $trashedAccessoryRequest->id]);

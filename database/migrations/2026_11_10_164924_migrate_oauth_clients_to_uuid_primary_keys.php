@@ -27,8 +27,8 @@ use Illuminate\Support\Str;
  * alias that rejects UUID strings, so the SQLite path does a
  * drop-and-recreate on the four tables. That is safe because SQLite
  * is only used by the test suite (fresh DB per run) and not for
- * production Snipe-IT installs. Postgres isn't officially supported
- * by Passport's Snipe-IT fork but is covered by a drop-and-recreate
+ * production AMS installs. Postgres isn't officially supported
+ * by Passport's AMS fork but is covered by a drop-and-recreate
  * path for symmetry with SQLite.
  *
  * Idempotency: MySQL DDL is not transactional, so a prior partial run
@@ -42,7 +42,7 @@ use Illuminate\Support\Str;
  * the rename.
  *
  * Table prefixes: raw ALTER statements are routed through
- * DB::getTablePrefix() so sites running Snipe-IT with DB_PREFIX set
+ * DB::getTablePrefix() so sites running AMS with DB_PREFIX set
  * target the correct physical table name.
  */
 return new class extends Migration
@@ -76,7 +76,7 @@ return new class extends Migration
         // from an interrupted run, and runs the legacy-secret hasher.
         // Not actually sure how/why this would happen, but we were seeing
         // failures in some installs.
-        if (!$this->oauthClientsIdIsStillInteger($prefix . 'oauth_clients')) {
+        if (! $this->oauthClientsIdIsStillInteger($prefix.'oauth_clients')) {
             $this->dropStrayUuidShadowColumns();
             $this->hashLegacyClientSecrets();
 
@@ -175,9 +175,9 @@ return new class extends Migration
     {
         $row = DB::selectOne(
             'SELECT DATA_TYPE FROM INFORMATION_SCHEMA.COLUMNS'
-            . ' WHERE TABLE_SCHEMA = DATABASE()'
-            . ' AND TABLE_NAME = ?'
-            . ' AND COLUMN_NAME = ?',
+            .' WHERE TABLE_SCHEMA = DATABASE()'
+            .' AND TABLE_NAME = ?'
+            .' AND COLUMN_NAME = ?',
             [$tableName, 'id']
         );
 
@@ -222,7 +222,7 @@ return new class extends Migration
      * re-runs are no-ops on installs that have been through it.
      *
      * Public (PKCE) clients historically stored '' as the secret
-     * sentinel (the Snipe-IT mobile app client is the canonical case).
+     * sentinel (the AMS mobile app client is the canonical case).
      * passport:hash bcrypt-encodes that empty string, and Client::
      * confidential() then reads the non-empty hash as "confidential",
      * so the token-exchange rejects the mobile with invalid_client.
@@ -235,7 +235,7 @@ return new class extends Migration
         $hasher = app('hash');
         foreach (DB::table('oauth_clients')->whereNotNull('secret')->cursor() as $client) {
             $secret = $client->secret;
-            if (!$hasher->isHashed($secret) || $hasher->needsRehash($secret)) {
+            if (! $hasher->isHashed($secret) || $hasher->needsRehash($secret)) {
                 $secret = $hasher->make($secret);
                 DB::table('oauth_clients')->where('id', $client->id)->update(['secret' => $secret]);
             }
@@ -256,7 +256,7 @@ return new class extends Migration
      *
      * Safe because SQLite is only used by the test suite, which
      * seeds a fresh DB per run. Postgres isn't officially supported
-     * for Snipe-IT production installs.
+     * for AMS production installs.
      */
     private function upSqliteOrPostgres(): void
     {

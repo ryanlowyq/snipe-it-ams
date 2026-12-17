@@ -53,7 +53,7 @@ class ComponentCheckinController extends Controller
                 : null;
 
             return view('components/checkin', compact('component_assets', 'component', 'asset'))
-                ->with('snipe_component', $component)
+                ->with('ams_component', $component)
                 ->with('checkoutDate', $component_assets->created_at)
                 ->with('checkoutBy', $checkoutBy);
         }

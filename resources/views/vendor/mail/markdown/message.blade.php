@@ -2,23 +2,23 @@
 {{-- Header --}}
 @slot('header')
 @component('mail::header', ['url' => config('app.url')])
-@if (($snipeSettings->show_images_in_email=='1' ) && ($snipeSettings::setupCompleted()))
+@if (($amsSettings->show_images_in_email=='1' ) && ($amsSettings::setupCompleted()))
 
-@if ($snipeSettings->brand == '3')
-@if ($snipeSettings->logo!='')
-<img class="navbar-brand-img logo" src="{{ Storage::disk('public')->url($snipeSettings->logo) }}" alt="">
+@if ($amsSettings->brand == '3')
+@if ($amsSettings->logo!='')
+<img class="navbar-brand-img logo" src="{{ Storage::disk('public')->url($amsSettings->logo) }}" alt="">
 @endif
-{{ $snipeSettings->site_name }}
+{{ $amsSettings->site_name }}
 
-@elseif ($snipeSettings->brand == '2')
-@if ($snipeSettings->logo!='')
-<img class="navbar-brand-img logo" src="{{ Storage::disk('public')->url($snipeSettings->logo) }}" alt="">
+@elseif ($amsSettings->brand == '2')
+@if ($amsSettings->logo!='')
+<img class="navbar-brand-img logo" src="{{ Storage::disk('public')->url($amsSettings->logo) }}" alt="">
 @endif
 @else
-{{ $snipeSettings->site_name }}
+{{ $amsSettings->site_name }}
 @endif
 @else
-Snipe-IT
+{{ $amsSettings->site_name ?? config('app.name') }}
 @endif
 @endcomponent
 @endslot
@@ -38,14 +38,14 @@ Snipe-IT
 {{-- Footer --}}
 @slot('footer')
 @component('mail::footer')
-@if($snipeSettings::setupCompleted())
-© {{ date('Y') }} {{ $snipeSettings->site_name }}. {{ trans('mail.rights_reserved') }}
+@if($amsSettings::setupCompleted())
+© {{ date('Y') }} {{ $amsSettings->site_name }}. {{ trans('mail.rights_reserved') }}
 @else
-© {{ date('Y') }} Snipe-IT. {{ trans('mail.rights_reserved') }}
+© {{ date('Y') }} {{ config('app.name') }}. {{ trans('mail.rights_reserved') }}
 @endif
 
-@if ($snipeSettings->privacy_policy_link!='')
-<a href="{{ $snipeSettings->privacy_policy_link }}">{{ trans('admin/settings/general.privacy_policy') }}</a>
+@if ($amsSettings->privacy_policy_link!='')
+<a href="{{ $amsSettings->privacy_policy_link }}">{{ trans('admin/settings/general.privacy_policy') }}</a>
 @endif
 
 @endcomponent

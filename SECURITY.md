@@ -1,4 +1,10 @@
-# Security Policy
+# AMS security reports
+
+Report issues specific to your AMS installation privately to its administrator. For changes introduced by this fork, contact the fork maintainer privately. Avoid posting sensitive details in public issues.
+
+The following policy applies to the original Snipe-IT project. Use its reporting channels for issues that also affect upstream.
+
+# Upstream Snipe-IT security policy
 
 We take security issues very seriously, and will always attempt to address any vulnerabilities as quickly as possible.
 

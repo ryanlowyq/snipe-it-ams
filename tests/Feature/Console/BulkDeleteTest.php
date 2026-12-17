@@ -58,7 +58,7 @@ class BulkDeleteTest extends TestCase
         $typesLabel = 'What item types would you like to check in and delete?';
         $deleteLabel = 'How should items be deleted?';
 
-        $cmd = $this->artisan('snipeit:checkin-delete-items')
+        $cmd = $this->artisan('ams:checkin-delete-items')
             // Step 1: dry run confirm
             ->expectsConfirmation('Is this a dry run?', $dryRun ? 'yes' : 'no')
             // Step 2: search() — ask() for the search term, then choice() to pick from results
@@ -526,7 +526,6 @@ class BulkDeleteTest extends TestCase
         $this->assertDatabaseHas('users', ['id' => $admin->id, 'deleted_at' => null]);
     }
 
-    
     public function test_user_avatar_delete_cannot_escape_avatars_prefix(): void
     {
         Storage::fake('public');

@@ -12,7 +12,7 @@ use Laravel\Mcp\Server\Prompts\Argument;
 #[Name('location_shutdown')]
 #[Title('Location Shutdown')]
 #[Description('Plan the shutdown of a physical location by inventorying every asset and user tied to it and proposing disposition for each')]
-class LocationShutdownPrompt extends SnipePrompt
+class LocationShutdownPrompt extends AmsPrompt
 {
     public function handle(Request $request): Response
     {

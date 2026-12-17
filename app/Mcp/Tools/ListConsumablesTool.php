@@ -4,8 +4,8 @@ namespace App\Mcp\Tools;
 
 use App\Enums\McpScope;
 use App\Http\Requests\ConsumableIndexRequest;
+use App\Mcp\Traits\AmsMcpTool;
 use App\Mcp\Traits\ResolvesForeignKeyByName;
-use App\Mcp\Traits\SnipeMcpTool;
 use App\Models\Category;
 use App\Models\Company;
 use App\Models\Consumable;
@@ -25,12 +25,12 @@ use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
 #[Name('list_consumables')]
 #[Title('List Consumables')]
-#[Description('Search and list Snipe-IT consumables with optional filtering by keyword, company, category, manufacturer, location, and pagination')]
+#[Description('Search and list AMS consumables with optional filtering by keyword, company, category, manufacturer, location, and pagination')]
 #[IsReadOnly]
 class ListConsumablesTool extends Tool
 {
+    use AmsMcpTool;
     use ResolvesForeignKeyByName;
-    use SnipeMcpTool;
 
     /**
      * @var list<array{0: string, 1: string, 2: class-string<\Illuminate\Database\Eloquent\Model>}>
@@ -120,7 +120,7 @@ class ListConsumablesTool extends Tool
         if ($request->boolean('low_stock_only')) {
             // Current remaining = qty minus checkouts (consumables_users rows
             // where consumed_at is null). Items where remaining <= min_amt
-            // are "low stock" per Snipe-IT's reporting conventions. Done as
+            // are "low stock" per AMS's reporting conventions. Done as
             // a subquery so the SQL side filters the set before pagination.
             //
             // Archived rows are force-excluded from low-stock results

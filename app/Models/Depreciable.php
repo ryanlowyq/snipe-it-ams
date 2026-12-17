@@ -7,7 +7,7 @@ use Carbon\Carbon;
 /**
  * @mixin IdeHelperDepreciable
  */
-class Depreciable extends SnipeModel
+class Depreciable extends AmsModel
 {
     /**
      * Depreciation Relation, and associated helper methods

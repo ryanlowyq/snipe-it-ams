@@ -13,7 +13,7 @@ use Tests\TestCase;
  * construct malformed filter keys against the attribute, which then
  * blew up server-side (see the malformed-key 400 fix in the same PR).
  *
- * SnipeSCIMConfig's `emails` doRead now wraps the object in an outer
+ * AmsSCIMConfig's `emails` doRead now wraps the object in an outer
  * array so `emails` always serializes as `[{...}]`.
  */
 class UserEmailsShapeTest extends TestCase

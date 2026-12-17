@@ -18,7 +18,7 @@ class SendInventoryAlerts extends Command
      *
      * @var string
      */
-    protected $signature = 'snipeit:inventory-alerts';
+    protected $signature = 'ams:inventory-alerts';
 
     /**
      * The console command description.

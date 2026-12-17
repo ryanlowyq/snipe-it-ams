@@ -8,7 +8,7 @@ use Illuminate\Support\Facades\Cache;
  * Shared cache-backed mutex for long-running operations that must not
  * overlap: backup, restore, LDAP sync, import, sync-adapter pulls.
  *
- * These operations have no job queue in Snipe-IT today, they
+ * These operations have no job queue in AMS today, they
  * run synchronously inside the request/response cycle (or the Artisan
  * command). The mutex refuses the second trigger before the operation
  * body runs.

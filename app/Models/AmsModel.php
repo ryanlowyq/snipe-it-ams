@@ -12,9 +12,9 @@ use Illuminate\Database\Eloquent\Relations\Relation;
 use Illuminate\Support\Facades\Storage;
 
 /**
- * @mixin IdeHelperSnipeModel
+ * @mixin IdeHelperAmsModel
  */
-class SnipeModel extends Model
+class AmsModel extends Model
 {
     use HasCachedNameMap;
 

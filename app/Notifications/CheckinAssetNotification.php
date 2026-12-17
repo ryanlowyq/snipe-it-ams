@@ -30,16 +30,14 @@ class CheckinAssetNotification extends Notification implements ShouldQueue
 
     /**
      * Create a new notification instance.
-     *
      */
     public function __construct(
         public Asset $item,
         public $target,
         public User $admin,
-        public                 $note,
+        public $note,
         public Company|Setting $webhookSource,
-    )
-    {
+    ) {
         if ($this->item->expected_checkin) {
             $this->expected_checkin = Helper::getFormattedDateObject($this->item->expected_checkin, 'date',
                 false);
@@ -77,7 +75,7 @@ class CheckinAssetNotification extends Notification implements ShouldQueue
         $admin = $this->admin;
         $item = $this->item;
         $note = $this->note;
-        $botname = ($this->webhookSource->webhook_botname != '') ? $this->webhookSource->webhook_botname : 'Snipe-Bot';
+        $botname = ($this->webhookSource->webhook_botname != '') ? $this->webhookSource->webhook_botname : 'AMS-Bot';
         $channel = ($this->webhookSource->webhook_channel) ? $this->webhookSource->webhook_channel : '';
 
         $fields = [
@@ -111,7 +109,7 @@ class CheckinAssetNotification extends Notification implements ShouldQueue
         $item = $this->item;
         $note = $this->note;
 
-        if (!Str::contains($this->webhookSource->webhook_endpoint, 'workflows')) {
+        if (! Str::contains($this->webhookSource->webhook_endpoint, 'workflows')) {
             return MicrosoftTeamsMessage::create()
                 ->to($this->webhookSource->webhook_endpoint)
                 ->type('success')

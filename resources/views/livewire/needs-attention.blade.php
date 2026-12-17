@@ -27,7 +27,7 @@
             @can('checkin', \App\Models\Asset::class)
                 <li class="list-group-item">
                     {{-- #overdue hash preselects the "overdue" tab via
-                         snipeit.js's deep-link handler, so the landing
+                         ams.js's deep-link handler, so the landing
                          view matches the count semantics. Default tab
                          is "due" (upcoming), not overdue. --}}
                     <a href="{{ route('assets.checkins.due').'#overdue' }}">

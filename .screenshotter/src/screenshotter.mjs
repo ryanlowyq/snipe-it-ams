@@ -85,7 +85,7 @@ const SUBMIT_FORMS = process.env.SUBMIT_FORMS !== 'false';
 const TABS = process.env.TABS === 'true';
 // Color scheme: "light" (default), "dark", or "no-preference". Passed
 // through to Playwright's emulateMedia which sets prefers-color-scheme.
-// Snipe-IT honors the OS preference for dark mode when the user's
+// AMS honors the OS preference for dark mode when the user's
 // account preference is set to "system".
 const COLOR_SCHEME = process.env.COLOR_SCHEME ?? 'light';
 
@@ -151,7 +151,7 @@ const context = await browser.newContext({
     viewport: VIEWPORT,
     // Herd's local .test domains use self-signed certs.
     ignoreHTTPSErrors: true,
-    // Set prefers-color-scheme so apps that honor it (Snipe-IT, when
+    // Set prefers-color-scheme so apps that honor it (AMS, when
     // the user's theme preference is "system") render in the requested
     // scheme without needing to click any in-app toggle.
     colorScheme: COLOR_SCHEME,
@@ -160,7 +160,7 @@ const context = await browser.newContext({
 // Block debugbar / telescope / clockwork asset requests at the network
 // level. If their JS never loads, their overlays can never render, and
 // we don't have to fight CSS specificity to hide them (which was the
-// approach in an earlier version and broke on Snipe-IT error pages
+// approach in an earlier version and broke on AMS error pages
 // where debugbar rendered visible JSON collector panels that our
 // CSS selectors couldn't reach). Belt-and-suspenders: we also inject
 // the hiding CSS via addInitScript below for any dev-tool asset paths
@@ -219,7 +219,7 @@ async function shot(name, opts = {}) {
     // explicit waitForTable() calls. Post-submit redirects and other
     // "arrived here without knowing there's a table" flows would
     // otherwise render at the user's persisted per-page preference
-    // (often 20 or 25). Safe no-op on pages without a snipe-table.
+    // (often 20 or 25). Safe no-op on pages without a ams-table.
     await capPagination();
     // Capture the current URL path for the frame address bar (relative
     // path only, so the frame doesn't leak / dumb-look the local .test
@@ -376,7 +376,7 @@ function pngSize(buf) {
 async function capPagination() {
     const shrank = await page.evaluate((pageSize) => {
         if (!window.jQuery || !window.jQuery.fn.bootstrapTable) return false;
-        const $tables = window.jQuery('table.snipe-table');
+        const $tables = window.jQuery('table.ams-table');
         if (!$tables.length) return false;
         $tables.bootstrapTable('refreshOptions', {pageSize});
         return true;
@@ -404,7 +404,7 @@ async function waitForTable() {
  * that change on reseed.
  */
 async function getFirstEntityId(segment) {
-    const href = await page.locator(`table.snipe-table tbody a[href*="/${segment}/"]`).filter({
+    const href = await page.locator(`table.ams-table tbody a[href*="/${segment}/"]`).filter({
         hasNot: page.locator('[href*="/edit"], [href*="/checkout"], [href*="/checkin"], [href*="/clone"], [href*="/delete"], [href*="/restore"]'),
     }).first().getAttribute('href').catch(() => null);
     if (!href) return null;
@@ -533,7 +533,7 @@ async function walkTabs(basename) {
 async function submitEditForm(outName) {
     if (!SUBMIT_FORMS) return;
     // Force redirect_option=index so the post-submit destination is
-    // always the section's index page. Without this, Snipe-IT's
+    // always the section's index page. Without this, AMS's
     // Helper::getRedirectOption reads redirect_option=back (the form
     // default) and uses session's url.intended, which for pages whose
     // view template embeds a `<img src=".../qr_code">` gets set to the
@@ -551,7 +551,7 @@ async function submitEditForm(outName) {
     //     naively clicked.
     //   - Exclude the hidden logout form's submit that also lives in the
     //     header.
-    //   - Prefer `.last()`: on Snipe-IT edit forms the Save button is
+    //   - Prefer `.last()`: on AMS edit forms the Save button is
     //     rendered at the bottom of the form, after any inline widget
     //     submit buttons the form might contain.
     // Refactored forms wrap up with `<x-box.footer />` which always
@@ -562,7 +562,7 @@ async function submitEditForm(outName) {
     if (!(await submit.count().catch(() => 0))) {
         // Legacy forms that haven't been refactored to <x-box.footer />
         // fall back to a visible, non-topbar submit button. `.last()`
-        // because Snipe-IT edit forms put Save at the bottom of the
+        // because AMS edit forms put Save at the bottom of the
         // form, after any inline widget submits.
         submit = page
             .locator('form button[type="submit"]:visible, form input[type="submit"]:visible')

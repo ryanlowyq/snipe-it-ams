@@ -412,7 +412,7 @@ return [
     'integration_settings' => 'Integration Settings',
     'integration_settings_help' => 'Configure webhook settings for this company.',
     'webhook_msg_note' => 'Az értesítések webhookokon keresztül lesznek elküldve',
-    'webhook_test_msg' => 'Hoppá, szia! Úgy tűnik, működik a(z) :app integrációd a Snipe-IT-vel!',
+    'webhook_test_msg' => 'Hoppá, szia! Úgy tűnik, működik a(z) :app integrációd a AMS-vel!',
     'some_features_disabled' => 'DEMO MODE: Néhány funkció le van tiltva a telepítéshez.',
     'site_name' => 'Hely neve',
     'state' => 'Megye',

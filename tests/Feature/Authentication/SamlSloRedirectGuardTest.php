@@ -35,7 +35,7 @@ class SamlSloRedirectGuardTest extends TestCase
     {
         $this->assertNotNull(
             Helper::sameOriginUrl(config('app.url').'/dashboard'),
-            'A legitimate same-origin RelayState URL must survive the same-origin guard so an SLO round-trip can return the user to a Snipe-IT page.'
+            'A legitimate same-origin RelayState URL must survive the same-origin guard so an SLO round-trip can return the user to a AMS page.'
         );
     }
 }

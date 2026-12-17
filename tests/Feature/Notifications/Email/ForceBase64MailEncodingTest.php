@@ -15,7 +15,7 @@ use Tests\TestCase;
 class ForceBase64MailEncodingTest extends TestCase
 {
     /*
-     * Regression test for issue #19998: 
+     * Regression test for issue #19998:
      */
     public function test_html_and_text_parts_use_base64_encoding(): void
     {
@@ -31,22 +31,22 @@ class ForceBase64MailEncodingTest extends TestCase
         $raw = $email->toString();
 
         preg_match_all('/Content-Transfer-Encoding: (\S+)/', $raw, $m);
-        $encodings = array_filter($m[1], fn($e) => in_array($e, ['base64', 'quoted-printable', '8bit', '7bit'], true));
+        $encodings = array_filter($m[1], fn ($e) => in_array($e, ['base64', 'quoted-printable', '8bit', '7bit'], true));
 
         $this->assertNotEmpty($encodings, 'Expected at least one Content-Transfer-Encoding header on text/html parts.');
         foreach ($encodings as $encoding) {
-            $this->assertSame('base64', $encoding, 'All text parts must be base64, found: ' . $encoding);
+            $this->assertSame('base64', $encoding, 'All text parts must be base64, found: '.$encoding);
         }
     }
 
     public function test_no_url_host_is_split_across_a_soft_wrap(): void
     {
-        $longLink = str_repeat('X', 50) . ' https://snipe.school.k12.blah.us/hardware/' . str_repeat('9', 20);
+        $longLink = str_repeat('X', 50).' https://snipe.school.k12.blah.us/hardware/'.str_repeat('9', 20);
         $email = (new Email)
             ->from('from@example.test')
             ->to('to@example.test')
             ->subject('t')
-            ->html('<p>' . e($longLink) . '</p>')
+            ->html('<p>'.e($longLink).'</p>')
             ->text($longLink);
 
         (new ForceBase64MailEncoding)->handle(new MessageSending($email));
@@ -65,8 +65,8 @@ class ForceBase64MailEncodingTest extends TestCase
 
     public function test_url_survives_round_trip_through_base64(): void
     {
-        $host = 'snipe.school.k12.blah.us';
-        $html = '<a href="https://' . $host . '/hardware/42">asset</a>';
+        $host = 'ams.school.k12.blah.us';
+        $html = '<a href="https://'.$host.'/hardware/42">asset</a>';
 
         $email = (new Email)
             ->from('from@example.test')
@@ -85,7 +85,7 @@ class ForceBase64MailEncodingTest extends TestCase
 
         $decoded = base64_decode($m[1]);
         $this->assertStringContainsString($host, $decoded);
-        $this->assertStringNotContainsString('snipe..', $decoded);
+        $this->assertStringNotContainsString('ams..', $decoded);
         $this->assertStringNotContainsString('..school', $decoded);
     }
 

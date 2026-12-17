@@ -22,7 +22,7 @@ use Illuminate\Support\Facades\Http;
  *   and the field names are shorter (mac/ip/version) with no serial
  *   number or lastSeen exposed. Site Manager works through consoles
  *   with Remote Access enabled, so it is the supported path for hosted
- *   Snipe-IT installs talking to consoles behind NAT.
+ *   AMS installs talking to consoles behind NAT.
  *
  * Both backends authenticate with an `X-API-KEY` header. The key
  * types are different in UniFi's UI (Settings -> Admins & Users ->

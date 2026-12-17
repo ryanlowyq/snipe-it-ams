@@ -42,7 +42,7 @@
             </div>
 
             {{-- Two form shapes. submitToSelect2 modals: <form> lives inside
-                 .modal-body so snipeit_modals.js's
+                 .modal-body so ams_modals.js's
                  $('.modal-body form').attr('action') can read the target url,
                  and the save button in .modal-footer stays outside the form
                  (delegated click handler POSTs via jQuery and pushes the new

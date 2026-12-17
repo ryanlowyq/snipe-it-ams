@@ -3,8 +3,8 @@
 namespace App\Mcp\Tools;
 
 use App\Enums\McpScope;
+use App\Mcp\Traits\AmsMcpTool;
 use App\Mcp\Traits\ResolvesForeignKeyByName;
-use App\Mcp\Traits\SnipeMcpTool;
 use App\Models\Accessory;
 use App\Models\Category;
 use App\Models\Company;
@@ -26,12 +26,12 @@ use Laravel\Mcp\Server\Tools\Annotations\IsIdempotent;
 
 #[Name('update_accessory')]
 #[Title('Update Accessory')]
-#[Description('Update fields on a Snipe-IT accessory identified by numeric ID or name')]
+#[Description('Update fields on a AMS accessory identified by numeric ID or name')]
 #[IsIdempotent]
 class UpdateAccessoryTool extends Tool
 {
+    use AmsMcpTool;
     use ResolvesForeignKeyByName;
-    use SnipeMcpTool;
 
     /**
      * @var list<array{0: string, 1: string, 2: class-string<\Illuminate\Database\Eloquent\Model>}>

@@ -4,8 +4,8 @@ namespace App\Mcp\Tools;
 
 use App\Enums\McpScope;
 use App\Http\Requests\AccessoryIndexRequest;
+use App\Mcp\Traits\AmsMcpTool;
 use App\Mcp\Traits\ResolvesForeignKeyByName;
-use App\Mcp\Traits\SnipeMcpTool;
 use App\Models\Accessory;
 use App\Models\Category;
 use App\Models\Company;
@@ -26,12 +26,12 @@ use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
 #[Name('list_accessories')]
 #[Title('List Accessories')]
-#[Description('Search and list Snipe-IT accessories with optional filtering by keyword, company, category, manufacturer, location, and low-stock status')]
+#[Description('Search and list AMS accessories with optional filtering by keyword, company, category, manufacturer, location, and low-stock status')]
 #[IsReadOnly]
 class ListAccessoriesTool extends Tool
 {
+    use AmsMcpTool;
     use ResolvesForeignKeyByName;
-    use SnipeMcpTool;
 
     /**
      * @var list<array{0: string, 1: string, 2: class-string<\Illuminate\Database\Eloquent\Model>}>
@@ -127,7 +127,7 @@ class ListAccessoriesTool extends Tool
             // Current remaining = qty minus active checkouts (checkouts
             // are deleted on checkin, so a row present means "still
             // checked out"). Items where remaining <= min_amt are "low
-            // stock" per Snipe-IT's reporting conventions. Done as a
+            // stock" per AMS's reporting conventions. Done as a
             // subquery so SQL filters before pagination.
             $accessories->notArchived()
                 ->whereRaw(

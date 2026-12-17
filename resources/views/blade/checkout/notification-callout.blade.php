@@ -13,7 +13,7 @@
      fulfill hands out to N different requesters and there is no
      single-user surface to sign against. --}}
 
-@if ($item->requireAcceptance() || $item->getEula() || $snipeSettings->webhook_endpoint != '')
+@if ($item->requireAcceptance() || $item->getEula() || $amsSettings->webhook_endpoint != '')
     <div class="form-group">
         <div class="col-md-12">
             <x-callout type="info" role="status">
@@ -24,7 +24,7 @@
                     {{ trans('admin/categories/general.required_acceptance') }}
                     <br>
                 @endif
-                @if ($item->requireAcceptance() && (string) $snipeSettings->require_accept_signature === '1')
+                @if ($item->requireAcceptance() && (string) $amsSettings->require_accept_signature === '1')
                     <x-icon type="signature" class="fa-fw"/>
                     {{ trans('admin/categories/general.required_signature') }}
                     <br>
@@ -34,7 +34,7 @@
                     {{ trans('admin/categories/general.required_eula') }}
                     <br>
                 @endif
-                @if ($snipeSettings->webhook_endpoint != '')
+                @if ($amsSettings->webhook_endpoint != '')
                     <i class="fab fa-slack fa-fw" aria-hidden="true"></i>
                     {{ trans('general.webhook_msg_note') }}
                 @endif

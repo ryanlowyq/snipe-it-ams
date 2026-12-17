@@ -3,7 +3,7 @@
 namespace App\Mcp\Tools;
 
 use App\Enums\McpScope;
-use App\Mcp\Traits\SnipeMcpTool;
+use App\Mcp\Traits\AmsMcpTool;
 use App\Models\User;
 use Illuminate\Contracts\JsonSchema\JsonSchema;
 use Illuminate\Support\Facades\Gate;
@@ -17,10 +17,10 @@ use Laravel\Mcp\Server\Tool;
 
 #[Name('restore_user')]
 #[Title('Restore User')]
-#[Description('Restore a soft-deleted Snipe-IT user')]
+#[Description('Restore a soft-deleted AMS user')]
 class RestoreUserTool extends Tool
 {
-    use SnipeMcpTool;
+    use AmsMcpTool;
 
     public function handle(Request $request): ResponseFactory
     {

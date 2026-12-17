@@ -30,7 +30,8 @@ class DashboardTest extends TestCase
         $response = $this->actingAs(User::factory()->admin()->create())
             ->get(route('home'))
             ->assertOk()
-            ->assertViewIs('dashboard');
+            ->assertViewIs('dashboard')
+            ->assertSee(config('app.source_url'));
 
         // Top-boxes row carries the counts array cells. The license
         // box uses number_format($counts['license']) so a rendered

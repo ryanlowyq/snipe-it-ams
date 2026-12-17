@@ -3,7 +3,7 @@
 namespace App\Mcp\Tools;
 
 use App\Enums\McpScope;
-use App\Mcp\Traits\SnipeMcpTool;
+use App\Mcp\Traits\AmsMcpTool;
 use App\Models\Company;
 use Illuminate\Contracts\JsonSchema\JsonSchema;
 use Illuminate\Support\Facades\Gate;
@@ -19,10 +19,10 @@ use Laravel\Mcp\Server\Tool;
 
 #[Name('create_company')]
 #[Title('Create Company')]
-#[Description('Create a new Snipe-IT company')]
+#[Description('Create a new AMS company')]
 class CreateCompanyTool extends Tool
 {
-    use SnipeMcpTool;
+    use AmsMcpTool;
 
     public function handle(Request $request): ResponseFactory
     {

@@ -21,17 +21,17 @@
 
 {{-- FullCalendar bundles its own layout CSS via its ES modules, so
      no separate link tag is required. Any theme-specific overrides
-     Snipe-IT wants to layer on top belong in overrides.less under a
+     AMS wants to layer on top belong in overrides.less under a
      .fc scope. --}}
 @section('moar_scripts')
-    <script src="{{ url(mix('js/dist/snipeit-calendar.js')) }}" nonce="{{ csrf_token() }}"></script>
+    <script src="{{ url(mix('js/dist/ams-calendar.js')) }}" nonce="{{ csrf_token() }}"></script>
     <script nonce="{{ csrf_token() }}">
         document.addEventListener('DOMContentLoaded', function () {
             var config = {
                 events: '{{ route('api.calendar.events') }}',
                 direction: '{{ \App\Helpers\Helper::determineLanguageDirection() }}',
                 locale: '{{ str_replace('_', '-', app()->getLocale()) }}',
-                phpDateFormat: '{{ $snipeSettings->date_display_format }}',
+                phpDateFormat: '{{ $amsSettings->date_display_format }}',
                 filter: [],
                 filterMulti: true,
                 onFetchMeta: function (meta) {
@@ -112,7 +112,7 @@
                 ],
             };
 
-            window.snipeitCalendar.init('calendar', config);
+            window.amsCalendar.init('calendar', config);
         });
     </script>
 @stop

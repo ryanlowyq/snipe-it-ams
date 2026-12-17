@@ -96,7 +96,7 @@ class EncryptedCustomFieldFormDisclosureTest extends TestCase
     {
         // Radio/checkbox branches do not leak a secret substring in the
         // body. The leak signal is the `checked="checked"` attribute on
-        // the option that matches the stored plaintext. SnipeCrypt
+        // the option that matches the stored plaintext. AmsCrypt
         // auto-decrypts the stored value since 8.8.4, so the pre-fix
         // template pre-checks the matching option for every reader.
         $this->markIncompleteIfMySQL('Custom Fields tests do not work on MySQL');

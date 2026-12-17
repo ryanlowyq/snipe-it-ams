@@ -33,10 +33,10 @@ class NinjaOneComposedNotesPushTest extends TestCase
         SyncAdapterConfig::put($instance->id, 'url', 'https://example.com/ninja');
         SyncAdapterConfig::put($instance->id, 'client_id', 'stub');
         SyncAdapterConfig::put($instance->id, 'client_secret', Crypt::encrypt('secret'));
-        SyncAdapterConfig::put($instance->id, 'asset_tag_custom_field', 'snipeAssetTag');
+        SyncAdapterConfig::put($instance->id, 'asset_tag_custom_field', 'amsAssetTag');
         SyncAdapterConfig::put($instance->id, 'direction.asset_tag', 'push');
         SyncAdapterConfig::put($instance->id, 'push_notes_template', 'Tag: {asset_tag}');
-        SyncAdapterConfig::put($instance->id, 'push_notes_target', 'snipeInfo');
+        SyncAdapterConfig::put($instance->id, 'push_notes_target', 'amsInfo');
 
         $adapter = new NinjaOneAdapter($instance->fresh());
 
@@ -64,8 +64,8 @@ class NinjaOneComposedNotesPushTest extends TestCase
             $body = $request->data();
 
             return $request->method() === 'PATCH'
-                && ($body['snipeAssetTag'] ?? null) === 'NIN-42'
-                && ($body['snipeInfo'] ?? null) === 'Tag: NIN-42';
+                && ($body['amsAssetTag'] ?? null) === 'NIN-42'
+                && ($body['amsInfo'] ?? null) === 'Tag: NIN-42';
         });
     }
 
@@ -78,7 +78,7 @@ class NinjaOneComposedNotesPushTest extends TestCase
         SyncAdapterConfig::put($instance->id, 'url', 'https://example.com/ninja');
         SyncAdapterConfig::put($instance->id, 'client_id', 'stub');
         SyncAdapterConfig::put($instance->id, 'client_secret', Crypt::encrypt('secret'));
-        SyncAdapterConfig::put($instance->id, 'asset_tag_custom_field', 'snipeAssetTag');
+        SyncAdapterConfig::put($instance->id, 'asset_tag_custom_field', 'amsAssetTag');
         SyncAdapterConfig::put($instance->id, 'direction.asset_tag', 'push');
         SyncAdapterConfig::put($instance->id, 'push_notes_template', 'Tag: {asset_tag}');
 
@@ -105,8 +105,8 @@ class NinjaOneComposedNotesPushTest extends TestCase
             $body = $request->data();
 
             return $request->method() === 'PATCH'
-                && ($body['snipeAssetTag'] ?? null) === 'NIN-77'
-                && ! array_key_exists('snipeInfo', $body ?? []);
+                && ($body['amsAssetTag'] ?? null) === 'NIN-77'
+                && ! array_key_exists('amsInfo', $body ?? []);
         });
     }
 }

@@ -23,7 +23,7 @@
             </x-data-row>
 
             <x-data-row :label="trans('admin/hardware/table.requested_date')" icon_type="calendar">
-                {{ $request->created_at->format($snipeSettings->date_display_format.' '.$snipeSettings->time_display_format) }}
+                {{ $request->created_at->format($amsSettings->date_display_format.' '.$amsSettings->time_display_format) }}
                 <span class="text-muted">{{ $request->created_at->diffForHumans(['parts' => 2]) }}</span>
             </x-data-row>
 
@@ -33,13 +33,13 @@
 
             @if ($request->start_date)
                 <x-data-row :label="trans('general.start_date')" icon_type="start_date">
-                    {{ $request->start_date->format($snipeSettings->date_display_format) }}
+                    {{ $request->start_date->format($amsSettings->date_display_format) }}
                 </x-data-row>
             @endif
 
             @if ($request->end_date)
                 <x-data-row :label="trans('general.end_date')" icon_type="end_date">
-                    {{ $request->end_date->format($snipeSettings->date_display_format) }}
+                    {{ $request->end_date->format($amsSettings->date_display_format) }}
                 </x-data-row>
             @endif
 

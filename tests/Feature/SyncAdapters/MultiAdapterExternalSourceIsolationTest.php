@@ -49,7 +49,7 @@ class MultiAdapterExternalSourceIsolationTest extends TestCase
         $asset = Asset::where('serial', 'SHARED-SN')->firstOrFail();
 
         // Adapter 2 opts into adopt_by_serial so it matches the existing
-        // Snipe-IT asset by serial instead of creating a new one.
+        // AMS asset by serial instead of creating a new one.
         SyncAdapterConfig::put($sophos->id, 'adopt_by_serial', '1');
 
         SyncAdapter::syncFromRecord(new HostInventoryRecord(

@@ -10,7 +10,7 @@ use Tests\TestCase;
 /**
  * Coverage for SCIM-driven group membership logging. SCIM PATCHes
  * against /scim/v2/Groups mutate the users_groups pivot from the
- * Group side via SnipeMutableCollection::add() / ::remove(), never
+ * Group side via AmsMutableCollection::add() / ::remove(), never
  * through User::syncGroupsWithLogging(). Without a per-user log the
  * Activity Report would silently omit every IdP-driven role change.
  */

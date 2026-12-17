@@ -3,10 +3,10 @@
 namespace App\Providers;
 
 use App\Exceptions\SyncAdapterVendorException;
+use App\Models\AmsSCIMConfig;
 use App\Models\Asset;
 use App\Models\Maintenance;
 use App\Models\Setting;
-use App\Models\SnipeSCIMConfig;
 use App\Observers\AssetObserver;
 use App\Observers\MaintenanceObserver;
 use App\Observers\SettingObserver;
@@ -127,7 +127,7 @@ class AppServiceProvider extends ServiceProvider
             $this->app->register(RollbarServiceProvider::class);
         }
 
-        $this->app->singleton('ArieTimmerman\Laravel\SCIMServer\SCIMConfig', SnipeSCIMConfig::class); // this overrides the default SCIM configuration with our own
+        $this->app->singleton('ArieTimmerman\Laravel\SCIMServer\SCIMConfig', AmsSCIMConfig::class); // this overrides the default SCIM configuration with our own
 
         // Default StatefulGuard binding so any resolver outside
         // Passport's contextual binding (RB-22490) still gets a

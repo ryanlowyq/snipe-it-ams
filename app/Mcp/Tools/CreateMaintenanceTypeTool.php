@@ -3,7 +3,7 @@
 namespace App\Mcp\Tools;
 
 use App\Enums\McpScope;
-use App\Mcp\Traits\SnipeMcpTool;
+use App\Mcp\Traits\AmsMcpTool;
 use App\Models\Asset;
 use App\Models\MaintenanceType;
 use Illuminate\Contracts\JsonSchema\JsonSchema;
@@ -23,7 +23,7 @@ use Laravel\Mcp\Server\Tool;
 #[Description('Add a new maintenance type to the taxonomy. Only do this after list_maintenance_types confirms the name does not already exist in some variant. Taxonomy sprawl ("Repair" vs "repair" vs "Repairs") makes future reporting painful.')]
 class CreateMaintenanceTypeTool extends Tool
 {
-    use SnipeMcpTool;
+    use AmsMcpTool;
 
     public function handle(Request $request): ResponseFactory
     {
@@ -31,7 +31,7 @@ class CreateMaintenanceTypeTool extends Tool
             return $denied;
         }
 
-        // No maintenances.create permission exists in Snipe-IT. Maintenance
+        // No maintenances.create permission exists in AMS. Maintenance
         // types are created in the context of asset maintenance work, so
         // this gates on assets.edit (the same permission MaintenancePolicy
         // uses when there is no asset instance to check against).

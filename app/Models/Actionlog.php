@@ -31,7 +31,7 @@ use Illuminate\Support\Str;
  *
  * @mixin IdeHelperActionlog
  */
-class Actionlog extends SnipeModel
+class Actionlog extends AmsModel
 {
     use CompanyableTrait;
     use HasFactory;
@@ -50,7 +50,7 @@ class Actionlog extends SnipeModel
     /**
      * `user_agent` for every action_log written inside a
      * context where `request()->header('User-Agent')` would record
-     * the wrong thing. The MCP middleware sets this to `Snipe-IT MCP`
+     * the wrong thing. The MCP middleware sets this to `AMS MCP`
      * so tool-driven writes show up as MCP activity instead of the
      * triggering HTTP client's UA. Sync-adapter pulls set it to the
      * adapter slug so "Sync Now" writes aren't attributed to the
@@ -956,7 +956,7 @@ class Actionlog extends SnipeModel
         // A sync-adapter "Sync Now" click would otherwise attribute
         // every write to the admin's browser, and MCP tool calls
         // would carry the MCP client's UA instead of a clear
-        // "Snipe-IT MCP" marker. See withActionSource().
+        // "AMS MCP" marker. See withActionSource().
         $this->user_agent = self::$ambientUserAgent ?? request()->header('User-Agent');
         $this->action_source = $this->determineActionSource();
 
@@ -1038,7 +1038,7 @@ class Actionlog extends SnipeModel
      * sync runs where `request()->header('User-Agent')` would otherwise
      * record the admin's browser instead of the adapter, and for the
      * MCP server which wants every tool-driven write tagged as
-     * `Snipe-IT MCP` regardless of the triggering HTTP client.
+     * `AMS MCP` regardless of the triggering HTTP client.
      */
     public static function withActionSource(ActionSource|string $source, callable $callback, ActionSource|string|null $userAgent = null): mixed
     {
@@ -1046,7 +1046,7 @@ class Actionlog extends SnipeModel
 
         // Convenience: when the caller passes an ActionSource case
         // without an explicit userAgent override, fall back to the
-        // enum's canonical label (Snipe-IT MCP, Snipe-IT LDAP sync,
+        // enum's canonical label (AMS MCP, AMS LDAP sync,
         // etc.). HTTP-driven sources (Gui / Api / Cli) return null
         // from defaultUserAgent() so the real request header stays.
         $resolvedUserAgent = $userAgent instanceof ActionSource
@@ -1112,7 +1112,7 @@ class Actionlog extends SnipeModel
     public function logUploadDelete($object, $filename)
     {
         $log = new Actionlog;
-        $log->item_type = $object instanceof SnipeModel ? get_class($object) : $object;
+        $log->item_type = $object instanceof AmsModel ? get_class($object) : $object;
         $log->item_id = $object->id;
         $log->created_by = auth()->id();
         $log->target_id = null;

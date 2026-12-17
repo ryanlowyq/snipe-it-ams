@@ -40,7 +40,7 @@ use Illuminate\Support\Str;
 
 /**
  * This class controls all actions related to assets for
- * the Snipe-IT Asset Management application.
+ * the AMS Asset Management application.
  *
  * @version    v1.0
  *
@@ -1969,7 +1969,7 @@ class AssetsController extends Controller
         ];
 
         $all_custom_fields = CustomField::all(); // used as a 'cache' of custom fields throughout this page load
-        
+
         foreach ($all_custom_fields as $field) {
             if ($field->show_in_requestable_list == '1' && $field->field_encrypted == '0' && $field->db_column) {
                 $allowed_columns[] = $field->db_column_name();

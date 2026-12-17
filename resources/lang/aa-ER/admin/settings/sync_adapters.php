@@ -128,8 +128,8 @@ return [
     'checkin_on_null_user_help' => 'crwdns16609:0crwdne16609:0',
     'adopt_by_serial_label' => 'crwdns17065:0crwdne17065:0',
     'adopt_by_serial_help' => 'crwdns17137:0crwdne17137:0',
-    'create_snipeit_assets_on_pull_label' => 'crwdns17251:0crwdne17251:0',
-    'create_snipeit_assets_on_pull_help' => 'crwdns17253:0crwdne17253:0',
+    'create_ams_assets_on_pull_label' => 'crwdns17251:0crwdne17251:0',
+    'create_ams_assets_on_pull_help' => 'crwdns17253:0crwdne17253:0',
     'archive_missing_enabled_label' => 'crwdns18257:0crwdne18257:0',
     'archive_missing_enabled_help' => 'crwdns18259:0crwdne18259:0',
     'archive_missing_threshold_label' => 'crwdns18261:0crwdne18261:0',
@@ -544,7 +544,7 @@ return [
     // captured by the "Refresh custom fields" button. Rendered in the
     // extras mapping table for each Kaseya custom field the tenant
     // has defined, so admins recognize them as coming from Kaseya
-    // rather than any built-in Snipe-IT extra.
+    // rather than any built-in AMS extra.
     'kaseya_vsa10_custom_field_label' => 'crwdns16961:0crwdne16961:0',
 
     // ABM adapter-specific labels + option strings.

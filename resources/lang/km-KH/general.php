@@ -412,7 +412,7 @@ return [
     'integration_settings' => 'Integration Settings',
     'integration_settings_help' => 'Configure webhook settings for this company.',
     'webhook_msg_note' => 'ការជូនដំណឹងនឹងត្រូវបានផ្ញើតាមរយៈ webhook',
-    'webhook_test_msg' => 'អូ ហៃ! វាហាក់ដូចជា៖ ការរួមបញ្ចូលកម្មវិធីរបស់អ្នកជាមួយ Snipe-IT កំពុងដំណើរការ!',
+    'webhook_test_msg' => 'អូ ហៃ! វាហាក់ដូចជា៖ ការរួមបញ្ចូលកម្មវិធីរបស់អ្នកជាមួយ AMS កំពុងដំណើរការ!',
     'some_features_disabled' => 'របៀបសាកល្បង៖ មុខងារមួយចំនួនត្រូវបានបិទសម្រាប់ការដំឡើងនេះ។',
     'site_name' => 'ឈ្មោះ​វេ​ប​សាយ',
     'state' => 'រដ្ឋ',

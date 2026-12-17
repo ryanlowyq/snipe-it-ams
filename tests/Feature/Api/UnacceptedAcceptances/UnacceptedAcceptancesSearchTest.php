@@ -93,7 +93,7 @@ class UnacceptedAcceptancesSearchTest extends TestCase
     #[Test]
     public function search_matches_a_parent_license_name_for_license_seats(): void
     {
-        $license = License::factory()->create(['name' => 'Snipe Reporter Pro']);
+        $license = License::factory()->create(['name' => 'Ams Reporter Pro']);
         $seat = LicenseSeat::factory()->for($license)->create();
 
         $otherLicense = License::factory()->create(['name' => 'Something Unrelated']);
@@ -109,7 +109,7 @@ class UnacceptedAcceptancesSearchTest extends TestCase
         ]);
 
         $json = $this->act()
-            ->getJson(route('api.unaccepted-acceptances.index', ['search' => 'Snipe Reporter']))
+            ->getJson(route('api.unaccepted-acceptances.index', ['search' => 'Ams Reporter']))
             ->assertOk()
             ->json();
 
@@ -178,7 +178,7 @@ class UnacceptedAcceptancesSearchTest extends TestCase
         // an empty page.
         $this->assertSame(3, $json['total']);
     }
-    
+
     #[Test]
     public function search_matches_an_asset_category_name(): void
     {
@@ -339,9 +339,9 @@ class UnacceptedAcceptancesSearchTest extends TestCase
 
         [$companyA, $companyB] = Company::factory()->count(2)->create();
 
-        $sharedEmail = 'shared-' . uniqid() . '@example.test';
+        $sharedEmail = 'shared-'.uniqid().'@example.test';
 
-        $userInA = $companyA->users()->save(User::factory()->make(['email' => 'companya-' . uniqid() . '@example.test']));
+        $userInA = $companyA->users()->save(User::factory()->make(['email' => 'companya-'.uniqid().'@example.test']));
         $userInB = $companyB->users()->save(User::factory()->make(['email' => $sharedEmail]));
 
         $assetA = Asset::factory()->for($companyA)->create();

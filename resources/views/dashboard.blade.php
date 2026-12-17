@@ -12,12 +12,12 @@
 
 <x-container>
 
-    @if ($snipeSettings->dashboard_message != '')
+    @if ($amsSettings->dashboard_message != '')
         <div class="row">
             <div class="col-md-12">
                 <div class="box box-default">
                     <div class="box-body">
-                        {!! Helper::parseEscapedMarkedown($snipeSettings->dashboard_message) !!}
+                        {!! Helper::parseEscapedMarkedown($amsSettings->dashboard_message) !!}
                     </div>
                 </div>
             </div>
@@ -75,7 +75,7 @@
                  the JS bundle loads for every viewer the component
                  renders for, otherwise the widget div stays empty.
                  See resources/views/blade/dashboard/today-calendar.blade.php. --}}
-            <script src="{{ url(mix('js/dist/snipeit-calendar.js')) }}" nonce="{{ csrf_token() }}"></script>
+            <script src="{{ url(mix('js/dist/ams-calendar.js')) }}" nonce="{{ csrf_token() }}"></script>
             <script nonce="{{ csrf_token() }}">
                 document.addEventListener('DOMContentLoaded', function () {
                     // Format list-view day-group labels. Compares the
@@ -96,7 +96,7 @@
                         return arg.text;
                     };
 
-                    window.snipeitCalendar.init('dashboard-today-calendar', {
+                    window.amsCalendar.init('dashboard-today-calendar', {
                         events: '{{ route('api.calendar.events') }}',
                         // Rolling 7-day list starting today (not listWeek,
                         // which starts on the week's Sunday/Monday and

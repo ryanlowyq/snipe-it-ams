@@ -2,13 +2,13 @@
 
 /*
 |--------------------------------------------------------------------------
-| Snipe-IT MCP configuration
+| AMS MCP configuration
 |--------------------------------------------------------------------------
 |
 | Overrides laravel/mcp's package defaults to narrow the Dynamic Client
 | Registration attack surface. The laravel/mcp package ships with
 | redirect_domains => ['*'], which means any redirect URI on any host
-| is accepted by POST /oauth/register. Snipe-IT instead ships with a
+| is accepted by POST /oauth/register. AMS instead ships with a
 | locked-down baseline and admins layer their own trusted entries on top
 | via the Settings UI.
 |
@@ -16,7 +16,7 @@
 |   redirect_domains: loopback only (http://localhost, 127.0.0.1, [::1]).
 |                     Attackers cannot intercept callbacks delivered to
 |                     the victim's own device loopback.
-|   custom_schemes:   the first-party Snipe-IT mobile app's reverse-
+|   custom_schemes:   the upstream Snipe-IT mobile app's reverse-
 |                     domain scheme. Native URI schemes require the
 |                     attacker to have an app installed on the victim
 |                     device to intercept, which is a worse prior

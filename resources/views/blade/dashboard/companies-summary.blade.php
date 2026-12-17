@@ -23,7 +23,7 @@
                         data-sort-field="assets_count"
                         data-sticky-header="false"
                         id="dashCompanySummary"
-                        class="table table-striped snipe-table"
+                        class="table table-striped ams-table"
                         data-url="{{ route('api.dashboard.companies', ['sort' => 'assets_count', 'order' => 'asc']) }}">
                         <thead>
                             <tr>

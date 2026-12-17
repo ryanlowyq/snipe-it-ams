@@ -20,9 +20,7 @@ class SendUpcomingAuditNotification extends Notification implements ShouldQueue
     public function __construct(
         public $assets,
         public $threshold
-    )
-    {
-    }
+    ) {}
 
     /**
      * Get the notification's delivery channels.
@@ -49,7 +47,7 @@ class SendUpcomingAuditNotification extends Notification implements ShouldQueue
             ->subject('⏰'.trans_choice('mail.upcoming-audits', $this->assets->count(), ['count' => $this->assets->count(), 'threshold' => $this->threshold]))
             ->withSymfonyMessage(function (Email $message) {
                 $message->getHeaders()->addTextHeader(
-                    'X-System-Sender', 'Snipe-IT'
+                    'X-System-Sender', 'AMS'
                 );
             });
 

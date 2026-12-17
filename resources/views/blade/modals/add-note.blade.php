@@ -1,6 +1,6 @@
 @props(['type', 'id'])
 
-{{-- See snipeit_modals.js for what powers this --}}
+{{-- See ams_modals.js for what powers this --}}
 <x-modals
     id="createNoteModal"
     stacked

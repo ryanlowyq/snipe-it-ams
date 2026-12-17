@@ -171,11 +171,11 @@ document.addEventListener('DOMContentLoaded', function () {
     // Direction selects carry .js-icon-select from the icon-select component
     // (server-rendered rows + picker row) and from the template string
     // emitted below (dynamic rows). The sync-adapter form's shared
-    // snipeApplyIconRenderer handles them: page-load for anything
+    // amsApplyIconRenderer handles them: page-load for anything
     // present at render, this helper for anything added later.
     function applyIconsToNewContent($scope) {
-        if (typeof window.snipeApplyIconRenderer === 'function') {
-            window.snipeApplyIconRenderer($scope.find('.js-icon-select'));
+        if (typeof window.amsApplyIconRenderer === 'function') {
+            window.amsApplyIconRenderer($scope.find('.js-icon-select'));
         }
     }
 
@@ -279,7 +279,7 @@ document.addEventListener('DOMContentLoaded', function () {
     // The field-picker select2 still needs its own init because it is
     // NOT an .js-icon-select. The direction picker + each row's
     // direction select ARE js-icon-select and get picked up by the
-    // parent form's shared snipeApplyIconRenderer on page load.
+    // parent form's shared amsApplyIconRenderer on page load.
     initSelect2($picker, {
         placeholder: @json((string) trans('admin/settings/sync_adapters.field_map_pick_field')),
         allowClear: true,

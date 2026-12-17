@@ -7,7 +7,7 @@ use App\Models\Setting;
 use Illuminate\Support\ServiceProvider;
 
 /**
- * This service provider shares `$snipeSettings` with every view and
+ * This service provider shares `$amsSettings` with every view and
  * registers legacy `{resource}_upload_path` / `{resource}_upload_url`
  * singletons that Blade templates and a handful of callers resolve via
  * `app('users_upload_path')` and similar.
@@ -23,7 +23,7 @@ class SettingsServiceProvider extends ServiceProvider
     {
         // Share common setting variables with all views.
         view()->composer('*', function ($view) {
-            $view->with('snipeSettings', Setting::getSettings());
+            $view->with('amsSettings', Setting::getSettings());
             $view->with('settings', Setting::getSettings());
         });
 

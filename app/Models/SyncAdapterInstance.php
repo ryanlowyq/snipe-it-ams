@@ -66,7 +66,7 @@ class SyncAdapterInstance extends Model
      * Shared mutex key for an in-flight sync operation on this
      * instance. Pull and Push on the same instance acquire the same
      * key, so one blocks the other, but Fleet pulling doesn't block
-     * Jamf pulling. CLI (snipeit:pull-inventory / snipeit:push-inventory)
+     * Jamf pulling. CLI (ams:pull-inventory / ams:push-inventory)
      * and the UI controller methods both acquire via this key, so cron
      * + admin click can't collide on the same vendor.
      */

@@ -42,7 +42,7 @@ abstract class Importer
     protected $send_welcome = false;
 
     /**
-     * Send the "welcome to Snipe-IT" email to a user that was JUST
+     * Send the "welcome to AMS" email to a user that was JUST
      * created as a checkout target in this row, if the operator opted
      * in on the wizard. wasRecentlyCreated is only true on the model
      * instance that a save() call minted, so matched existing users

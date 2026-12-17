@@ -3,7 +3,7 @@
 namespace App\Mcp\Tools;
 
 use App\Enums\McpScope;
-use App\Mcp\Traits\SnipeMcpTool;
+use App\Mcp\Traits\AmsMcpTool;
 use App\Models\Manufacturer;
 use Illuminate\Contracts\JsonSchema\JsonSchema;
 use Illuminate\Support\Facades\Gate;
@@ -19,10 +19,10 @@ use Laravel\Mcp\Server\Tool;
 
 #[Name('create_manufacturer')]
 #[Title('Create Manufacturer')]
-#[Description('Create a new Snipe-IT manufacturer')]
+#[Description('Create a new AMS manufacturer')]
 class CreateManufacturerTool extends Tool
 {
-    use SnipeMcpTool;
+    use AmsMcpTool;
 
     public function handle(Request $request): ResponseFactory
     {

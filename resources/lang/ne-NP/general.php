@@ -412,7 +412,7 @@ return [
     'integration_settings' => 'Integration Settings',
     'integration_settings_help' => 'Configure webhook settings for this company.',
     'webhook_msg_note' => 'वेबहुक मार्फत सूचना पठाइनेछ',
-    'webhook_test_msg' => 'ओह! तपाईंको :app र Snipe-IT बीचको एकीकरण काम गरिरहेको देखिन्छ!',
+    'webhook_test_msg' => 'ओह! तपाईंको :app र AMS बीचको एकीकरण काम गरिरहेको देखिन्छ!',
     'some_features_disabled' => 'डेमो मोड: केही सुविधाहरू यस स्थापना मा निष्क्रिय छन्।',
     'site_name' => 'साइटको नाम',
     'state' => 'राज्य',

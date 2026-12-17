@@ -43,7 +43,7 @@ use Watson\Validating\ValidatingTrait;
 /**
  * @mixin IdeHelperUser
  */
-class User extends SnipeModel implements AuthenticatableContract, AuthorizableContract, CanResetPasswordContract, HasLocalePreference, Importable, OAuthenticatable
+class User extends AmsModel implements AuthenticatableContract, AuthorizableContract, CanResetPasswordContract, HasLocalePreference, Importable, OAuthenticatable
 {
     use CompanyableTrait;
     use HasCalendarEvents;
@@ -770,9 +770,9 @@ class User extends SnipeModel implements AuthenticatableContract, AuthorizableCo
     }
 
     /**
-     * This overrides the SnipeModel displayName accessor to return the full name if display_name is not set
+     * This overrides the AmsModel displayName accessor to return the full name if display_name is not set
      *
-     * @see SnipeModel::displayName()
+     * @see AmsModel::displayName()
      *
      * @return Attribute<string|null, mixed>
      */
@@ -1169,7 +1169,7 @@ class User extends SnipeModel implements AuthenticatableContract, AuthorizableCo
      * user has no assigned assets / accessories / licenses / consumables
      * and isn't managing any users or locations. Split out from
      * isDeletable() so scripts running outside a request context,
-     * Artisan `snipeit:ldap-sync --delete` flow in particular, can share
+     * Artisan `ams:ldap-sync --delete` flow in particular, can share
      * the exact same rule without needing an authenticated Gate user to
      * satisfy the delete-permission check.
      */
@@ -1353,7 +1353,7 @@ class User extends SnipeModel implements AuthenticatableContract, AuthorizableCo
     /**
      * Log the attachment of a single group to this user. Called from
      * paths that mutate the pivot without going through
-     * syncGroupsWithLogging() (SCIM SnipeMutableCollection::add(),
+     * syncGroupsWithLogging() (SCIM AmsMutableCollection::add(),
      * LdapSync attaching the LDAP default group, future sync adapters
      * that propagate group membership).
      *
@@ -1383,7 +1383,7 @@ class User extends SnipeModel implements AuthenticatableContract, AuthorizableCo
     /**
      * Log the detachment of a single group. Companion to
      * logGroupAttached(). Called from SCIM's
-     * SnipeMutableCollection::remove() and any other path that runs
+     * AmsMutableCollection::remove() and any other path that runs
      * ->detach() on a single group without going through
      * syncGroupsWithLogging().
      */
@@ -2027,7 +2027,7 @@ class User extends SnipeModel implements AuthenticatableContract, AuthorizableCo
     /**
      * The MySQL/MariaDB default collation utf8mb4_unicode_ci folds accents
      * and case, so `WHERE username = ?` on that engine can silently route
-     * 'snípeitreport3' (with an accent on the i) to the row for 'snipeitreport3'.
+     * 'snípeitreport3' (with an accent on the i) to the row for 'amsreport3'.
      *
      * Federated/SSO auth flows (SAML, LDAP, REMOTE_USER, Google OAuth) must call
      * this after their username lookup so an attacker-controlled external identifier

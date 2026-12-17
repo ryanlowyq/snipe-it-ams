@@ -2,12 +2,13 @@
 
 namespace App\Models\Traits;
 
-use App\Casts\SnipeBoolean;
-use App\Casts\SnipeCrypt;
-use App\Casts\SnipeFlattenArray;
+use App\Casts\AmsBoolean;
+use App\Casts\AmsCrypt;
+use App\Casts\AmsFlattenArray;
 use App\Models\Contracts\HasCustomFields;
 use App\Models\CustomFieldDefault;
 use App\Models\CustomFieldset;
+use App\Services\CustomFieldsetCache;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasOneThrough;
 use Illuminate\Database\Eloquent\Relations\MorphTo;
@@ -17,7 +18,6 @@ use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\Gate;
 use ReflectionClass;
 use Watson\Validating\ValidatingTrait;
-use App\Services\CustomFieldsetCache;
 trait HasAndValidatesCustomFields
 {
     use ValidatingTrait {
@@ -28,8 +28,8 @@ trait HasAndValidatesCustomFields
     public static function bootHasAndValidatesCustomFields(): void
     {
         // @phpstan-ignore function.alreadyNarrowedType (Runtime guard for models that omit the interface.)
-        if (!is_a(static::class, HasCustomFields::class, true)) {
-            throw new \LogicException(static::class . ' must implement ' . HasCustomFields::class . ' to use ' . HasAndValidatesCustomFields::class . '.');
+        if (! is_a(static::class, HasCustomFields::class, true)) {
+            throw new \LogicException(static::class.' must implement '.HasCustomFields::class.' to use '.HasAndValidatesCustomFields::class.'.');
         }
 
         static::ensureWatsonValidationIsNotUsedSeparately();
@@ -93,11 +93,11 @@ trait HasAndValidatesCustomFields
         $defaultValues = $with_defaults ? CustomFieldDefault::valuesFor($this) : [];
 
         foreach ($fieldset->fields as $field) {
-            if ($filter_field_expression !== null && !$field->{$filter_field_expression}) {
+            if ($filter_field_expression !== null && ! $field->{$filter_field_expression}) {
                 continue;
             }
 
-            if ($only_present && !$with_defaults && !Arr::has($values, $field->db_column)) {
+            if ($only_present && ! $with_defaults && ! Arr::has($values, $field->db_column)) {
                 continue;
             }
 
@@ -159,8 +159,8 @@ trait HasAndValidatesCustomFields
             } else {
                 $fieldset = is_null($value)
                     ? null
-                    : app(CustomFieldsetCache::class)->remember(static::class . ':' . $value,
-                        fn() => $this->custom_fieldset()->with('fields')->first()
+                    : app(CustomFieldsetCache::class)->remember(static::class.':'.$value,
+                        fn () => $this->custom_fieldset()->with('fields')->first()
                     );
                 // we can *only* do a lookup when the fieldset-discriminator isn't null
                 $this->setRelation('custom_fieldset', $fieldset);
@@ -177,7 +177,7 @@ trait HasAndValidatesCustomFields
 
     protected function customFieldsetDependencyAttribute(): string
     {
-        if (!array_key_exists(static::class, static::$customFieldsetDependencies)) {
+        if (! array_key_exists(static::class, static::$customFieldsetDependencies)) {
             $relationship = Relation::noConstraints(fn () => $this->custom_fieldset());
             static::$customFieldsetDependencies[static::class] = match (true) {
                 $relationship instanceof HasOneThrough => $relationship->getLocalKeyName(),
@@ -192,15 +192,15 @@ trait HasAndValidatesCustomFields
     /** @return array<string, string> */
     protected function castsForCustomFieldset(?CustomFieldset $fieldset): array
     {
-        if (!$fieldset) {
+        if (! $fieldset) {
             return [];
         }
         $casts = [];
         foreach ($fieldset->fields as $field) {
             $casts[$field->db_column_name()] = match (true) {
-                (bool) $field->field_encrypted => SnipeCrypt::class,
-                $field->format === 'BOOLEAN' => SnipeBoolean::class,
-                default => SnipeFlattenArray::class,
+                (bool) $field->field_encrypted => AmsCrypt::class,
+                $field->format === 'BOOLEAN' => AmsBoolean::class,
+                default => AmsFlattenArray::class,
             };
         }
 

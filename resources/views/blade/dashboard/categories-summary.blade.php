@@ -27,7 +27,7 @@
                         data-sort-field="assets_count"
                         data-sticky-header="false"
                         id="dashCategorySummary"
-                        class="table table-striped snipe-table"
+                        class="table table-striped ams-table"
                         data-url="{{ route('api.dashboard.categories', ['sort' => 'assets_count', 'order' => 'asc']) }}">
                         <thead>
                             <tr>

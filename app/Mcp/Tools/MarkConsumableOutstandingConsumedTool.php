@@ -3,7 +3,7 @@
 namespace App\Mcp\Tools;
 
 use App\Enums\McpScope;
-use App\Mcp\Traits\SnipeMcpTool;
+use App\Mcp\Traits\AmsMcpTool;
 use App\Models\Actionlog;
 use App\Models\Consumable;
 use App\Models\ConsumableAssignment;
@@ -19,10 +19,10 @@ use Laravel\Mcp\Server\Tool;
 
 #[Name('mark_consumable_outstanding_consumed')]
 #[Title('Mark Consumable Outstanding Consumed')]
-#[Description('Mark every outstanding distribution of a Snipe-IT consumable as consumed in one call. Mirrors the show-page bulk callout and the bulk-edit checkbox.')]
+#[Description('Mark every outstanding distribution of a AMS consumable as consumed in one call. Mirrors the show-page bulk callout and the bulk-edit checkbox.')]
 class MarkConsumableOutstandingConsumedTool extends Tool
 {
-    use SnipeMcpTool;
+    use AmsMcpTool;
 
     public function handle(Request $request): ResponseFactory
     {

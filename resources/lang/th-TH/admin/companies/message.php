@@ -3,7 +3,7 @@
 return [
     'does_not_exist' => 'ไม่มี บริษัท',
     'deleted' => 'บริษัทที่ถูกลบ',
-    'assoc_users' => 'This company is currently associated with at least one other item (location, user, license, asset, etc.) in Snipe-IT and cannot be deleted. Please update your models to no longer reference this company and try again. ',
+    'assoc_users' => 'This company is currently associated with at least one other item (location, user, license, asset, etc.) in AMS and cannot be deleted. Please update your models to no longer reference this company and try again. ',
     'create' => [
         'error' => 'บริษัท ไม่ได้สร้างโปรดลองอีกครั้ง',
         'success' => 'บริษัท สร้างสำเร็จแล้ว',

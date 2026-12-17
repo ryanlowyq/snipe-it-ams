@@ -8,7 +8,7 @@ use Laravel\Mcp\Response;
 use Laravel\Mcp\ResponseFactory;
 
 /**
- * Project-level conventions every Snipe-IT MCP tool mixes in. Four
+ * Project-level conventions every AMS MCP tool mixes in. Four
  * surfaces today, driven by ToolScopeMap and the MCP spec:
  *
  *   1. toArray() override: emits `_meta.securitySchemes` on each
@@ -33,7 +33,7 @@ use Laravel\Mcp\ResponseFactory;
  *      the text `content` field so clients that read only the text
  *      side still receive the payload.
  */
-trait SnipeMcpTool
+trait AmsMcpTool
 {
     /**
      * Override Tool::toArray to attach _meta.securitySchemes for this

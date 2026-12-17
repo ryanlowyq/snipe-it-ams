@@ -6,12 +6,12 @@ use App\Models\User;
 use Illuminate\Support\Facades\Log;
 
 /**
- * Maps a validated OIDC token's claims to an existing Snipe-IT user. The
+ * Maps a validated OIDC token's claims to an existing AMS user. The
  * matched user's own permissions then apply unchanged -- this class grants no
  * privileges of its own.
  *
  * A token that resolves to no existing user is rejected -- there is no
- * just-in-time provisioning, so the IdP cannot conjure Snipe-IT accounts.
+ * just-in-time provisioning, so the IdP cannot conjure AMS accounts.
  */
 class OidcUserResolver
 {
@@ -63,7 +63,7 @@ class OidcUserResolver
 
         $verified = User::verifyExactUsernameMatch($user, $username);
         if ($verified === null) {
-            Log::warning('[OIDC] No active Snipe-IT user for token', ['username' => $username]);
+            Log::warning('[OIDC] No active AMS user for token', ['username' => $username]);
 
             return null;
         }
@@ -74,7 +74,7 @@ class OidcUserResolver
         // belongs to a different identity (an IdP account that was
         // deleted and whose username was reused by a different person).
         // Refusing here keeps a recycled IdP username from silently
-        // taking over an existing Snipe-IT account.
+        // taking over an existing AMS account.
         $pinnedSubject = $verified->oidc_subject;
         if (is_string($pinnedSubject) && $pinnedSubject !== '' && ! hash_equals($pinnedSubject, $subject)) {
             Log::warning('[OIDC] Rejected fallback: user already pinned to a different subject', [

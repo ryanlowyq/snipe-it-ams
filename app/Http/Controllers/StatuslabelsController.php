@@ -15,7 +15,7 @@ use Illuminate\Validation\Rule;
 
 /**
  * This controller handles all actions related to Status Labels for
- * the Snipe-IT Asset Management application.
+ * the AMS Asset Management application.
  *
  * @version    v1.0
  */

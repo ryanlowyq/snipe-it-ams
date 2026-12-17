@@ -14,7 +14,7 @@ use Watson\Validating\ValidatingTrait;
 /**
  * @mixin IdeHelperDepreciation
  */
-class Depreciation extends SnipeModel
+class Depreciation extends AmsModel
 {
     use HasFactory;
 
@@ -123,7 +123,7 @@ class Depreciation extends SnipeModel
 
     public function isDeletable()
     {
-        if (!Gate::allows('delete', $this) || $this->deleted_at != '') {
+        if (! Gate::allows('delete', $this) || $this->deleted_at != '') {
             return false;
         }
 
@@ -132,14 +132,14 @@ class Depreciation extends SnipeModel
             $this->attributes['has_any_licenses'],
             $this->attributes['has_any_models'],
         )) {
-            return !$this->getAttribute('has_any_assets')
-                && !$this->getAttribute('has_any_licenses')
-                && !$this->getAttribute('has_any_models');
+            return ! $this->getAttribute('has_any_assets')
+                && ! $this->getAttribute('has_any_licenses')
+                && ! $this->getAttribute('has_any_models');
         }
 
-        return !$this->assets()->withoutGlobalScope(CompanyableScope::class)->exists()
-            && !$this->licenses()->withoutGlobalScope(CompanyableScope::class)->exists()
-            && !$this->models()->exists();
+        return ! $this->assets()->withoutGlobalScope(CompanyableScope::class)->exists()
+            && ! $this->licenses()->withoutGlobalScope(CompanyableScope::class)->exists()
+            && ! $this->models()->exists();
     }
 
     /**

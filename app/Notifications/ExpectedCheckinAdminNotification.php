@@ -12,14 +12,12 @@ class ExpectedCheckinAdminNotification extends Notification implements ShouldQue
 {
     use Queueable;
 
-
     /**
      * Create a new notification instance.
      */
     public function __construct(
         public $assets
-    ) {
-    }
+    ) {}
 
     /**
      * Get the notification's delivery channels.
@@ -48,7 +46,7 @@ class ExpectedCheckinAdminNotification extends Notification implements ShouldQue
             ->subject('⏰'.trans('mail.Expected_Checkin_Report'))
             ->withSymfonyMessage(function (Email $message) {
                 $message->getHeaders()->addTextHeader(
-                    'X-System-Sender', 'Snipe-IT'
+                    'X-System-Sender', 'AMS'
                 );
             });
 

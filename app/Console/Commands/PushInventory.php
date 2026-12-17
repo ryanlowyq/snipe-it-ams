@@ -14,12 +14,12 @@ class PushInventory extends Command
 {
     use LocksLongRunningOperation;
 
-    protected $signature = 'snipeit:push-inventory
+    protected $signature = 'ams:push-inventory
         {adapter? : The adapter instance slug. Omit to push every enabled instance that supports push.}
         {--dry-run : Build each payload and log it to the sync-adapters log without calling the vendor API. Overrides the per-instance push_dry_run config for this one run.}
         {--limit= : Stop after processing this many assets per adapter. Useful for sanity-checking a dry run on a large fleet without waiting for the whole push.}';
 
-    protected $description = 'Push Snipe-IT-authoritative field values to configured sync-adapter instances that support pushing.';
+    protected $description = 'Push AMS-authoritative field values to configured sync-adapter instances that support pushing.';
 
     private const TABLE_HEADERS = ['Adapter', 'Status', 'Pushed', 'Errors', 'Elapsed'];
 
@@ -56,7 +56,7 @@ class PushInventory extends Command
 
         foreach ($instances as $instance) {
             $adapter = $instance->adapter();
-            if (!$adapter instanceof PushableSyncAdapter) {
+            if (! $adapter instanceof PushableSyncAdapter) {
                 continue;
             }
             if (! $adapter->isEnabled() || ! $adapter->canPush()) {
@@ -94,7 +94,7 @@ class PushInventory extends Command
         $startedAt = microtime(true);
 
         $adapter = $instance->adapter();
-        if (!$adapter instanceof PushableSyncAdapter) {
+        if (! $adapter instanceof PushableSyncAdapter) {
             $this->error("Adapter \"{$slug}\" does not support push.");
             $rows[] = [$slug, 'Not pushable', '-', '-', self::formatElapsed($startedAt)];
 

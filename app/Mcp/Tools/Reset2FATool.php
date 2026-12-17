@@ -3,7 +3,7 @@
 namespace App\Mcp\Tools;
 
 use App\Enums\McpScope;
-use App\Mcp\Traits\SnipeMcpTool;
+use App\Mcp\Traits\AmsMcpTool;
 use App\Models\Actionlog;
 use App\Models\User;
 use Illuminate\Contracts\JsonSchema\JsonSchema;
@@ -19,11 +19,11 @@ use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 
 #[Name('reset_2fa')]
 #[Title('Reset Two-Factor Authentication')]
-#[Description('Reset two-factor authentication for a Snipe-IT user')]
+#[Description('Reset two-factor authentication for a AMS user')]
 #[IsDestructive]
 class Reset2FATool extends Tool
 {
-    use SnipeMcpTool;
+    use AmsMcpTool;
 
     public function handle(Request $request): ResponseFactory
     {

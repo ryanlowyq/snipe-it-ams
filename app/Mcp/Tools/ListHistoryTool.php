@@ -3,7 +3,7 @@
 namespace App\Mcp\Tools;
 
 use App\Enums\McpScope;
-use App\Mcp\Traits\SnipeMcpTool;
+use App\Mcp\Traits\AmsMcpTool;
 use App\Models\Accessory;
 use App\Models\Actionlog;
 use App\Models\Asset;
@@ -27,11 +27,11 @@ use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
 #[Name('list_history')]
 #[Title('List History')]
-#[Description('List the activity history for a Snipe-IT object. Supported types: accessory, asset, asset_model, component, consumable, license, location, maintenance, user')]
+#[Description('List the activity history for a AMS object. Supported types: accessory, asset, asset_model, component, consumable, license, location, maintenance, user')]
 #[IsReadOnly]
 class ListHistoryTool extends Tool
 {
-    use SnipeMcpTool;
+    use AmsMcpTool;
 
     private const TYPE_MAP = [
         'accessory' => Accessory::class,
@@ -112,7 +112,7 @@ class ListHistoryTool extends Tool
             'target' => $log->target ? [
                 'id' => $log->target->getKey(),
                 'type' => class_basename($log->target_type),
-                /** @phpstan-ignore property.notFound (polymorphic target is base Model to PHPStan, but every logged model extends SnipeModel which defines display_name) */
+                /** @phpstan-ignore property.notFound (polymorphic target is base Model to PHPStan, but every logged model extends AmsModel which defines display_name) */
                 'name' => $log->target->display_name,
             ] : null,
         ])->values()->all();

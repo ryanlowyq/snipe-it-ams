@@ -11,7 +11,7 @@ use Illuminate\Notifications\Notification;
  * Nudges a user about pending acceptances still on their plate. One
  * notification per assignee with the total count, not one per
  * acceptance. Replaced the standalone UnacceptedAssetReminderMail so
- * every reminder flow (snipeit:acceptance-reminder console command,
+ * every reminder flow (ams:acceptance-reminder console command,
  * the per-user Resend-reminder button on the user show page, the
  * /unaccepted-acceptances bulk UI, and the API send-reminders
  * endpoint) ships through the same Laravel notification channel.

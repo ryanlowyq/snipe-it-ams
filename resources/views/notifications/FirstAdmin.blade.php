@@ -5,13 +5,13 @@
 {{ trans('mail.password') }}: {{ $password }}
 
 @component('mail::button', ['url' => $url])
-Go To {{$snipeSettings->site_name}}
+Go To {{$amsSettings->site_name}}
 @endcomponent
 
 {{ trans('mail.best_regards') }} <br>
-@if ($snipeSettings->show_url_in_emails=='1')
-    <p><a href="{{ config('app.url') }}">{{ $snipeSettings->site_name }}</a></p>
+@if ($amsSettings->show_url_in_emails=='1')
+    <p><a href="{{ config('app.url') }}">{{ $amsSettings->site_name }}</a></p>
 @else
-    <p>{{ $snipeSettings->site_name }}</p>
+    <p>{{ $amsSettings->site_name }}</p>
 @endif
 @endcomponent

@@ -3,8 +3,8 @@
 namespace App\Mcp\Tools;
 
 use App\Enums\McpScope;
+use App\Mcp\Traits\AmsMcpTool;
 use App\Mcp\Traits\ResolvesForeignKeyByName;
-use App\Mcp\Traits\SnipeMcpTool;
 use App\Models\Asset;
 use App\Models\Maintenance;
 use App\Models\MaintenanceType;
@@ -26,8 +26,8 @@ use Laravel\Mcp\Server\Tool;
 #[Description('Create a new maintenance record attached to an asset')]
 class CreateMaintenanceTool extends Tool
 {
+    use AmsMcpTool;
     use ResolvesForeignKeyByName;
-    use SnipeMcpTool;
 
     /**
      * @var list<array{0: string, 1: string, 2: class-string<\Illuminate\Database\Eloquent\Model>}>

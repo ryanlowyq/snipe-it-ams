@@ -29,7 +29,7 @@ test('bogus import id with run-backup does not trigger a backup', function () {
     )->assertStatus(500);
 
     Artisan::shouldNotHaveReceived('call', function ($command) {
-        return $command === 'snipeit:backup';
+        return $command === 'ams:backup';
     });
 });
 
@@ -47,7 +47,7 @@ test('foreign owned import with run-backup does not trigger a backup', function 
     )->assertStatus(500);
 
     Artisan::shouldNotHaveReceived('call', function ($command) {
-        return $command === 'snipeit:backup';
+        return $command === 'ams:backup';
     });
 });
 
@@ -75,7 +75,7 @@ test('request with run-backup is rejected when the shared backup lock is held', 
         ]);
 
     Artisan::shouldNotHaveReceived('call', function ($command) {
-        return $command === 'snipeit:backup';
+        return $command === 'ams:backup';
     });
 });
 
@@ -92,7 +92,7 @@ test('owner with run-backup on their own import fires one backup, stamps the row
     );
 
     Artisan::shouldHaveReceived('call')
-        ->withArgs(fn (...$args) => ($args[0] ?? null) === 'snipeit:backup')
+        ->withArgs(fn (...$args) => ($args[0] ?? null) === 'ams:backup')
         ->once();
 
     // Deliberately NOT running backup:clean from this path: Spatie's
@@ -125,7 +125,7 @@ test('second run-backup call on an already-stamped import does not fire another 
     );
 
     Artisan::shouldNotHaveReceived('call', function ($command) {
-        return in_array($command, ['snipeit:backup', 'backup:clean'], true);
+        return in_array($command, ['ams:backup', 'backup:clean'], true);
     });
 
     expect($import->fresh()->pre_import_backup_at->equalTo($stampedAt))->toBeTrue();
@@ -144,7 +144,7 @@ test('request without run-backup does not touch the backup lock', function () {
     );
 
     Artisan::shouldNotHaveReceived('call', function ($command) {
-        return $command === 'snipeit:backup';
+        return $command === 'ams:backup';
     });
 
     expect(Cache::store('file')->has(LOCK_KEY))->toBeFalse();

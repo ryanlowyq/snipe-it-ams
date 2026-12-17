@@ -2,7 +2,7 @@
 
 namespace Tests\Feature\Mcp;
 
-use App\Mcp\Servers\SnipeMCPServer;
+use App\Mcp\Servers\AmsMCPServer;
 use App\Mcp\Tools\ListConsumablesTool;
 use App\Models\Category;
 use App\Models\Company;
@@ -201,7 +201,7 @@ class ListConsumablesToolTest extends TestCase
     {
         config(['app.debug' => false]);
 
-        $response = SnipeMCPServer::tool(ListConsumablesTool::class, [
+        $response = AmsMCPServer::tool(ListConsumablesTool::class, [
             'company_name' => 'Unknown Consumable Company',
         ]);
 

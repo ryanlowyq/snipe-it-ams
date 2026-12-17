@@ -450,7 +450,7 @@ trait Searchable
         // Set filter. Same frontend widget shape as enum (multi-
         // select from fixed option list), but the stored column
         // holds a comma-joined set of tokens like
-        // "RAM, Monitor, Keyboard" (Snipe-IT writes custom-field
+        // "RAM, Monitor, Keyboard" (AMS writes custom-field
         // checkbox values via `implode(', ', $values)`). Match per
         // value with CONCAT-wrap + positional LIKE so a search for
         // "RAM" doesn't false-match "DRAM, Monitor". Portable across
@@ -543,7 +543,7 @@ trait Searchable
         }
 
         // Check if this is a custom field (only for Assets - for *now*).
-        // Only db_column keys (e.g. "_snipeit_cpu_4") are accepted to avoid
+        // Only db_column keys (e.g. "_ams_cpu_4") are accepted to avoid
         // collisions with standard attributes or relation filter keys.
         if ($this instanceof Asset) {
             $dbColumn = $this->resolveCustomFieldDbColumn($filterKey);
@@ -1570,7 +1570,7 @@ trait Searchable
     /**
      * Whitelist of advanced-search filter keys whose column stores
      * a comma-joined SET of tokens rather than a single value.
-     * Snipe-IT writes custom-field checkbox-element values as
+     * AMS writes custom-field checkbox-element values as
      * `implode(', ', $values)` so a stored string looks like
      * "RAM, Monitor, Keyboard". The frontend widget is identical to
      * enum (multi-select from a fixed option list), but the backend
@@ -2054,7 +2054,7 @@ trait Searchable
     /**
      * Resolve a filter key to the actual database column name for a custom field.
      *
-     * Accepts only raw db_column slugs (e.g. "_snipeit_cpu_4") as filter keys.
+     * Accepts only raw db_column slugs (e.g. "_ams_cpu_4") as filter keys.
      *
      * Returns null when the key cannot be matched to any known custom field.
      *
@@ -2068,7 +2068,7 @@ trait Searchable
 
         $map = $this->buildCustomFieldFilterMap();
 
-        // Exact match on db_column (e.g. "_snipeit_cpu_4") only.
+        // Exact match on db_column (e.g. "_ams_cpu_4") only.
         return $map[$filterKey] ?? null;
     }
 
@@ -2106,7 +2106,7 @@ trait Searchable
      * Build a lookup map for custom field filter resolution.
      *
      * The returned array contains db_column entries only:
-     *   - db_column (exact) → db_column, e.g. "_snipeit_cpu_4" => "_snipeit_cpu_4"
+     *   - db_column (exact) → db_column, e.g. "_ams_cpu_4" => "_ams_cpu_4"
      *
      * Results are cached statically for the duration of the request.
      * Call flushCustomFieldFilterMap() to reset the cache (useful in tests).
@@ -2129,7 +2129,7 @@ trait Searchable
                 ->each(function (CustomField $field) use (&$map): void {
                     $dbColumn = $field->db_column;
 
-                    // Exact db_column key (e.g. "_snipeit_cpu_4")
+                    // Exact db_column key (e.g. "_ams_cpu_4")
                     $map[$dbColumn] = $dbColumn;
                 });
         } catch (\Exception $e) {

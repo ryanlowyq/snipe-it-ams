@@ -12,7 +12,7 @@ use LogicException;
  *
  * The using model declares its storage once:
  *
- *     class User extends SnipeModel
+ *     class User extends AmsModel
  *     {
  *         use HasImageUpload;
  *

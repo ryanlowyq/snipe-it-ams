@@ -13,7 +13,7 @@ use Illuminate\Support\Facades\Log;
 /**
  * Mosyle adapter. Pulls device inventory from a Mosyle Manager v2
  * tenant via the Mosyle API and normalizes it into HostInventoryRecord
- * objects. Also pushes Snipe-IT-authoritative asset_tag back via
+ * objects. Also pushes AMS-authoritative asset_tag back via
  * Mosyle's /devices elements endpoint.
  *
  * Business v1 (businessapi.mosyle.com/v1) uses a different endpoint
@@ -30,7 +30,7 @@ class MosyleAdapter extends PushableSyncAdapter
      * Per-category-selector config keys -> friendly display name. Same
      * split pattern as ABM: Mosyle's device_type is a four-value enum
      * (mac / ios / tvos / visionos) but admins usually want MacBook vs.
-     * iMac/Mini/Studio/Pro in separate Snipe-IT categories, and iPhone
+     * iMac/Mini/Studio/Pro in separate AMS categories, and iPhone
      * vs. iPad in separate ones too. categoryConfigKeyForRecord()
      * encodes the device_type + model prefix mapping below. Issue
      * #19884.
@@ -446,7 +446,7 @@ class MosyleAdapter extends PushableSyncAdapter
     }
 
     /**
-     * Push Snipe-IT asset_tag back to Mosyle. Mosyle's write API is
+     * Push AMS asset_tag back to Mosyle. Mosyle's write API is
      * POST /devices with an `elements` array keyed by `serialnumber`.
      * Mosyle also accepts UDID, but serial is what we cached from pull
      * and is more stable across re-enrollment.

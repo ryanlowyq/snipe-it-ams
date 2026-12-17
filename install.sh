@@ -8,6 +8,6 @@ if [ "$(id -u)" != "0" ]; then
     fi
 fi
 
-wget https://raw.githubusercontent.com/grokability/snipe-it/master/snipeit.sh
-chmod 744 snipeit.sh
-./snipeit.sh 2>&1 | tee -a /var/log/snipeit-install.log
+wget https://raw.githubusercontent.com/ryanlowyq/snipe-it-ams/master/ams.sh
+chmod 744 ams.sh
+./ams.sh 2>&1 | tee -a /var/log/ams-install.log

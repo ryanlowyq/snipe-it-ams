@@ -57,7 +57,7 @@ return [
     | messages sent by your application. Alternative mailers may be setup
     | and used as needed; however, this mailer will be used by default.
     |
-    | Previous versions of Snipe-IT and Laravel used SwiftMailer, which used
+    | Previous versions of AMS and Laravel used SwiftMailer, which used
     | MAIL_DRIVER instead of MAIL_MAILER. In order to not break existing
     | installations, we'll accept both
     |
@@ -110,7 +110,7 @@ return [
             | stay compatible with the Mailgun e-mail application by default.
             |
             */
-            
+
             'port' => (int) env('MAIL_PORT', 587),
 
             /*
@@ -279,7 +279,7 @@ return [
             |--------------------------------------------------------------------------
             |
             | This can be found on the Overview page for the Entra App Registration
-            | you created for Snipe_IT.
+            | you created for AMS.
             |
             */
             'client_id' => env('MICROSOFT_GRAPH_CLIENT_ID'),

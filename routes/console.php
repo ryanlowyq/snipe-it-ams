@@ -18,9 +18,9 @@ Artisan::command('inspire', function () {
     $this->comment(Inspiring::quote());
 })->purpose('Display an inspiring quote');
 
-Artisan::command('snipeit:travisci-install', function () {
+Artisan::command('ams:travisci-install', function () {
     if (! Setting::setupCompleted()) {
-        $settings = new Setting();
+        $settings = new Setting;
         $settings->site_name = 'test-ci';
         $settings->alert_email = 'test@example.com';
         $settings->alerts_enabled = 1;

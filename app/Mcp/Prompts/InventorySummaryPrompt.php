@@ -12,7 +12,7 @@ use Laravel\Mcp\Server\Prompts\Argument;
 #[Name('inventory_summary')]
 #[Title('Inventory Summary')]
 #[Description('Produce a high-level inventory count by category, broken down by deployment status')]
-class InventorySummaryPrompt extends SnipePrompt
+class InventorySummaryPrompt extends AmsPrompt
 {
     public function handle(Request $request): Response
     {

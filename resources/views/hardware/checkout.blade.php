@@ -71,7 +71,7 @@
                         name="requestable"
                         :label="trans('admin/hardware/general.requestable')"
                         :item="$asset"
-                        data-user-preference-key="snipeit.checkout.requestable_default.{{ auth()->id() ?? 'guest' }}"
+                        data-user-preference-key="ams.checkout.requestable_default.{{ auth()->id() ?? 'guest' }}"
                         data-had-old-input="{{ ((bool) old('requestable', false)) || session()->has('_old_input.requestable') ? '1' : '0' }}"
                     />
 
@@ -130,7 +130,7 @@
                         name="note"
                     >
                         <x-slot:input>
-                            <textarea class="col-md-6 form-control" id="note" name="note" @required($snipeSettings->require_checkinout_notes)>{{ old('note', $asset->note) }}</textarea>
+                            <textarea class="col-md-6 form-control" id="note" name="note" @required($amsSettings->require_checkinout_notes)>{{ old('note', $asset->note) }}</textarea>
                         </x-slot:input>
                     </x-form.row>
 

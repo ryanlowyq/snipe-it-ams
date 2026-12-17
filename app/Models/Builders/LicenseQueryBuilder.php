@@ -119,7 +119,7 @@ class LicenseQueryBuilder extends Builder
      *
      * PostgreSQL note: references a SELECT-list alias inside a
      * compound ORDER BY expression, which PostgreSQL rejects per SQL
-     * standard. Snipe-IT officially supports MySQL/MariaDB and tests
+     * standard. AMS officially supports MySQL/MariaDB and tests
      * on SQLite (both allow this). Moving to PostgreSQL would require
      * inlining the subquery or wrapping the query in an outer SELECT.
      */

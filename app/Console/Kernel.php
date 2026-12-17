@@ -16,30 +16,30 @@ class Kernel extends ConsoleKernel
     protected function schedule(Schedule $schedule)
     {
         if (Setting::getSettings()?->alerts_enabled === 1) {
-            $schedule->command('snipeit:inventory-alerts')->daily();
-            $schedule->command('snipeit:expiring-alerts')->daily();
-            $schedule->command('snipeit:expected-checkin')->daily();
-            $schedule->command('snipeit:upcoming-audits')->daily();
+            $schedule->command('ams:inventory-alerts')->daily();
+            $schedule->command('ams:expiring-alerts')->daily();
+            $schedule->command('ams:expected-checkin')->daily();
+            $schedule->command('ams:upcoming-audits')->daily();
         }
-        $schedule->command('snipeit:backup')->weekly();
+        $schedule->command('ams:backup')->weekly();
         $schedule->command('backup:clean')->daily();
         $schedule->command('auth:clear-resets')->everyFifteenMinutes();
         $schedule->command('saml:clear_expired_nonces')->weekly();
 
-        $schedule->command('snipeit:pull-inventory')
+        $schedule->command('ams:pull-inventory')
             ->daily()
             ->withoutOverlapping();
 
         // Push runs a few hours offset from the pull so the two
         // don't stack on a single Laravel scheduler tick if a slow
         // adapter's pull runs long.
-        $schedule->command('snipeit:push-inventory')
+        $schedule->command('ams:push-inventory')
             ->dailyAt('03:00')
             ->withoutOverlapping();
 
         // Deletes pending / rejected MCP OAuth clients older than 30
         // days
-        $schedule->command('snipeit:prune-pending-oauth-clients')
+        $schedule->command('ams:prune-pending-oauth-clients')
             ->dailyAt('03:15')
             ->withoutOverlapping();
     }

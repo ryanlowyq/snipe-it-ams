@@ -32,7 +32,7 @@ class McpScopeHandshakeMiddlewareTest extends TestCase
 
     public function test_request_with_no_token_passes_through(): void
     {
-        $request = Request::create('/mcp/snipe-it', 'POST');
+        $request = Request::create('/mcp/ams', 'POST');
 
         $response = $this->runMiddleware($request);
 
@@ -44,7 +44,7 @@ class McpScopeHandshakeMiddlewareTest extends TestCase
     {
         $this->actingAsForApi(User::factory()->create(), [McpScope::Read->value]);
 
-        $request = Request::create('/mcp/snipe-it', 'POST');
+        $request = Request::create('/mcp/ams', 'POST');
         $request->setUserResolver(fn () => auth()->user());
 
         $response = $this->runMiddleware($request);
@@ -56,7 +56,7 @@ class McpScopeHandshakeMiddlewareTest extends TestCase
     {
         $this->actingAsForApi(User::factory()->create(), ['*']);
 
-        $request = Request::create('/mcp/snipe-it', 'POST');
+        $request = Request::create('/mcp/ams', 'POST');
         $request->setUserResolver(fn () => auth()->user());
 
         $response = $this->runMiddleware($request);
@@ -70,11 +70,11 @@ class McpScopeHandshakeMiddlewareTest extends TestCase
         // A token with only Session passes the handshake so the
         // client can call tools/list and discover what capability
         // scopes it needs to elevate to. Per-tool enforcement in
-        // SnipeMcpTool still blocks capability calls on a session-
+        // AmsMcpTool still blocks capability calls on a session-
         // only token.
         $this->actingAsForApi(User::factory()->create(), [McpScope::Session->value]);
 
-        $request = Request::create('/mcp/snipe-it', 'POST');
+        $request = Request::create('/mcp/ams', 'POST');
         $request->setUserResolver(fn () => auth()->user());
 
         $response = $this->runMiddleware($request);
@@ -86,7 +86,7 @@ class McpScopeHandshakeMiddlewareTest extends TestCase
     {
         $this->actingAsForApi(User::factory()->create(), []);
 
-        $request = Request::create('/mcp/snipe-it', 'POST');
+        $request = Request::create('/mcp/ams', 'POST');
         $request->setUserResolver(fn () => auth()->user());
 
         $response = $this->runMiddleware($request);
@@ -109,7 +109,7 @@ class McpScopeHandshakeMiddlewareTest extends TestCase
     {
         $this->actingAsForApi(User::factory()->create(), ['some:other:scope', 'another:one']);
 
-        $request = Request::create('/mcp/snipe-it', 'POST');
+        $request = Request::create('/mcp/ams', 'POST');
         $request->setUserResolver(fn () => auth()->user());
 
         $response = $this->runMiddleware($request);
@@ -122,7 +122,7 @@ class McpScopeHandshakeMiddlewareTest extends TestCase
     {
         $this->actingAsForApi(User::factory()->create(), []);
 
-        $request = Request::create('/mcp/snipe-it', 'POST');
+        $request = Request::create('/mcp/ams', 'POST');
         $request->setUserResolver(fn () => auth()->user());
 
         $response = $this->runMiddleware($request);

@@ -236,7 +236,7 @@ class McpOutputSchemaContractTest extends TestCase
         // Issue #20074: tool responses MUST mirror structuredContent into
         // a text content block so clients that read only `content` (Claude
         // Desktop, claude.ai) still receive the payload. The shared
-        // SnipeMcpTool::structuredResponse() helper emits two text blocks:
+        // AmsMcpTool::structuredResponse() helper emits two text blocks:
         // a summary string, then a JSON encoding of the structured payload.
         $contents = $response->responses()->all();
         $this->assertGreaterThanOrEqual(

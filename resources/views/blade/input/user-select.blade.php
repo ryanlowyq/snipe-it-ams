@@ -2,7 +2,7 @@
 
 {{-- companyId scopes the ajax lookup to a specific company (via
      data-company-ids consumed by the js-data-ajax initializer in
-     snipeit.js). excludeId hides a specific user from the list. Used
+     ams.js). excludeId hides a specific user from the list. Used
      by the users/edit page's manager picker so a user can't select
      themselves as their own manager. wrapperId and id default to
      values derived from the name prop, so a manager picker with
@@ -72,7 +72,7 @@
         </div>
     @endunless
 
-    @if ($snipeSettings->full_multiple_companies_support == '1')
+    @if ($amsSettings->full_multiple_companies_support == '1')
         @cannot('superuser')
             <div class="col-md-7 col-md-offset-3">
                 <p class="help-block"><x-icon type="tip" /> {{ trans('general.fmcs_select_note') }}</p>

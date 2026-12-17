@@ -412,7 +412,7 @@ return [
     'integration_settings' => 'Integration Settings',
     'integration_settings_help' => 'Configure webhook settings for this company.',
     'webhook_msg_note' => 'O notificare va fi trimisă prin webhook',
-    'webhook_test_msg' => 'Salut! Se pare că integrarea ta :app cu Snipe-IT funcționează!',
+    'webhook_test_msg' => 'Salut! Se pare că integrarea ta :app cu AMS funcționează!',
     'some_features_disabled' => 'Modul DEMO: Unele caracteristici sunt dezactivate pentru această instalare.',
     'site_name' => 'Nume site',
     'state' => 'Judet',

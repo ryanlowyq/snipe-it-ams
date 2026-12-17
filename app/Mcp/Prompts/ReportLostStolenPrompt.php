@@ -17,7 +17,7 @@ use Laravel\Mcp\Server\Prompts\Argument;
 #[Name('report_lost_stolen')]
 #[Title('Report Lost or Stolen Asset')]
 #[Description('Document the circumstances of a lost or stolen asset, update its status, and note the last known assignee')]
-class ReportLostStolenPrompt extends SnipePrompt
+class ReportLostStolenPrompt extends AmsPrompt
 {
     public function handle(Request $request): Response
     {

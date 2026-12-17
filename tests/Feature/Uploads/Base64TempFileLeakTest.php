@@ -10,7 +10,7 @@ class Base64TempFileLeakTest extends TestCase
 {
     public function test_invalid_base64_input_does_not_create_a_tempfile(): void
     {
-        $prefix = 'snipeleak_'.bin2hex(random_bytes(6));
+        $prefix = 'amsleak_'.bin2hex(random_bytes(6));
 
         $request = Base64LeakProbeRequest::make($prefix, 'not-a-data-uri');
         $request->triggerPrepareForValidation();
@@ -27,7 +27,7 @@ class Base64TempFileLeakTest extends TestCase
         // Early-return path: no base64 value in the field at all. This
         // already short-circuited pre-fix, but the test documents the
         // intended behavior now that the invalid-string path matches.
-        $prefix = 'snipeleak_'.bin2hex(random_bytes(6));
+        $prefix = 'amsleak_'.bin2hex(random_bytes(6));
 
         $request = Base64LeakProbeRequest::make($prefix, '');
         $request->triggerPrepareForValidation();
@@ -47,7 +47,7 @@ class Base64TempFileLeakTest extends TestCase
         // cleanup for this file fires at PHP shutdown, which happens
         // after this test method returns, so we only assert that the
         // tempfile exists while the request is live.
-        $prefix = 'snipeleak_'.bin2hex(random_bytes(6));
+        $prefix = 'amsleak_'.bin2hex(random_bytes(6));
         $dataUri = 'data:text/plain;base64,'.base64_encode('hello');
 
         $request = Base64LeakProbeRequest::make($prefix, $dataUri);

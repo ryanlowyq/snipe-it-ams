@@ -12,7 +12,7 @@ use Illuminate\Support\Facades\Log;
 /**
  * SOTI MobiControl sync adapter. Pulls managed-device inventory from a
  * MobiControl tenant and normalizes it into HostInventoryRecord objects.
- * Also pushes Snipe-IT's asset_tag back to the vendor as a named custom
+ * Also pushes AMS's asset_tag back to the vendor as a named custom
  * attribute on the device.
  *
  * Auth: OAuth 2.0 Resource Owner Password Credentials grant. See
@@ -28,16 +28,16 @@ use Illuminate\Support\Facades\Log;
  *
  * Push: SOTI does not expose a first-class per-device `asset_tag`
  * field. Instead, every device carries a `CustomAttributes` array of
- * tenant-defined named slots, and the push path writes Snipe-IT's
+ * tenant-defined named slots, and the push path writes AMS's
  * asset_tag into one of those slots. The operator creates a custom
- * attribute (e.g. `SnipeAssetTag`) in the SOTI tenant's attribute
+ * attribute (e.g. `AmsAssetTag`) in the SOTI tenant's attribute
  * schema and pastes the attribute name into the adapter settings.
  * See the `push_custom_attribute` schema field and the `dispatchPush`
  * implementation.
  *
  * Group scoping: SOTI's device groups are a hierarchical tree that
  * admins use for per-business-unit segregation. Exposed as the vendor
- * group dimension so each group maps to a Snipe-IT company via the
+ * group dimension so each group maps to a AMS company via the
  * group-mapping UI.
  *
  * SOTI API docs: https://soti.net/mc/help/v15.2/en/adminutility/tools/restapi.html
@@ -262,7 +262,7 @@ class SotiMobiControlAdapter extends PushableSyncAdapter
     /**
      * Push is only enabled once the operator names a custom attribute to
      * write into. Without that setting we have nowhere to put the value
-     * and the Snipe-IT UI would offer a no-op toggle.
+     * and the AMS UI would offer a no-op toggle.
      */
     public function canPush(): bool
     {
@@ -277,7 +277,7 @@ class SotiMobiControlAdapter extends PushableSyncAdapter
     }
 
     /**
-     * Snipe-IT asset_tag flows to the SOTI custom attribute the admin
+     * AMS asset_tag flows to the SOTI custom attribute the admin
      * named in settings. The attribute must already exist in the SOTI
      * tenant's attribute schema.
      *

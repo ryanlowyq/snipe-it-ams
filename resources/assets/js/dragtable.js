@@ -125,7 +125,7 @@
             if (this.options.excludeFooter) {
                 thtb = thtb.not('tfoot');
             }
-            // Snipe-IT: bs-table persists column order in localStorage. When the
+            // AMS: bs-table persists column order in localStorage. When the
             // column set changes between sessions (columns added / removed /
             // renamed), saved target indices can point past the current column
             // count, leaving col2 shorter than col1 — swapNodes then de-references
@@ -184,16 +184,16 @@
                 // do reorganisation asynchronous
                 // for chrome a little bit more than 1 ms because we want to force a rerender
                 _this.originalTable.endIndex = _this.sortableTable.movingRow.prevAll().length + 1;
-                // Snipe-IT: lock the computed drop position to the NON-sticky
+                // AMS: lock the computed drop position to the NON-sticky
                 // range. jQuery UI sortable's `items` filter only restricts which
                 // children can be dragged, not where a dragged item can land.
                 // Without this, a non-sticky column dropped near the edge of the
                 // overlay lands in a DOM slot before a sticky-left or after a
                 // sticky-right column, breaking the CSS nth-child pin on
-                // snipe-table--sticky-left-N / --sticky-right-N tables.
+                // ams-table--sticky-left-N / --sticky-right-N tables.
                 var tableClasses = _this.originalTable.el[0].className || '';
-                var leftStickyMatch = tableClasses.match(/snipe-table--sticky-left-(\d+)/);
-                var rightStickyMatch = tableClasses.match(/snipe-table--sticky-right-(\d+)/);
+                var leftStickyMatch = tableClasses.match(/ams-table--sticky-left-(\d+)/);
+                var rightStickyMatch = tableClasses.match(/ams-table--sticky-right-(\d+)/);
                 var leftStickyCount = leftStickyMatch ? parseInt(leftStickyMatch[1], 10) : 0;
                 var rightStickyCount = rightStickyMatch ? parseInt(rightStickyMatch[1], 10) : 0;
                 if (leftStickyCount > 0 || rightStickyCount > 0) {

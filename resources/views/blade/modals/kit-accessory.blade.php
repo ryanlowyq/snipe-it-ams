@@ -1,4 +1,4 @@
-{{-- $kitId is passed by ModalController::show. See snipeit_modals.js. --}}
+{{-- $kitId is passed by ModalController::show. See ams_modals.js. --}}
 <x-modals
     :title="trans('admin/kits/general.append_accessory')"
     :action="route('api.kits.accessories.store', $kitId)"

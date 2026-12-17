@@ -1,4 +1,4 @@
-{{-- Action URL is set per-click by snipeit.js from the trigger button's
+{{-- Action URL is set per-click by ams.js from the trigger button's
      data-request-url. Same shape as the adjust-quantity modal so the
      moving parts stay familiar. --}}
 <x-modals
@@ -15,7 +15,7 @@
     </x-slot:header>
 
     {{-- Snapshot of the tab the user was on when they
-         opened the modal. Snipeit.js reads the enclosing
+         opened the modal. ams.js reads the enclosing
          .tab-pane on click and writes its id here so the
          controller can restore the same tab on the
          post-submit redirect. --}}

@@ -16,12 +16,12 @@ class PullInventory extends Command
 {
     use LocksLongRunningOperation;
 
-    protected $signature = 'snipeit:pull-inventory
+    protected $signature = 'ams:pull-inventory
         {adapter? : The adapter instance slug. Omit to pull every enabled instance.}
-        {--dry-run : Fetch and log each normalized record but do not create, update, or link any Snipe-IT assets. Overrides the per-instance pull_dry_run config for this one run.}
+        {--dry-run : Fetch and log each normalized record but do not create, update, or link any AMS assets. Overrides the per-instance pull_dry_run config for this one run.}
         {--limit= : Stop after processing this many records per adapter. Useful for sanity-checking a dry run on a large fleet without waiting for a full pull.}';
 
-    protected $description = 'Pull host inventory from configured sync-adapter instances and upsert as Snipe-IT assets.';
+    protected $description = 'Pull host inventory from configured sync-adapter instances and upsert as AMS assets.';
 
     private const TABLE_HEADERS = ['Adapter', 'Status', 'Synced', 'Skipped', 'Errors', 'Elapsed'];
 

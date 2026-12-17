@@ -2,7 +2,7 @@
 
 namespace App\Policies;
 
-class StatuslabelPolicy extends SnipePermissionsPolicy
+class StatuslabelPolicy extends AmsPermissionsPolicy
 {
     protected function columnName()
     {

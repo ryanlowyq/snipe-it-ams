@@ -3,8 +3,8 @@
 namespace App\Mcp\Tools;
 
 use App\Enums\McpScope;
+use App\Mcp\Traits\AmsMcpTool;
 use App\Mcp\Traits\ResolvesForeignKeyByName;
-use App\Mcp\Traits\SnipeMcpTool;
 use App\Models\Company;
 use App\Models\Department;
 use App\Models\Location;
@@ -22,11 +22,11 @@ use Laravel\Mcp\Server\Tool;
 
 #[Name('create_department')]
 #[Title('Create Department')]
-#[Description('Create a new Snipe-IT department')]
+#[Description('Create a new AMS department')]
 class CreateDepartmentTool extends Tool
 {
+    use AmsMcpTool;
     use ResolvesForeignKeyByName;
-    use SnipeMcpTool;
 
     /**
      * @var list<array{0: string, 1: string, 2: class-string<\Illuminate\Database\Eloquent\Model>}>

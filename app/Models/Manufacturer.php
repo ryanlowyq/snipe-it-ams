@@ -18,7 +18,7 @@ use Watson\Validating\ValidatingTrait;
 /**
  * @mixin IdeHelperManufacturer
  */
-class Manufacturer extends SnipeModel implements Importable
+class Manufacturer extends AmsModel implements Importable
 {
     use HasFactory;
 

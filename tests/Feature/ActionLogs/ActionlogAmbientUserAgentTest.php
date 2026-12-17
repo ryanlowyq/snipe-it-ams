@@ -33,7 +33,7 @@ class ActionlogAmbientUserAgentTest extends TestCase
             function () use (&$asset) {
                 $asset = Asset::factory()->create();
             },
-            userAgent: 'Snipe-IT sync: test',
+            userAgent: 'AMS sync: test',
         );
 
         $log = Actionlog::query()
@@ -43,7 +43,7 @@ class ActionlogAmbientUserAgentTest extends TestCase
             ->first();
 
         $this->assertNotNull($log);
-        $this->assertSame('Snipe-IT sync: test', $log->user_agent);
+        $this->assertSame('AMS sync: test', $log->user_agent);
         $this->assertSame('sync:test', $log->action_source);
     }
 
@@ -85,7 +85,7 @@ class ActionlogAmbientUserAgentTest extends TestCase
         Actionlog::withActionSource(
             'sync:test',
             fn () => null,
-            userAgent: 'Snipe-IT sync: test',
+            userAgent: 'AMS sync: test',
         );
 
         // After the scope exits, a subsequent log must go back to

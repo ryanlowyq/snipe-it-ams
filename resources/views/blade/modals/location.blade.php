@@ -1,4 +1,4 @@
-{{-- See snipeit_modals.js for what powers this --}}
+{{-- See ams_modals.js for what powers this --}}
 <x-modals
     :title="trans('admin/locations/table.create')"
     :action="route('api.locations.store')"
@@ -10,7 +10,7 @@
          first company. When enabled we submit company_id as a hidden
          field and skip the picker. Otherwise the user picks the
          company via select2. --}}
-    @if (($snipeSettings->scope_locations_fmcs == '1') && (auth()->user()->companies->isNotEmpty()))
+    @if (($amsSettings->scope_locations_fmcs == '1') && (auth()->user()->companies->isNotEmpty()))
         <input type="hidden" name="company_id" id="modal-company_id" value="{{ auth()->user()->companies->first()->id }}">
     @else
         {{-- Explicit id so the modal's company picker doesn't collide with

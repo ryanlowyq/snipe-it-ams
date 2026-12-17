@@ -3,7 +3,7 @@
 namespace App\Mcp\Tools;
 
 use App\Enums\McpScope;
-use App\Mcp\Traits\SnipeMcpTool;
+use App\Mcp\Traits\AmsMcpTool;
 use App\Models\Actionlog;
 use App\Models\Asset;
 use Illuminate\Contracts\JsonSchema\JsonSchema;
@@ -18,10 +18,10 @@ use Laravel\Mcp\Server\Tool;
 
 #[Name('add_asset_note')]
 #[Title('Add Asset Note')]
-#[Description('Add a manual note to a Snipe-IT asset identified by asset tag, serial number, or numeric ID')]
+#[Description('Add a manual note to a AMS asset identified by asset tag, serial number, or numeric ID')]
 class AddAssetNoteTool extends Tool
 {
-    use SnipeMcpTool;
+    use AmsMcpTool;
 
     public function handle(Request $request): ResponseFactory
     {

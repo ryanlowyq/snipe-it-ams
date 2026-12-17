@@ -37,7 +37,7 @@ use TypeError;
 
 /**
  * This class controls all actions related to assets for
- * the Snipe-IT Asset Management application.
+ * the AMS Asset Management application.
  *
  * @version    v1.0
  *
@@ -579,7 +579,7 @@ class AssetsController extends Controller
         }
 
         // Note: the image file is deliberately preserved across this
-        // soft-delete. Snipe-IT's `snipeit:purge` command permanently
+        // soft-delete. AMS's `ams:purge` command permanently
         // removes it later when the row is force-deleted. Keeping the
         // file here means a restored soft-deleted row still has its
         // image.
@@ -854,7 +854,7 @@ class AssetsController extends Controller
     public function audit(Asset $asset): View|RedirectResponse
     {
         $this->authorize('audit', Asset::class);
-        // Per-instance authorize so SnipePermissionsPolicy::before()
+        // Per-instance authorize so AmsPermissionsPolicy::before()
         // runs Company::isCurrentUserHasAccess($asset) at the policy
         // layer instead of leaving FMCS scoping solely to the route-
         // model-binding + CompanyableScope combo.

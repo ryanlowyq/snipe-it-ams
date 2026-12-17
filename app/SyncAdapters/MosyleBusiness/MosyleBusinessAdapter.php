@@ -13,7 +13,7 @@ use Illuminate\Support\Facades\Log;
 /**
  * Mosyle Business adapter. Pulls device inventory from a Mosyle
  * Business v1 tenant and normalizes it into HostInventoryRecord
- * objects. Also pushes Snipe-IT-authoritative asset_tag and composed
+ * objects. Also pushes AMS-authoritative asset_tag and composed
  * notes back via Mosyle's dispatcher-style /devices endpoint.
  *
  * Sibling to MosyleAdapter (Manager v2). The two share almost all of
@@ -295,7 +295,7 @@ class MosyleBusinessAdapter extends PushableSyncAdapter
     }
 
     /**
-     * Push Snipe-IT asset_tag (and optionally composed notes) back
+     * Push AMS asset_tag (and optionally composed notes) back
      * to Mosyle Business. Both land in a single update_device call
      * because the dispatcher accepts multiple writable fields in one
      * payload.

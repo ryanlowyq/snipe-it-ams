@@ -75,12 +75,12 @@ class FixUtf8CustomFieldColumnNames extends Migration
     public function down()
     {
         // In the up method above, updateLegacyColumnName is called and custom fields in the assets table are prefixed
-        // with "_snipe_it_", suffixed with "_{id of the CustomField}", and stored in custom_fields.db_column.
+        // with "_ams_", suffixed with "_{id of the CustomField}", and stored in custom_fields.db_column.
         // The following reverses those changes.
         foreach (CustomField::all() as $field) {
             $currentColumnName = $field->db_column;
 
-            // "_snipeit_imei_1" becomes "_snipeit_imei"
+            // "_ams_imei_1" becomes "_ams_imei"
             $legacyColumnName = (string) Str::of($currentColumnName)->replaceMatches('/_(\d)+$/', '');
 
             if (Schema::hasColumn(CustomField::$table_name, $currentColumnName)) {

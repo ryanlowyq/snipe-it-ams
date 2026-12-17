@@ -155,7 +155,7 @@ class AuditFileStorageTest extends TestCase
         $publicDisk->put(FileStorage::Assets->publicPath().'orphan-one.png', 'bytes');
         $publicDisk->put(FileStorage::Assets->publicPath().'orphan-two.png', 'bytes');
 
-        $this->artisan('snipeit:audit-file-storage', [
+        $this->artisan('ams:audit-file-storage', [
             '--direction' => 'orphan',
             '--only' => 'images',
             '--delete' => true,
@@ -176,7 +176,7 @@ class AuditFileStorageTest extends TestCase
         $publicDisk->put(FileStorage::Assets->publicPath().'claimed.png', 'bytes');
         Asset::factory()->create(['image' => 'claimed.png']);
 
-        $this->artisan('snipeit:audit-file-storage', [
+        $this->artisan('ams:audit-file-storage', [
             '--direction' => 'both',
             '--only' => 'images',
             '--delete' => true,
@@ -254,7 +254,7 @@ class AuditFileStorageTest extends TestCase
     private function runAudit(array $parameters): void
     {
         $parameters['--csv'] = $this->tempCsvPath();
-        $this->artisan('snipeit:audit-file-storage', $parameters)->assertExitCode(0);
+        $this->artisan('ams:audit-file-storage', $parameters)->assertExitCode(0);
     }
 
     private function tempCsvPath(): string

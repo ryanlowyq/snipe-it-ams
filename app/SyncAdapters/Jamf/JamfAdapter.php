@@ -15,7 +15,7 @@ use Illuminate\Support\Facades\Log;
  * normalizes it into HostInventoryRecord objects. Authenticates via
  * OAuth 2.0 client credentials against Jamf Pro's /api/oauth/token
  * endpoint (Jamf Pro does not issue long-lived personal tokens, so
- * this is the only workable flow). Also pushes Snipe-IT-authoritative
+ * this is the only workable flow). Also pushes AMS-authoritative
  * fields (asset_tag today) back to Jamf via the
  * /api/v1/computers-inventory-detail/{id} PATCH endpoint using the
  * same exchanged bearer.
@@ -292,7 +292,7 @@ class JamfAdapter extends PushableSyncAdapter
      * hardware identifier into jamf_model_identifier, so the lookup
      * is unified here. hardwareModel ends up as the AssetModel name
      * (Jamf's model string is already the marketing-ish shape
-     * admins see in Snipe-IT today).
+     * admins see in AMS today).
      *
      * @param  array<string, bool>  $handled
      * @return array<string, bool>
@@ -531,7 +531,7 @@ class JamfAdapter extends PushableSyncAdapter
     }
 
     /**
-     * Push Snipe-IT-authoritative fields to Jamf Pro via the newer
+     * Push AMS-authoritative fields to Jamf Pro via the newer
      * JSON detail endpoint. The payload uses Jamf's nested-object
      * shape (assetTag lives inside general per the ComputerGeneralUpdate
      * schema, not userAndLocation), so sourceFieldToJamfPath() returns
@@ -577,8 +577,8 @@ class JamfAdapter extends PushableSyncAdapter
         // Mobile Jamf devices are pull-only in this adapter. The push
         // path only runs against /api/v1/computers-inventory-detail, so
         // short-circuit on the `mobile:` prefix the mobile normalizer
-        // writes. Snipe-IT-authoritative fields on a mobile asset stay
-        // local to Snipe-IT.
+        // writes. AMS-authoritative fields on a mobile asset stay
+        // local to AMS.
         if (str_starts_with($externalSource->external_id, 'mobile:')) {
             return;
         }

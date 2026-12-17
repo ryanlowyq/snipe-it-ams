@@ -12,7 +12,7 @@ use Laravel\Mcp\Server\Prompts\Argument;
 #[Name('bulk_cleanup')]
 #[Title('Bulk Cleanup')]
 #[Description('Safely delete multiple records matching a filter. Walks through preview, admin confirmation, and committed deletion inside a single DB transaction.')]
-class BulkCleanupPrompt extends SnipePrompt
+class BulkCleanupPrompt extends AmsPrompt
 {
     public function handle(Request $request): Response
     {
@@ -24,7 +24,7 @@ class BulkCleanupPrompt extends SnipePrompt
         $reasonText = $reason ? "The admin's stated reason is: \"{$reason}\". Pass this exact string as the `reason` argument on the commit call so every action log entry carries it." : 'No reason was provided. You may ask the admin for one before committing, or pass through without a reason argument if they say to proceed anyway.';
 
         $prompt = <<<TEXT
-        You are helping a Snipe-IT administrator safely delete multiple :entity_type: records in bulk.
+        You are helping a AMS administrator safely delete multiple :entity_type: records in bulk.
 
         Target entity type: {$entityType}
         Delete tool to use: {$toolName}
@@ -62,7 +62,7 @@ class BulkCleanupPrompt extends SnipePrompt
         Step 6. Report the final result. Include:
           - How many rows deleted
           - Any that failed at commit time and why
-          - A reminder that Snipe-IT soft-deletes have no retention cap, so restore_{$entityType} stays available on every removed row until an admin manually purges it
+          - A reminder that AMS soft-deletes have no retention cap, so restore_{$entityType} stays available on every removed row until an admin manually purges it
 
         Guardrails:
           - Never call {$toolName} with `dry_run=false` on the first invocation of this flow. The preview step is mandatory.

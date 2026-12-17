@@ -43,7 +43,7 @@ use ZipArchive;
 
 /**
  * This controller handles all actions related to Settings for
- * the Snipe-IT Asset Management application.
+ * the AMS Asset Management application.
  *
  * @version    v1.0
  */
@@ -277,7 +277,7 @@ class SettingsController extends Controller
             $setting->link_dark_color = $request->input('link_dark_color', '#5fa4cc');
             $setting->nav_link_color = $request->input('nav_link_color', '#FFFFFF');
 
-            $setting->site_name = $request->input('site_name', 'Snipe-IT');
+            $setting->site_name = $request->input('site_name', config('app.name'));
             $setting->custom_css = $request->input('custom_css');
 
             // Logo upload
@@ -970,7 +970,7 @@ class SettingsController extends Controller
         }
 
         try {
-            Artisan::call('snipeit:backup', ['--filename' => 'manual-backup-'.date('Y-m-d-H-i-s')]);
+            Artisan::call('ams:backup', ['--filename' => 'manual-backup-'.date('Y-m-d-H-i-s')]);
             $output = Artisan::output();
 
             // Backup completed
@@ -1147,7 +1147,7 @@ class SettingsController extends Controller
             return redirect()->route('settings.backups.index')->with('error', trans('admin/settings/message.backup.file_not_found'));
         }
 
-        // ZipArchive and snipeit:restore both need a local filesystem path.
+        // ZipArchive and ams:restore both need a local filesystem path.
         // On the local driver, resolve directly to the disk's on-disk path
         // and let the restore CLI read it in place. On any remote driver
         // (s3), stream the archive down to a temp file so downstream code
@@ -1191,11 +1191,11 @@ class SettingsController extends Controller
             // and only then tried to open the archive. An invalid or corrupted
             // upload therefore destroyed the existing database and left the
             // install with an empty migrated schema, while the flow still
-            // reported success because snipeit:restore returns exit 0 on
+            // reported success because ams:restore returns exit 0 on
             // internal errors (see RestoreFromBackup::handle).
             //
             // Refuse to proceed if the PHP zip extension is not loaded. The
-            // downstream snipeit:restore command needs ZipArchive too, so
+            // downstream ams:restore command needs ZipArchive too, so
             // running it without ext-zip would fail after the wipe.
             if (! class_exists(ZipArchive::class)) {
                 Log::error('Restore aborted: PHP zip extension is not loaded, cannot validate archive before wiping database.');
@@ -1227,7 +1227,7 @@ class SettingsController extends Controller
                 : 'backup disk ('.$preRestoreDiskPath.')';
 
             Log::debug('Running pre-restore backup: '.$preRestoreBackupFilename);
-            $preBackupExit = Artisan::call('snipeit:backup', [
+            $preBackupExit = Artisan::call('ams:backup', [
                 '--filename' => $requestedBackupFilename,
                 '--force' => true,
             ]);
@@ -1248,7 +1248,7 @@ class SettingsController extends Controller
 
             if ($request->input('clean')) {
                 Log::debug("Attempting 'clean' - first, guessing prefix...");
-                Artisan::call('snipeit:restore', [
+                Artisan::call('ams:restore', [
                     '--sanitize-guess-prefix' => true,
                     'filename' => $absolutePath,
                 ]);
@@ -1262,11 +1262,11 @@ class SettingsController extends Controller
             Artisan::call('db:wipe', ['--force' => true]);
 
             // run the restore command
-            $restoreExit = Artisan::call('snipeit:restore', $restore_params);
+            $restoreExit = Artisan::call('ams:restore', $restore_params);
             $restoreOutput = Artisan::output();
-            Log::debug('snipeit:restore output: '.$restoreOutput);
+            Log::debug('ams:restore output: '.$restoreOutput);
 
-            // snipeit:restore returns 0 even on some internal errors, so we also
+            // ams:restore returns 0 even on some internal errors, so we also
             // scan its output for its own "Could not access file" / "DB_CONNECTION
             // must be MySQL" style error strings.
             $restoreLooksFailed = $restoreExit !== 0 || str_contains(strtolower($restoreOutput), 'could not access file') || str_contains(strtolower($restoreOutput), 'db_connection must be mysql');
@@ -1328,7 +1328,7 @@ class SettingsController extends Controller
             }
 
             Log::debug('Logging all users out..');
-            Artisan::call('snipeit:global-logout', ['--force' => true]);
+            Artisan::call('ams:global-logout', ['--force' => true]);
 
             DB::table('users')->update(['remember_token' => null]);
             Auth::logout();
@@ -1386,7 +1386,7 @@ class SettingsController extends Controller
                     Log::warning('User ID '.auth()->id().' initiated a PURGE!');
                     // Run a backup immediately before processing
                     Artisan::call('backup:run');
-                    Artisan::call('snipeit:purge', ['--force' => 'true', '--no-interaction' => true]);
+                    Artisan::call('ams:purge', ['--force' => 'true', '--no-interaction' => true]);
                     $output = Artisan::output();
 
                     return redirect()->route('settings.index')

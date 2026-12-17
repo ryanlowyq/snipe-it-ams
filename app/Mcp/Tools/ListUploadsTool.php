@@ -3,7 +3,7 @@
 namespace App\Mcp\Tools;
 
 use App\Enums\McpScope;
-use App\Mcp\Traits\SnipeMcpTool;
+use App\Mcp\Traits\AmsMcpTool;
 use App\Models\Accessory;
 use App\Models\Asset;
 use App\Models\AssetModel;
@@ -30,11 +30,11 @@ use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
 #[Name('list_uploads')]
 #[Title('List Uploads')]
-#[Description('List files uploaded to a Snipe-IT object. Supported types: accessories, assets, companies, components, consumables, departments, licenses, locations, maintenances, models, suppliers, users')]
+#[Description('List files uploaded to a AMS object. Supported types: accessories, assets, companies, components, consumables, departments, licenses, locations, maintenances, models, suppliers, users')]
 #[IsReadOnly]
 class ListUploadsTool extends Tool
 {
-    use SnipeMcpTool;
+    use AmsMcpTool;
 
     private const TYPE_MAP = [
         'accessories' => Accessory::class,

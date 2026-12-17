@@ -4,7 +4,7 @@ namespace App\Policies;
 
 use App\Models\User;
 
-class DepartmentPolicy extends SnipePermissionsPolicy
+class DepartmentPolicy extends AmsPermissionsPolicy
 {
     protected function columnName()
     {

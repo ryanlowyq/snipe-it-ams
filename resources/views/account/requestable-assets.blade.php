@@ -89,7 +89,7 @@
                                 data-bulk-button-id="#bulkAssetEditButton"
                                 data-bulk-form-id="#assetsBulkForm"
                                 id="assetsListingTable"
-                                class="table table-striped snipe-table"
+                                class="table table-striped ams-table"
                                 data-url="{{ route('api.assets.requestable', ['requestable' => true]) }}">
 
                                 <thead>
@@ -131,7 +131,7 @@
                                 data-sort-order="asc"
                                 data-sort-name="name"
                                 id="assetModelsListingTable"
-                                class="table table-striped snipe-table"
+                                class="table table-striped ams-table"
                                 data-url="{{ route('api.assetmodels.requestable') }}">
                                 <thead>
                                     <tr>
@@ -160,7 +160,7 @@
                                 data-sort-order="asc"
                                 data-sort-name="name"
                                 id="accessoriesListingTable"
-                                class="table table-striped snipe-table"
+                                class="table table-striped ams-table"
                                 data-url="{{ route('api.accessories.requestable') }}">
                                 <thead>
                                     <tr>
@@ -190,7 +190,7 @@
                                 data-sort-order="asc"
                                 data-sort-name="name"
                                 id="consumablesListingTable"
-                                class="table table-striped snipe-table"
+                                class="table table-striped ams-table"
                                 data-url="{{ route('api.consumables.requestable') }}">
                                 <thead>
                                     <tr>
@@ -220,7 +220,7 @@
                                 data-sort-order="asc"
                                 data-sort-name="name"
                                 id="componentsListingTable"
-                                class="table table-striped snipe-table"
+                                class="table table-striped ams-table"
                                 data-url="{{ route('api.components.requestable') }}">
                                 <thead>
                                     <tr>
@@ -250,7 +250,7 @@
                                 data-sort-order="asc"
                                 data-sort-name="name"
                                 id="licensesListingTable"
-                                class="table table-striped snipe-table"
+                                class="table table-striped ams-table"
                                 data-url="{{ route('api.licenses.requestable') }}">
                                 <thead>
                                     <tr>

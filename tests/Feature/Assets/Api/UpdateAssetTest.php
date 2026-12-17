@@ -716,6 +716,10 @@ class UpdateAssetTest extends TestCase
 
         // custom field does not exist
         $this->actingAsForApi($user)->patchJson(route('api.assets.update', $asset->id), [
+            '_ams_non_existent_custom_field_50' => 'test attribute',
+        ])->assertStatusMessageIs('error');
+
+        $this->actingAsForApi($user)->patchJson(route('api.assets.update', $asset->id), [
             '_snipeit_non_existent_custom_field_50' => 'test attribute',
         ])->assertStatusMessageIs('error');
     }

@@ -77,7 +77,7 @@ class McpTrustedList implements ValidationRule
     }
 
     /**
-     * Snipe-IT stores schemes bare (no `://`), so this rejects lines
+     * AMS stores schemes bare (no `://`), so this rejects lines
      * that include scheme separators or any other URI structure.
      */
     private function validateScheme(string $value): ?string

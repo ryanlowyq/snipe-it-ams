@@ -1,6 +1,6 @@
 {
-  "name": "grokability/snipe-it",
-  "description": "Open source asset management system built on Laravel.",
+  "name": "ryanlowyq/ams",
+  "description": "AMS open source asset and license management system.",
   "keywords": [
     "assets",
     "asset-management",
@@ -152,7 +152,7 @@
     "analyse:phpmd:baseline": "phpmd analyze app --format xml --ruleset phpmd-ruleset.yml --generate-baseline",
     "ide-helper": [
       "@php artisan ide-helper:models --write --reset",
-      "sed -i.bak -E '/\\* @property.*\\$_snipeit_/d' _ide_helper_models.php",
+      "sed -i.bak -E '/\\* @property.*\\$_ams_/d' _ide_helper_models.php",
       "rm -f _ide_helper_models.php.bak"
     ]
   },

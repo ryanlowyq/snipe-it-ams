@@ -24,7 +24,7 @@ use Watson\Validating\ValidatingTrait;
 /**
  * @mixin IdeHelperLocation
  */
-class Location extends SnipeModel implements Importable
+class Location extends AmsModel implements Importable
 {
     use CompanyableTrait;
     use HasFactory;

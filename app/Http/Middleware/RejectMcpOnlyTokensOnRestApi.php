@@ -19,7 +19,7 @@ use Symfony\Component\HttpFoundation\Response;
  * would end up with a token that could also call every /api/v1/*
  * endpoint with their full permissions.
  *
- * Runs on the 'api' middleware group so any route Snipe-IT publishes
+ * Runs on the 'api' middleware group so any route AMS publishes
  * under /api is covered, not just /api/v1. Short-circuits for:
  *   - Unauthenticated requests (auth middleware already handles them)
  *   - OIDC-token requests (not Passport, no scope concept)
@@ -53,7 +53,7 @@ class RejectMcpOnlyTokensOnRestApi
         }
 
         if ($token instanceof TransientToken) {
-            // Session-bound token from the `snipeit_passport_token`
+            // Session-bound token from the `ams_passport_token`
             // cookie. The caller is a web-authenticated user and the
             // controller-level permission checks already authorize the
             // request. This middleware exists to keep OAuth-flow tokens

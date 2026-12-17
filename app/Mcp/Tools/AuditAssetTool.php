@@ -3,7 +3,7 @@
 namespace App\Mcp\Tools;
 
 use App\Enums\McpScope;
-use App\Mcp\Traits\SnipeMcpTool;
+use App\Mcp\Traits\AmsMcpTool;
 use App\Models\Asset;
 use App\Models\Setting;
 use Carbon\Carbon;
@@ -19,10 +19,10 @@ use Laravel\Mcp\Server\Tool;
 
 #[Name('audit_asset')]
 #[Title('Audit Asset')]
-#[Description('Record an audit for a Snipe-IT asset, updating the last audit date and optionally the location')]
+#[Description('Record an audit for a AMS asset, updating the last audit date and optionally the location')]
 class AuditAssetTool extends Tool
 {
-    use SnipeMcpTool;
+    use AmsMcpTool;
 
     public function handle(Request $request): ResponseFactory
     {

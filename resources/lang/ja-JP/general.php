@@ -412,7 +412,7 @@ return [
     'integration_settings' => '連携の設定',
     'integration_settings_help' => 'この会社のWebhookを設定します。',
     'webhook_msg_note' => 'Webhook経由で通知が送信されます',
-    'webhook_test_msg' => 'Snipe-ITと:appの連携は正常に動作しています。',
+    'webhook_test_msg' => 'AMSと:appの連携は正常に動作しています。',
     'some_features_disabled' => 'デモモード ： いくつかの機能はこのインストールでは無効化されます',
     'site_name' => 'サイト名',
     'state' => '都道府県',

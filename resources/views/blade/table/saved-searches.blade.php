@@ -334,7 +334,7 @@
             });
         }
 
-        // Mount the dropdown once the toolbar is in the DOM. Snipe-IT's
+        // Mount the dropdown once the toolbar is in the DOM. AMS's
         // bs-table partial defers its own button-decoration path by
         // 50ms (line ~1440) because bootstrap-table builds the toolbar
         // asynchronously. We hook the same post-load phase so our
@@ -430,7 +430,7 @@
         }
 
         $(function () {
-            // Chase the same deferred-mount window Snipe-IT's bs-table
+            // Chase the same deferred-mount window AMS's bs-table
             // partial uses for other post-toolbar decorations.
             setTimeout(mountDropdown, 100);
 

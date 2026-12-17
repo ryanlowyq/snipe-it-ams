@@ -21,7 +21,7 @@ use Illuminate\Http\Request;
 
 /**
  * This controller handles all actions related to Asset Maintenance for
- * the Snipe-IT Asset Management application.
+ * the AMS Asset Management application.
  *
  * @version    v2.0
  */

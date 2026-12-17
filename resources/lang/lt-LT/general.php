@@ -412,7 +412,7 @@ return [
     'integration_settings' => 'Integracijos nustatymai',
     'integration_settings_help' => 'Konfigūruoti šios įmonės „webhook“ nustatymus.',
     'webhook_msg_note' => 'Pranešimas bus išsiųstas naudojant „webhook“',
-    'webhook_test_msg' => 'Oh hai! Panašu jog jūsų :app integracija su Snipe-IT veikia!',
+    'webhook_test_msg' => 'Oh hai! Panašu jog jūsų :app integracija su AMS veikia!',
     'some_features_disabled' => 'DEMO REŽIMAS: šiame režime kai kurios funkcijos yra išjungtos.',
     'site_name' => 'Puslapio pavadinimas',
     'state' => 'Rajonas',

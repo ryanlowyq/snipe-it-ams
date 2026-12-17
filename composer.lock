@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "5dc2064686d8561ca501d32e38036390",
+    "content-hash": "e8f25e81fe5e34bf48d7abd9dd804deb",
     "packages": [
         {
             "name": "alek13/slack",

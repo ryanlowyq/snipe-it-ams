@@ -4,8 +4,8 @@ namespace App\Mcp\Tools;
 
 use App\Enums\McpScope;
 use App\Http\Requests\LicenseIndexRequest;
+use App\Mcp\Traits\AmsMcpTool;
 use App\Mcp\Traits\ResolvesForeignKeyByName;
-use App\Mcp\Traits\SnipeMcpTool;
 use App\Models\Category;
 use App\Models\Company;
 use App\Models\Depreciation;
@@ -26,12 +26,12 @@ use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
 #[Name('list_licenses')]
 #[Title('List Licenses')]
-#[Description('Search and list Snipe-IT licenses with optional filtering by keyword, company, category, and manufacturer')]
+#[Description('Search and list AMS licenses with optional filtering by keyword, company, category, and manufacturer')]
 #[IsReadOnly]
 class ListLicensesTool extends Tool
 {
+    use AmsMcpTool;
     use ResolvesForeignKeyByName;
-    use SnipeMcpTool;
 
     /**
      * @var list<array{0: string, 1: string, 2: class-string<\Illuminate\Database\Eloquent\Model>}>

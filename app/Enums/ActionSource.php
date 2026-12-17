@@ -48,8 +48,8 @@ enum ActionSource: string
     public function defaultUserAgent(): ?string
     {
         return match ($this) {
-            self::Ldap => 'Snipe-IT LDAP sync',
-            self::Mcp => 'Snipe-IT MCP',
+            self::Ldap => 'AMS LDAP sync',
+            self::Mcp => 'AMS MCP',
             default => null,
         };
     }
@@ -63,6 +63,6 @@ enum ActionSource: string
      */
     public static function syncAdapterUserAgent(string $slug): string
     {
-        return 'Snipe-IT sync: '.$slug;
+        return 'AMS sync: '.$slug;
     }
 }

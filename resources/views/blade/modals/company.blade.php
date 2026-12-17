@@ -1,4 +1,4 @@
-{{-- See snipeit_modals.js for what powers this --}}
+{{-- See ams_modals.js for what powers this --}}
 <x-modals
     :title="trans('admin/companies/table.create')"
     :action="route('api.companies.store')"

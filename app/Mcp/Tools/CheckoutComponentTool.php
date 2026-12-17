@@ -3,7 +3,7 @@
 namespace App\Mcp\Tools;
 
 use App\Enums\McpScope;
-use App\Mcp\Traits\SnipeMcpTool;
+use App\Mcp\Traits\AmsMcpTool;
 use App\Models\Asset;
 use App\Models\Component;
 use Carbon\Carbon;
@@ -21,10 +21,10 @@ use Laravel\Mcp\Server\Tool;
 
 #[Name('checkout_component')]
 #[Title('Checkout Component')]
-#[Description('Check out one or more units of a Snipe-IT component to an asset')]
+#[Description('Check out one or more units of a AMS component to an asset')]
 class CheckoutComponentTool extends Tool
 {
-    use SnipeMcpTool;
+    use AmsMcpTool;
 
     public function handle(Request $request): ResponseFactory
     {

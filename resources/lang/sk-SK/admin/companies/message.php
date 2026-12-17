@@ -3,7 +3,7 @@
 return [
     'does_not_exist' => 'Spoločnosť neexistuje.',
     'deleted' => 'Zmazané spoločnosti',
-    'assoc_users' => 'Táto spoločnosť je momentálne priradená minimálne k jednej ďalšej položke (lokalita, používateľ, licencia, majetok atď.) v Snipe-IT, preto ju nie je možné odstrániť. Upravte príslušné záznamy tak, aby na túto spoločnosť už neodkazovali, a skúste to znova. ',
+    'assoc_users' => 'Táto spoločnosť je momentálne priradená minimálne k jednej ďalšej položke (lokalita, používateľ, licencia, majetok atď.) v AMS, preto ju nie je možné odstrániť. Upravte príslušné záznamy tak, aby na túto spoločnosť už neodkazovali, a skúste to znova. ',
     'create' => [
         'error' => 'Spoločnosť nebola pridaná, prosím skúste znovu.',
         'success' => 'Spoločnosť bola úspešne pridaná.',

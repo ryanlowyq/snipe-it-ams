@@ -12,7 +12,7 @@ use Illuminate\Support\Facades\Log;
 /**
  * NetBox v4 sync adapter. Pulls managed-device inventory from a
  * NetBox tenant and normalizes it into HostInventoryRecord objects.
- * Also pushes Snipe-IT's asset_tag back to the vendor as the native
+ * Also pushes AMS's asset_tag back to the vendor as the native
  * `asset_tag` field on the device (NetBox exposes asset_tag as a
  * first-class per-device string, so the mapping is one-to-one).
  *
@@ -27,7 +27,7 @@ use Illuminate\Support\Facades\Log;
  * Group scoping: NetBox's `site` is the physical-location org dimension
  * that admins most commonly use for per-location segregation. Exposed
  * as a vendor group so admins can route each site's devices into the
- * matching Snipe-IT company via the group-mapping UI.
+ * matching AMS company via the group-mapping UI.
  *
  * NetBox API docs: https://netboxlabs.com/docs/netbox/features/api-integration/
  */
@@ -203,7 +203,7 @@ class NetBoxAdapter extends PushableSyncAdapter
 
     /**
      * NetBox returns IP addresses with a CIDR suffix (e.g. "10.0.0.1/24")
-     * because an IP in NetBox is always attached to a prefix. Snipe-IT's
+     * because an IP in NetBox is always attached to a prefix. AMS's
      * primary_ip column stores the bare address.
      */
     private static function stripCidr(mixed $value): ?string
@@ -253,7 +253,7 @@ class NetBoxAdapter extends PushableSyncAdapter
     /**
      * NetBox's device.asset_tag is a first-class writable string field
      * documented as "A unique tag used to identify this device". That
-     * maps cleanly to Snipe-IT's asset_tag. canPush is always true for
+     * maps cleanly to AMS's asset_tag. canPush is always true for
      * a configured instance since the write capability is tied to the
      * Personal API Token's permissions (gated at auth time rather than
      * per-request).
@@ -268,7 +268,7 @@ class NetBoxAdapter extends PushableSyncAdapter
      * plausible notes target, but keeping notes unmapped for v1 so
      * admins can configure push-asset_tag without needing to decide
      * about comments rendering at the same time. Revisit if there's
-     * user demand for pushing Snipe-IT notes into NetBox comments.
+     * user demand for pushing AMS notes into NetBox comments.
      */
     public function notesFieldTarget(): ?string
     {
@@ -276,7 +276,7 @@ class NetBoxAdapter extends PushableSyncAdapter
     }
 
     /**
-     * Snipe-IT asset_tag flows to NetBox's native device.asset_tag.
+     * AMS asset_tag flows to NetBox's native device.asset_tag.
      *
      * @param  array<int, string>  $changedFields
      */

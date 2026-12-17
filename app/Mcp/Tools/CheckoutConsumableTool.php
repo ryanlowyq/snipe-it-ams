@@ -4,7 +4,7 @@ namespace App\Mcp\Tools;
 
 use App\Enums\McpScope;
 use App\Events\CheckoutableCheckedOut;
-use App\Mcp\Traits\SnipeMcpTool;
+use App\Mcp\Traits\AmsMcpTool;
 use App\Models\Consumable;
 use App\Models\User;
 use Illuminate\Contracts\JsonSchema\JsonSchema;
@@ -20,10 +20,10 @@ use Laravel\Mcp\Server\Tool;
 
 #[Name('checkout_consumable')]
 #[Title('Checkout Consumable')]
-#[Description('Check out a Snipe-IT consumable to a user')]
+#[Description('Check out a AMS consumable to a user')]
 class CheckoutConsumableTool extends Tool
 {
-    use SnipeMcpTool;
+    use AmsMcpTool;
 
     public function handle(Request $request): ResponseFactory
     {

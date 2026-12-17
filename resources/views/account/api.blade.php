@@ -54,7 +54,7 @@
 
                     <x-info-element icon_type="mcp" title="MCP">
                         <x-copy-to-clipboard class="pull-right" copy_what="MCP">
-                            <code>{{ url('/mcp/snipe-it') }}</code>
+                            <code>{{ url('/mcp/ams') }}</code>
                         </x-copy-to-clipboard>
                     </x-info-element>
 

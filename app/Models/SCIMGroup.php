@@ -37,7 +37,7 @@ class SCIMGroup extends Group
      * user auto-elevated to those permissions. See #19493.
      *
      * Overriding firstOrNew here is the least invasive fix: SCIM's Group
-     * route creates go through this subclass (via SnipeSCIMConfig::getGroupClass),
+     * route creates go through this subclass (via AmsSCIMConfig::getGroupClass),
      * so the create path always returns a new model. Any callers passing
      * real conditions get the default Eloquent behavior.
      */

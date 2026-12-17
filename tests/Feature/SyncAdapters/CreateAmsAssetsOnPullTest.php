@@ -15,10 +15,10 @@ use Tests\TestCase;
 
 /**
  * Coverage for the per-adapter opt-out that stops `syncFromRecord`
- * from creating new Snipe-IT assets for vendor records with no
+ * from creating new AMS assets for vendor records with no
  * existing match. Addresses #19752.
  */
-class CreateSnipeitAssetsOnPullTest extends TestCase
+class CreateAmsAssetsOnPullTest extends TestCase
 {
     protected function setUp(): void
     {
@@ -31,7 +31,19 @@ class CreateSnipeitAssetsOnPullTest extends TestCase
     {
         $instance = $this->configuredFleet();
 
-        $this->assertTrue((new FleetAdapter($instance))->createsSnipeitAssetsOnPull());
+        $this->assertTrue((new FleetAdapter($instance))->createsAmsAssetsOnPull());
+    }
+
+    public function test_legacy_opt_out_is_respected_until_reconfigured(): void
+    {
+        $instance = $this->configuredFleet();
+        SyncAdapterConfig::put($instance->id, 'create_snipeit_assets_on_pull', '0');
+        $adapter = new FleetAdapter($instance);
+
+        $this->assertFalse($adapter->createsAmsAssetsOnPull());
+
+        SyncAdapterConfig::put($instance->id, 'create_ams_assets_on_pull', '1');
+        $this->assertTrue($adapter->createsAmsAssetsOnPull());
     }
 
     public function test_unmatched_vendor_record_creates_asset_when_toggle_on()
@@ -53,7 +65,7 @@ class CreateSnipeitAssetsOnPullTest extends TestCase
     public function test_unmatched_vendor_record_is_skipped_when_toggle_off()
     {
         $instance = $this->configuredFleet();
-        SyncAdapterConfig::put($instance->id, 'create_snipeit_assets_on_pull', '0');
+        SyncAdapterConfig::put($instance->id, 'create_ams_assets_on_pull', '0');
 
         $result = SyncAdapter::syncFromRecord(new HostInventoryRecord(
             sourceKey: 'fleet',
@@ -73,7 +85,7 @@ class CreateSnipeitAssetsOnPullTest extends TestCase
         // Previously-linked assets must keep syncing. Only the no-match
         // branch is gated.
         $instance = $this->configuredFleet();
-        SyncAdapterConfig::put($instance->id, 'create_snipeit_assets_on_pull', '0');
+        SyncAdapterConfig::put($instance->id, 'create_ams_assets_on_pull', '0');
 
         $asset = Asset::factory()->create(['name' => 'wksn-existing', 'serial' => 'SN-EXISTING']);
         AssetExternalSource::create([

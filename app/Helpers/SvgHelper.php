@@ -14,7 +14,7 @@ class SvgHelper
      *
      *  - enshrined/svg-sanitize: strips <script>, event handlers,
      *    external entity references, javascript: URIs, etc. This is the
-     *    XSS guard Snipe-IT has been running since the SVG upload branch
+     *    XSS guard AMS has been running since the SVG upload branch
      *    landed.
      *
      *  - Dangling-reference pruning: removes SVG presentation attributes

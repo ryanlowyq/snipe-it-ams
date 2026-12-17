@@ -65,8 +65,8 @@ class ImpersonationSettingsRowTest extends TestCase
 
     public function test_row_case_insensitively_matches_usernames()
     {
-        $allowed = User::factory()->superuser()->create(['username' => 'SnipeAdmin']);
-        config(['app.user_impersonation_usernames' => ['snipeadmin']]);
+        $allowed = User::factory()->superuser()->create(['username' => 'AmsAdmin']);
+        config(['app.user_impersonation_usernames' => ['amsadmin']]);
 
         $admin = User::factory()->superuser()->create();
 

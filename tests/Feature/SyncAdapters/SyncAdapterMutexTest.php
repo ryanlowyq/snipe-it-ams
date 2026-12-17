@@ -9,7 +9,6 @@ use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Crypt;
 use Tests\TestCase;
 
-
 class SyncAdapterMutexTest extends TestCase
 {
     protected function setUp(): void
@@ -80,7 +79,7 @@ class SyncAdapterMutexTest extends TestCase
         $fleet = $this->configuredFleet();
         Cache::store('file')->put($fleet->lockKey(), true, now()->addMinutes(30));
 
-        $this->artisan('snipeit:pull-inventory', ['adapter' => 'fleet'])
+        $this->artisan('ams:pull-inventory', ['adapter' => 'fleet'])
             ->assertExitCode(0);
     }
 }

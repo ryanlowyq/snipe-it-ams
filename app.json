@@ -1,13 +1,13 @@
 {
-    "name": "Snipe-IT",
+    "name": "AMS",
     "description": "Open source asset management.",
     "keywords": [
       "asset management",
       "it asset"
     ],
-    "website": "https://snipeitapp.com/",
-    "repository": "https://github.com/grokability/snipe-it",
-    "logo": "https://pbs.twimg.com/profile_images/976748875733020672/K-HnZCCK_400x400.jpg",
+    "website": "https://github.com/ryanlowyq/snipe-it-ams",
+    "repository": "https://github.com/ryanlowyq/snipe-it-ams",
+    "logo": "https://raw.githubusercontent.com/ryanlowyq/snipe-it-ams/master/public/img/ams-logo-bug.png",
     "success_url": "/setup",
     "env": {
       "APP_ENV": {
@@ -23,7 +23,7 @@
         "value": ""
       },
       "APP_URL": {
-        "description": "URL where your Snipe-IT install will be available at.",
+        "description": "URL where your AMS install will be available at.",
         "value": "https://your-app-name.herokuapp.com"
       },
       "APP_TIMEZONE": {
@@ -68,7 +68,7 @@
       },
       "MAIL_FROM_NAME": {
         "description": "Email from Name",
-        "value": "Snipe-IT"
+        "value": "AMS"
       },
       "MAIL_REPLYTO_ADDR": {
         "description": "Email Reply-To address",
@@ -76,7 +76,7 @@
       },
       "MAIL_REPLYTO_NAME": {
         "description": "Email Reply-To Name",
-        "value": "Snipe-IT"
+        "value": "AMS"
       },
       "MAIL_AUTO_EMBED": {
         "description": "Whether or not to embed images in emails (via CID or base64) versus linking to them.",
@@ -112,12 +112,12 @@
         "value": "false"
       },
       "ENCRYPT": {
-        "description": "Specify whether you wish to use encrypted cookies for your Snipe-IT sessions.",
+        "description": "Specify whether you wish to use encrypted cookies for your AMS sessions.",
         "value": "true"
       },
       "COOKIE_NAME": {
-        "description": "The name of the cookie set by Snipe-IT for session management.",
-        "value": "snipeit_session"
+        "description": "The name of the cookie set by AMS for session management.",
+        "value": "ams_session"
       },
       "COOKIE_DOMAIN": {
         "description": "The domain name that the session cookie should be sent for.",
@@ -140,11 +140,11 @@
         "value": "errorlog"
       },
       "ALLOW_IFRAMING": {
-        "description": "Allow Snipe-IT to be loaded using an iFrame?",
+        "description": "Allow AMS to be loaded using an iFrame?",
         "value": "false"
       },
       "GOOGLE_MAPS_API": {
-        "description": "Include your Google Maps API key here if you'd like Snipe-IT to load maps from Google on your locations and suppliers pages.",
+        "description": "Include your Google Maps API key here if you'd like AMS to load maps from Google on your locations and suppliers pages.",
         "required": false
       },
       "BACKUP_ENV": {

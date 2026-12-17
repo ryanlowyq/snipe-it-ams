@@ -27,7 +27,7 @@ class SendAcceptanceReminderTest extends TestCase
             'assigned_to_id' => $userB->id,
         ]);
 
-        $this->artisan('snipeit:acceptance-reminder')->assertExitCode(0);
+        $this->artisan('ams:acceptance-reminder')->assertExitCode(0);
 
         Notification::assertSentTo($userA, UnacceptedAssetReminderNotification::class);
         Notification::assertSentTo($userB, UnacceptedAssetReminderNotification::class);
@@ -46,7 +46,7 @@ class SendAcceptanceReminderTest extends TestCase
         $rows = [
             [$userA->id, $userA->display_name],
         ];
-        $this->artisan('snipeit:acceptance-reminder')
+        $this->artisan('ams:acceptance-reminder')
             ->expectsOutput('The following users do not have an email address:')
             ->expectsTable($headers, $rows)
             ->assertExitCode(0);
@@ -69,7 +69,7 @@ class SendAcceptanceReminderTest extends TestCase
 
         Log::spy();
 
-        $this->artisan('snipeit:acceptance-reminder')->assertExitCode(0);
+        $this->artisan('ams:acceptance-reminder')->assertExitCode(0);
 
         Log::shouldHaveReceived('warning')->atLeast()->once();
     }

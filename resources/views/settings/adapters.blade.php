@@ -390,7 +390,7 @@
             });
 
             // Breadcrumb append (Sync Adapters > active-tab-label) is
-            // handled globally in snipeit.js off the data-breadcrumb-label
+            // handled globally in ams.js off the data-breadcrumb-label
             // attribute on each tab link.
 
             document.querySelectorAll('.side-tabs a[data-toggle="tab"]').forEach(function (tabLink) {

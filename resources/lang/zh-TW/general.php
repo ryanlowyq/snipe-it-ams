@@ -412,7 +412,7 @@ return [
     'integration_settings' => 'Integration Settings',
     'integration_settings_help' => 'Configure webhook settings for this company.',
     'webhook_msg_note' => '將透過 webhook 傳送通知',
-    'webhook_test_msg' => '嗨！看起來您的 Snipe-IT 與 :app 的整合運作正常！',
+    'webhook_test_msg' => '嗨！看起來您的 AMS 與 :app 的整合運作正常！',
     'some_features_disabled' => '演示模式︰ 此安裝禁用某些功能。',
     'site_name' => '網站名稱',
     'state' => '省份',

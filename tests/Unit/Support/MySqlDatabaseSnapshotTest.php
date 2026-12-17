@@ -26,12 +26,12 @@ class MySqlDatabaseSnapshotTest extends TestCase
     }
 
     /**
-     * @param list<string> $tools
+     * @param  list<string>  $tools
      */
     #[DataProvider('client_availability')]
     public function test_snapshot_support_requires_a_supported_driver_and_both_clients(string $driver, array $tools, bool $expected): void
     {
-        $directory = sys_get_temp_dir().'/snipe-snapshot-clients-'.bin2hex(random_bytes(16));
+        $directory = sys_get_temp_dir().'/ams-snapshot-clients-'.bin2hex(random_bytes(16));
         mkdir($directory, 0700);
         $originalPath = getenv('PATH');
 

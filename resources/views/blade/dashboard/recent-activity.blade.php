@@ -31,7 +31,7 @@
                         data-sticky-header="false"
                         data-empty-message="{{ trans('general.dashboard_activity_empty') }}"
                         id="dashActivityReport"
-                        class="table table-striped snipe-table"
+                        class="table table-striped ams-table"
                         data-url="{{ route('api.dashboard.activity', ['limit' => 25]) }}">
                         <thead>
                             <tr>

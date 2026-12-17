@@ -129,7 +129,7 @@ test('utf8 file uses streaming reader not full file buffer', function () {
     // overwhelming common case) the reader has to be built via
     // Reader::createFromPath so League CSV streams from disk instead
     // of holding the entire file in memory.
-    $tmp = $this->trackTempFile(tempnam(sys_get_temp_dir(), 'snipeit_encoding_'));
+    $tmp = $this->trackTempFile(tempnam(sys_get_temp_dir(), 'ams_encoding_'));
     file_put_contents($tmp, "name,note\ntest,greeting\n");
 
     try {
@@ -162,7 +162,7 @@ test('non utf8 file falls back to buffered reader', function () {
     // memory is proportional to filesize but the tradeoff is
     // unavoidable for encoding conversion.
     $gbkBody = str_repeat("\xC4\xE3\xBA\xC3", 8);
-    $tmp = $this->trackTempFile(tempnam(sys_get_temp_dir(), 'snipeit_encoding_'));
+    $tmp = $this->trackTempFile(tempnam(sys_get_temp_dir(), 'ams_encoding_'));
     file_put_contents($tmp, "name,note\n{$gbkBody},{$gbkBody}\n");
 
     try {

@@ -3,7 +3,7 @@
 return [
     'does_not_exist' => 'La compagnie n\'existe pas.',
     'deleted' => 'Société supprimée',
-    'assoc_users' => 'This company is currently associated with at least one other item (location, user, license, asset, etc.) in Snipe-IT and cannot be deleted. Please update your models to no longer reference this company and try again. ',
+    'assoc_users' => 'This company is currently associated with at least one other item (location, user, license, asset, etc.) in AMS and cannot be deleted. Please update your models to no longer reference this company and try again. ',
     'create' => [
         'error' => 'La compagnie n\'a pas été créé, veuillez réessayer.',
         'success' => 'La compagnie a bien été créée.',

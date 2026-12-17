@@ -51,11 +51,11 @@
     </form>
 </div>
 
-{{-- snipeit.js auto-initializes every .select2 with no config, which leaves
+{{-- ams.js auto-initializes every .select2 with no config, which leaves
      the search box on. Bulk-action menus never carry more than a handful of
      options, so the search input just looks awkward. Reinitialize with
      minimumResultsForSearch: Infinity to suppress the search box for this
-     select regardless of what snipeit.js did first. --}}
+     select regardless of what ams.js did first. --}}
 @push('js')
 <script nonce="{{ csrf_token() }}">
     $(function () {

@@ -14,7 +14,7 @@ use Watson\Validating\ValidatingTrait;
 /**
  * @mixin IdeHelperGroup
  */
-class Group extends SnipeModel
+class Group extends AmsModel
 {
     use HasFactory;
     use Presentable;

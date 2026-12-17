@@ -50,7 +50,7 @@ abstract class TestCase extends BaseTestCase
     private array $uploadedTempPaths = [];
 
     /**
-     * Snapshot of every path under Snipe-IT's upload trees at setUp
+     * Snapshot of every path under AMS's upload trees at setUp
      * time (recursive). tearDown diffs against the current contents to
      * unlink anything new, so files any controller / Storage::put /
      * factory happens to write during the test don't survive and
@@ -172,7 +172,7 @@ abstract class TestCase extends BaseTestCase
 
         $this->migrateDatabasesUsingMigrations();
 
-        $path = tempnam(sys_get_temp_dir(), 'snipe-test-database-');
+        $path = tempnam(sys_get_temp_dir(), 'ams-test-database-');
         if ($path === false) {
             throw new RuntimeException('Unable to create the test database snapshot.');
         }
@@ -193,7 +193,7 @@ abstract class TestCase extends BaseTestCase
      */
     protected function isolateFileCache(): void
     {
-        $path = sys_get_temp_dir().'/snipe-test-cache-'.bin2hex(random_bytes(16));
+        $path = sys_get_temp_dir().'/ams-test-cache-'.bin2hex(random_bytes(16));
         $files = new Filesystem;
         $files->makeDirectory($path, 0700);
 
@@ -250,7 +250,7 @@ abstract class TestCase extends BaseTestCase
 
     /**
      * Recursive listing of every file (not directory) under the two
-     * upload trees Snipe-IT writes to. tearDown diffs this against the
+     * upload trees AMS writes to. tearDown diffs this against the
      * setUp snapshot and unlinks anything new. Bind-mounted upload
      * dirs work transparently because the kernel resolves the mount
      * before PHP's iterator ever sees it.

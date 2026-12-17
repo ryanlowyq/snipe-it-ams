@@ -16,13 +16,13 @@
 @endphp
 
 <div class="hidden-print" style="clear: both; height: 60px;" aria-hidden="true"></div>
-<div class="snipe-box-footer-visibility-toggles box-footer hidden-print"
+<div class="ams-box-footer-visibility-toggles box-footer hidden-print"
      style="margin: 0 -10px -10px; padding: 10px; display: flex; flex-wrap: wrap; gap: 15px; font-size: 12px; color: var(--text-help);">
     @foreach ($toggles as $toggle)
         @if (isset($labels[$toggle]))
             <label style="display: inline-flex; align-items: center; gap: 6px; font-weight: normal; margin: 0; cursor: pointer; white-space: nowrap; color: inherit;">
                 <input type="checkbox"
-                       data-snipe-visibility-toggle="{{ $toggle }}"
+                       data-ams-visibility-toggle="{{ $toggle }}"
                        checked
                        style="margin: 0;">
                 <span>{{ $labels[$toggle] }}</span>
@@ -34,12 +34,12 @@
 @once
     <style>
         [data-hideable] { transition: opacity 0.25s ease; }
-        .snipe-fading-out { opacity: 0 !important; }
-        .snipe-hidden-by-pref { display: none !important; }
+        .ams-fading-out { opacity: 0 !important; }
+        .ams-hidden-by-pref { display: none !important; }
     </style>
     <script>
         (function () {
-            const KEY_PREFIX = 'snipe-visibility-';
+            const KEY_PREFIX = 'ams-visibility-';
             const FADE_MS = 250;
 
             // ~= matches space-separated token lists so a single element
@@ -52,8 +52,8 @@
             // briefly flash in before the toggle state is applied.
             function applyPrefInstant(target, visible) {
                 elementsFor(target).forEach(function (el) {
-                    el.classList.toggle('snipe-fading-out', !visible);
-                    el.classList.toggle('snipe-hidden-by-pref', !visible);
+                    el.classList.toggle('ams-fading-out', !visible);
+                    el.classList.toggle('ams-hidden-by-pref', !visible);
                 });
             }
 
@@ -62,17 +62,17 @@
             function applyPrefAnimated(target, visible) {
                 elementsFor(target).forEach(function (el) {
                     if (visible) {
-                        el.classList.remove('snipe-hidden-by-pref');
+                        el.classList.remove('ams-hidden-by-pref');
                         requestAnimationFrame(function () {
-                            el.classList.remove('snipe-fading-out');
+                            el.classList.remove('ams-fading-out');
                         });
                     } else {
-                        el.classList.add('snipe-fading-out');
+                        el.classList.add('ams-fading-out');
                         setTimeout(function () {
                             // Only collapse if the toggle is still off.
                             // Rapid clicks can race, so re-check the class.
-                            if (el.classList.contains('snipe-fading-out')) {
-                                el.classList.add('snipe-hidden-by-pref');
+                            if (el.classList.contains('ams-fading-out')) {
+                                el.classList.add('ams-hidden-by-pref');
                             }
                         }, FADE_MS);
                     }
@@ -80,7 +80,7 @@
             }
 
             function initToggle(toggle) {
-                const target = toggle.dataset.snipeVisibilityToggle;
+                const target = toggle.dataset.amsVisibilityToggle;
                 const stored = localStorage.getItem(KEY_PREFIX + target);
                 const visible = stored === null ? true : stored === 'true';
                 toggle.checked = visible;
@@ -91,7 +91,7 @@
                 });
             }
 
-            document.querySelectorAll('[data-snipe-visibility-toggle]').forEach(initToggle);
+            document.querySelectorAll('[data-ams-visibility-toggle]').forEach(initToggle);
         })();
     </script>
 @endonce

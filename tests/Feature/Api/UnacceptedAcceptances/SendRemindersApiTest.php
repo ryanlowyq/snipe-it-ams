@@ -16,7 +16,7 @@ use Tests\TestCase;
  * the scheduler-friendly surface added for #19811.
  *
  * Shape:
- *   - no ids in body: delegates to the snipeit:acceptance-reminder
+ *   - no ids in body: delegates to the ams:acceptance-reminder
  *     console command (one grouped email per assignee).
  *   - ids in body: iterates each, applies FMCS, dispatches per-row.
  */

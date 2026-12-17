@@ -72,7 +72,7 @@ class ComponentCheckoutController extends Controller
                 );
 
                 return view('components/checkout', compact('component'))
-                    ->with('snipe_component', $component)
+                    ->with('ams_component', $component)
                     ->with('requestingUserId', $context['requestingUserId'])
                     ->with('checkoutRequest', $context['checkoutRequest'])
                     ->with('otherPendingRequests', $context['otherPendingRequests']);

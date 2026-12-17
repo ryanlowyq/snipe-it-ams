@@ -27,7 +27,7 @@
 @endphp
 
 {{-- fixed_number / fixed_right_number pin the first / last N columns
-     via CSS position:sticky (snipe-table--sticky-*-N in overrides.less).
+     via CSS position:sticky (ams-table--sticky-*-N in overrides.less).
      The bootstrap-table fixed-columns feature that used to handle this
      was pulled from the bundle — its clone-and-overlay approach
      misplaced tooltips when the container reflowed and drifted in
@@ -36,9 +36,9 @@
     role="table"
     @if ($aria_labelledby) aria-labelledby="{{ $aria_labelledby }}" @endif
     @class([
-        'table', 'table-striped', 'snipe-table',
-        'snipe-table--sticky-right-' . $fixed_right_number => (bool) $fixed_right_number,
-        'snipe-table--sticky-left-' . $fixed_number => (bool) $fixed_number,
+        'table', 'table-striped', 'ams-table',
+        'ams-table--sticky-right-' . $fixed_right_number => (bool) $fixed_right_number,
+        'ams-table--sticky-left-' . $fixed_number => (bool) $fixed_number,
     ])
     data-reorderable-columns="true"
     data-cookie-id-table="{{ $name }}ListingTable"

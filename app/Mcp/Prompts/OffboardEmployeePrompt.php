@@ -12,7 +12,7 @@ use Laravel\Mcp\Server\Prompts\Argument;
 #[Name('offboard_employee')]
 #[Title('Offboard Employee')]
 #[Description('Guide through checking in all equipment and licenses from a departing employee and deactivating their account')]
-class OffboardEmployeePrompt extends SnipePrompt
+class OffboardEmployeePrompt extends AmsPrompt
 {
     public function handle(Request $request): Response
     {

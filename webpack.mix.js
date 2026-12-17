@@ -96,12 +96,12 @@ mix
 mix
     .copy('./node_modules/chart.js/dist/Chart.min.js', 'public/js/dist')
 
-// Combine main SnipeIT JS files
+// Combine main Ams JS files
 mix
   .js(
     [
-        "./resources/assets/js/snipeit.js",
-      "./resources/assets/js/snipeit_modals.js",
+        "./resources/assets/js/ams.js",
+      "./resources/assets/js/ams_modals.js",
       "./node_modules/canvas-confetti/dist/confetti.browser.js",
         // The general direction we have been going is to pull these via require() directly
         // But this runs in only one place, is only 24k, and doesn't break the sourcemaps
@@ -116,15 +116,15 @@ mix
  * Standalone chunk for calendar pages. FullCalendar v6 is
  * ES-module-first and ~200KB; keeping it out of the always-loaded
  * all.js bundle so pages that don't render a calendar don't pay the
- * cost. Exposes window.snipeitCalendar.init(elementId, config) so
+ * cost. Exposes window.amsCalendar.init(elementId, config) so
  * per-entity calendar blades (maintenances, upcoming audits, expected
  * checkins, user end-dates, etc.) share the same init path and only
  * differ in which JSON events endpoint they hit.
  */
 mix
   .js(
-    './resources/assets/js/snipeit-calendar.js',
-    './public/js/dist/snipeit-calendar.js'
+    './resources/assets/js/ams-calendar.js',
+    './public/js/dist/ams-calendar.js'
   ).sourceMaps(true, 'source-map', 'source-map').version();
 
 

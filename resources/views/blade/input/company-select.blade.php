@@ -5,7 +5,7 @@
      disables sub-companies (they can't themselves become parents), the
      second hides the company being edited (so it can't be selected as its
      own parent). Both are read as data-* attributes by the js-data-ajax
-     in snipeit.js and forwarded to the /api/v1/companies/selectlist endpoint.
+     in ams.js and forwarded to the /api/v1/companies/selectlist endpoint.
 
      The 'id' in the props here is the select2 id override ID. Defaults to $selectId.
      Modal links pass a distinct id when the trigger page already renders
@@ -81,7 +81,7 @@
         </div>
     @endif
 
-    @if ($snipeSettings->full_multiple_companies_support == '1')
+    @if ($amsSettings->full_multiple_companies_support == '1')
         @cannot('superuser')
             <div class="col-md-7 col-md-offset-3">
                 <p class="help-block"><x-icon type="tip" /> {{ trans('general.fmcs_company_select_note') }}</p>

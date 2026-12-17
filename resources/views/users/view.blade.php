@@ -431,7 +431,7 @@
                             data-show-refresh="false"
                             data-sort-order="asc"
                             data-sort-name="name"
-                            class="table table-striped snipe-table table-hover"
+                            class="table table-striped ams-table table-hover"
                             data-url="{{ route('api.user.eulas', $user) }}"
                             data-export-options='{
                     "fileName": "export-eula-{{ str_slug($user->username) }}-{{ date('Y-m-d') }}",

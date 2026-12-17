@@ -74,7 +74,7 @@
                             <div class="col-md-12" style="padding-top: 5px; padding-bottom: 15px;">
                                 <div style="background-color: rgba(211,211,211,0.25); padding: 10px; border: var(--box-header-bottom-border-color) 1px solid;">
                                     {{-- getEula() already returns rendered + sanitized HTML
-                                         (SnipeModel::sanitizeEulaForRender runs parseEscapedMarkedown
+                                         (AmsModel::sanitizeEulaForRender runs parseEscapedMarkedown
                                          and strips img tags). A second parseEscapedMarkedown pass
                                          here would strip the block-level tags and re-parse the
                                          plain text, losing lists / headings / bold. --}}
@@ -109,7 +109,7 @@
 
                         </div>
 
-                        @if ($snipeSettings->require_accept_signature=='1')
+                        @if ($amsSettings->require_accept_signature=='1')
                             <div class="col-md-12">
                                 <h3 style="padding-top: 20px">{{trans('general.sign_tos')}}</h3>
                                 <div id="signature-pad" class="m-signature-pad">
@@ -160,7 +160,7 @@
 
     <script nonce="{{ csrf_token() }}">
 
-        @if ($snipeSettings->require_accept_signature=='1')
+        @if ($amsSettings->require_accept_signature=='1')
 
         var wrapper = document.getElementById("signature-pad"),
             canvas = wrapper.querySelector("canvas"),

@@ -102,7 +102,7 @@ class AssetTagPatternTest extends TestCase
             hardwareModel: 'MacBook Pro',
         ));
 
-        // With no pattern and no Snipe-IT autoincrement setting active
+        // With no pattern and no AMS autoincrement setting active
         // in this test, the fallback synthetic tag ({source}-{sourceId})
         // wins.
         $this->assertDatabaseHas('assets', [
@@ -246,7 +246,7 @@ class AssetTagPatternTest extends TestCase
                 'fleet_token' => 'fake-token',
                 'fleet_default_category_id' => '',
                 'fleet_default_status_id' => Statuslabel::factory()->rtd()->create()->id,
-                'fleet_create_snipeit_assets_on_pull' => '1',
+                'fleet_create_ams_assets_on_pull' => '1',
             ])
             ->assertSessionHasNoErrors()
             ->assertRedirect();

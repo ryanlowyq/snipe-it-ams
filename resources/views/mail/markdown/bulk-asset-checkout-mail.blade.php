@@ -68,7 +68,7 @@
 
 @if (!$singular_eula && $group->first()->eula)
 <hr>
-{{-- eula is pre-sanitized by SnipeModel::getEula (strip_tags + Parsedown
+{{-- eula is pre-sanitized by AmsModel::getEula (strip_tags + Parsedown
      safe mode + <img> strip) before being loaded into $asset->eula in
      BulkAssetCheckoutMail::content, so emitting the resulting HTML raw
      preserves formatting without reintroducing the mail-auto-embed
@@ -93,5 +93,5 @@
 
 {{ trans('mail.best_regards') }}<br>
 
-{{ $snipeSettings->site_name }}
+{{ $amsSettings->site_name }}
 </x-mail::message>

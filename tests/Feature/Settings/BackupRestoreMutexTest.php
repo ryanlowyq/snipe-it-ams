@@ -7,7 +7,6 @@ use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\Cache;
 use Tests\TestCase;
 
-
 class BackupRestoreMutexTest extends TestCase
 {
     private const LOCK_KEY = 'backup-restore:running';
@@ -34,7 +33,7 @@ class BackupRestoreMutexTest extends TestCase
             ->assertSessionHas('error', trans('general.operation_already_running', ['operation' => trans('general.backup_or_restore')]));
 
         Artisan::shouldNotHaveReceived('call', function ($command) {
-            return $command === 'snipeit:backup';
+            return $command === 'ams:backup';
         });
     }
 
@@ -48,7 +47,7 @@ class BackupRestoreMutexTest extends TestCase
             ->assertSessionHas('error', trans('general.operation_already_running', ['operation' => trans('general.backup_or_restore')]));
 
         Artisan::shouldNotHaveReceived('call', function ($command) {
-            return in_array($command, ['snipeit:restore', 'db:wipe'], true);
+            return in_array($command, ['ams:restore', 'db:wipe'], true);
         });
     }
 
