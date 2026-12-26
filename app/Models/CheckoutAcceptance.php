@@ -331,7 +331,7 @@ class CheckoutAcceptance extends Model
         $pdf->setRTL(false);
         $pdf->setLanguageArray($lg);
         $pdf->SetFontSubsetting(true);
-        $pdf->SetCreator('AMS Asset Management System');
+        $pdf->SetCreator('Asset Management System (AMS)');
         $pdf->SetAuthor($data['assigned_to']);
         $pdf->SetTitle('Asset Acceptance: '.$data['item_tag']);
         $pdf->SetSubject('Asset Acceptance: '.$data['item_tag']);

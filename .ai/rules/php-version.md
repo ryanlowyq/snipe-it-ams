@@ -5,7 +5,7 @@ paths:
 
 # PHP Version Support
 
-Snipe-IT MUST run on PHP 8.2 through 8.5. `composer.json` declares `"php": "^8.2"`, and `config.platform.php` is pinned at `"8.2"` so the lockfile stays 8.2-compatible across all contributor machines.
+AMS MUST run on PHP 8.2 through 8.5. `composer.json` declares `"php": "^8.2"`, and `config.platform.php` is pinned at `"8.2"` so the lockfile stays 8.2-compatible across all contributor machines.
 
 ## Rules
 

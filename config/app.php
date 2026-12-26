@@ -95,7 +95,7 @@ return [
     | any other location as required by the application or its packages.
     */
 
-    'name' => env('SITE_NAME', 'AMS'),
+    'name' => env('SITE_NAME', 'Asset Management System (AMS)'),
     'source_url' => env('APP_SOURCE_URL', 'https://github.com/ryanlowyq/snipe-it-ams'),
 
     /*

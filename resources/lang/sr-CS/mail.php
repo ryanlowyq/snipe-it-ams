@@ -106,7 +106,7 @@ return [
     'supplier' => 'Dobavljač',
     'tag' => 'Oznaka',
     'test_email' => 'Isprobajte e-poštu od AMS',
-    'test_mail_text' => 'This is a test from the AMS Asset Management System. If you got this, mail is working :)',
+    'test_mail_text' => 'This is a test from the Asset Management System (AMS). If you got this, mail is working :)',
     'the_following_item' => 'The following item has been checked in: ',
     'to_reset' => 'Da biste resetovali svoju :web lozinku, ispunite ovaj obrazac:',
     'type' => 'Tip',

@@ -1,6 +1,6 @@
 {
-    "name": "AMS",
-    "description": "Open source asset management.",
+    "name": "Asset Management System (AMS)",
+    "description": "Open source IT asset management by Nexianstack.",
     "keywords": [
       "asset management",
       "it asset"
@@ -68,7 +68,7 @@
       },
       "MAIL_FROM_NAME": {
         "description": "Email from Name",
-        "value": "AMS"
+        "value": "Asset Management System (AMS)"
       },
       "MAIL_REPLYTO_ADDR": {
         "description": "Email Reply-To address",
@@ -76,7 +76,7 @@
       },
       "MAIL_REPLYTO_NAME": {
         "description": "Email Reply-To Name",
-        "value": "AMS"
+        "value": "Asset Management System (AMS)"
       },
       "MAIL_AUTO_EMBED": {
         "description": "Whether or not to embed images in emails (via CID or base64) versus linking to them.",

@@ -98,7 +98,7 @@ $style = [
                                     {{ $amsSettings->site_name }}
                                 @endif
                             @else
-                                AMS
+                                {{ config('app.name') }}
                             @endif
                         </td>
                     </tr>

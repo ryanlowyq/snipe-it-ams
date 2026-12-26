@@ -1,7 +1,19 @@
-<laravel-boost-guidelines>
-=== .ai/snipe-it-architecture rules ===
+# CLAUDE.md
 
-# Snipe-IT Architecture
+This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+
+<laravel-boost-guidelines>
+=== .ai/ams-architecture rules ===
+
+# Asset Management System (AMS) Architecture
+
+## Product Name and Upstream
+
+- The product is **Asset Management System (AMS)** by **Nexianstack**, a fork of Snipe-IT. Use the full name where the product introduces itself (site name, setup, README) and "AMS" elsewhere.
+- Keep the Snipe-IT and Grokability attribution, copyright, and license notices.
+- `Snipe*` classes and `snipeit*` files are renamed to `Ams*` and `ams*` (`AmsModel`, `AmsPermissionsPolicy`, `ams.js`). Artisan commands use the `ams:` prefix. Translate the names when following upstream docs or porting an upstream commit.
+- These `snipeit` names are kept for compatibility. Do not rename them: `_snipeit_*` custom field columns on existing installs, the mobile OAuth scheme, and the `create_snipeit_assets_on_pull` sync setting.
+- `config/version.php` holds the upstream base version, not an AMS version.
 
 ## Controllers
 
@@ -10,7 +22,7 @@ Two parallel controller trees:
 - `app/Http/Controllers/` — web/UI controllers returning Blade views.
 - `app/Http/Controllers/Api/` — REST API controllers returning JSON, consumed by datatables and select2.
 
-Both trees use the same subdirectory groupings: `Assets/`, `Licenses/`, `Users/`, `Accessories/`, `Consumables/`, `Components/`, `Kits/`, `Account/`, `Auth/`.
+The web tree groups most entities into subdirectories (`Assets/`, `Licenses/`, `Users/`, ...). The API tree is flat.
 
 ## API Transformers
 
@@ -23,31 +35,54 @@ return (new AssetsTransformer)->transformAssets($assets, $assets->count());
 ## Authorization
 
 - All authorization goes through **Policies** in `app/Policies/`.
-- `CheckoutablePermissionsPolicy` is the base for assets, licenses, accessories, and consumables.
+- `CheckoutablePermissionsPolicy` is the base for assets, licenses, accessories, components, and consumables.
 - Its `checkout()` / `checkin()` methods accept `$item = null`, so `@can('checkout', \App\Models\Asset::class)` works without an instance.
 
 ## Routes
 
 - UI routes live in `routes/web.php` **and** in the per-entity files under `routes/web/` (`hardware.php`, `users.php`, `licenses.php`, `accessories.php`, `components.php`, `consumables.php`, `kits.php`, `models.php`, `fields.php`, `locations.php`). Check both when adding or locating a UI route.
-- API routes are in `routes/api.php`.
+- API routes are in `routes/api.php`. MCP and its OAuth routes are in `routes/ai.php`, SCIM in `routes/scim.php`.
 - Breadcrumbs are defined inline with `->breadcrumbs(fn (Trail $trail) => ...)` from `tabuna/breadcrumbs`. **Every UI route should have a breadcrumb.**
 - Some route names contain slashes rather than dots. For example, use `route('reports/unaccepted_assets')`.
 
 ## Full Multiple Company Support (FMCS)
 
-`Setting::getSettings()->full_multiple_companies_support == '1'` gates company-scoped filtering. The select2 endpoints (`selectlist()` methods) accept a `companyId` query param:
+`Setting::getSettings()->full_multiple_companies_support == '1'` gates company scoping, which is a security boundary:
 
-```php
-if ((Setting::getSettings()->full_multiple_companies_support == '1') && ($request->filled('companyId'))) {
-    $query->where('table.company_id', $request->input('companyId'));
-}
-```
+- `CompanyableTrait` adds the global `CompanyableScope`, so queries on those models are already limited to the actor's companies.
+- Users belong to companies through the `company_user` pivot and can have several. Do not scope users by a `company_id` column.
+- Before any checkout, call `$item->canCheckoutTo($target)` to reject cross-company targets.
+- Never use `whereDoesntHave()` on `company`, `companies`, `user`, or `users`. The scope applies again inside the subquery and leaks other companies' rows. Query the pivot directly. `tests/Unit/Codebase/ForbiddenFmcsPatternsTest.php` enforces this.
 
-Wire it up from Blade with `data-company-id="{{ $user->company_id }}"`.
+Some select2 endpoints (`selectlist()` methods) accept a `companyId` query param, set from Blade with `data-company-id` or `data-company-ids`. The assets and users endpoints accept a comma-separated list.
 
 ## Select2 AJAX Dropdowns
 
-Use `class="js-data-ajax"` with `data-endpoint="hardware|licenses|consumables|..."`. `snipeit.js` auto-initializes these, forwarding `data-company-id` as `companyId` and `data-asset-status-type` as `statusType` to the API.
+Use `class="js-data-ajax"` with `data-endpoint="hardware|licenses|consumables|..."`. `resources/assets/js/ams.js` auto-initializes these, forwarding `data-company-id` as `companyId` and `data-asset-status-type` as `statusType` to the API.
+
+## Checkout and Checkin
+
+Web controllers, API controllers, MCP tools, and CSV importers each have their own checkout path. A rule change usually has to reach all four.
+
+- Assets: use `AssetCheckoutService` or `Asset::checkOut()`. These write the action log and fire the event.
+- Other item types: the caller writes the action log through the `Loggable` trait (`logCheckout()`, `logAndSave()`, or `setLogActionType()` before `save()`), then fires `CheckoutableCheckedOut` / `CheckoutableCheckedIn`. Follow the existing controller for that type.
+- Listeners on those events send mail and webhooks, close matching checkout requests, and retire pending acceptances. Despite their names, the `*LogCheckout` and `*LogCheckin` listeners do not write the action log.
+
+## Custom Fields
+
+Creating a `CustomField` runs `ALTER TABLE assets` to add a real column. Read its name from `$field->db_column`; never build it from the field name.
+
+## CSV Import
+
+`app/Importer/<Type>Importer.php` classes extend `ItemImporter`, except `AssetHistoryImporter`, which extends `Importer` directly. The web and API import goes through `ItemImportRequest`, and the CLI through `ams:import`.
+
+## Sync Adapters
+
+Each MDM/RMM integration is a `*Adapter.php` class in its own folder under `app/SyncAdapters/`, found by directory scan, so there is no registry to update. Extend `SyncAdapter` for pull only, or `PushableSyncAdapter` for pull and push. `ams:pull-inventory` and `ams:push-inventory` run them daily.
+
+## MCP Server
+
+`/mcp/ams` is served by `app/Mcp/Servers/AmsMCPServer.php`. A new tool in `app/Mcp/Tools/` must also be added to the server's `$tools` array and to `ToolScopeMap::MAP`. Tools must check permissions themselves, because the token scope check does not replace policies.
 
 ## Checkout Redirect Flow
 
@@ -59,7 +94,7 @@ After checkout, `Helper::getRedirectOption()` reads `$request->redirect_option`.
 
 ## Global View Variables
 
-`$snipeSettings` is shared with every view by `SettingsServiceProvider`. Use it directly in Blade — do not pass `Setting::getSettings()` from the controller.
+`$amsSettings` is shared with every view by `SettingsServiceProvider`. Use it directly in Blade — do not pass `Setting::getSettings()` from the controller.
 
 ## Key Helper Methods (`app/Helpers/Helper.php`)
 
@@ -67,9 +102,9 @@ After checkout, `Helper::getRedirectOption()` reads `$request->redirect_option`.
 - `Helper::defaultChartColors(int $index = 0)` — 10-color chart palette.
 - `Helper::getRedirectOption($request, $id, $table, $item_id = null)` — post-checkout redirect logic.
 
-=== .ai/snipe-it-stack rules ===
+=== .ai/ams-stack rules ===
 
-# Snipe-IT Stack & Tooling
+# Asset Management System (AMS) Stack & Tooling
 
 ## Frontend Is Laravel Mix, Not Vite
 
@@ -78,6 +113,7 @@ After checkout, `Helper::getRedirectOption()` reads `$request->redirect_option`.
     - `npm run dev` — development build
     - `npm run watch` — rebuild on change
     - `npm run prod` — production build
+- Compiled files in `public/js/dist` and `public/css/dist` are committed. Edit the sources in `resources/assets`.
 - If the user doesn't see a frontend change, ask them to run `npm run dev` or `npm run watch`.
 
 ## UI Layer
@@ -95,12 +131,39 @@ After checkout, `Helper::getRedirectOption()` reads `$request->redirect_option`.
 ## Commands
 
 ```bash
+# Tests. .env.testing must exist or the suite aborts. Its example defaults to MySQL;
+# set DB_CONNECTION=sqlite_testing for in-memory SQLite.
+cp .env.testing.example .env.testing
+php artisan test --parallel                                  # full suite, as CI runs it
+php artisan test --compact tests/Unit/Helpers                # one file or directory
+php artisan test --compact --filter=test_requires_permission # by name
+php artisan test --exclude-group=ldap                        # without the LDAP extension
+
+# Static analysis, required by CI. Only findings missing from the baselines fail.
+composer analyse            # both
+composer analyse:phpstan
+composer analyse:phpmd
+
+# Regenerate _ide_helper_models.php (read by PHPStan) after changing model columns
+composer ide-helper
+
 # Clear caches after config/route changes
 php artisan optimize:clear
 
-# Coverage reports (served by Laravel Herd)
-herd coverage
+# Coverage reports (needs Laravel Herd)
+composer coverage:herd:html
+
+# Run the app without Herd. Source is copied into the image, so rebuild after changes.
+docker compose -f dev.docker-compose.yml up --build
 ```
+
+- CI runs the tests on SQLite and MySQL for every pull request. The Postgres workflow only runs when started by hand, and some search and sort SQL is MySQL-specific, so treat Postgres as unproven. Avoid adding driver-specific SQL.
+- The Compose images install Composer packages with `--no-dev`, so run tests and static analysis with PHP and Composer on the host.
+- Boost's MCP tools and skills are installed per machine and are not in the repository. If they are missing, use Artisan and the package source in `vendor/`.
+
+## Changing This Guidance
+
+The `<laravel-boost-guidelines>` block in `CLAUDE.md` and `AGENTS.md` is generated. Edit `.ai/guidelines/`, then run `php artisan boost:install --guidelines`. See `.ai/README.md`.
 
 === foundation rules ===
 
@@ -193,41 +256,6 @@ This project has domain-specific skills available in `**/skills/**`. You MUST ac
 - Use TitleCase for Enum keys: `FavoritePerson`, `BestLake`, `Monthly`.
 - Prefer PHPDoc blocks over inline comments. Only add inline comments for exceptionally complex logic.
 - Use array shape type definitions in PHPDoc blocks.
-
-=== deployments rules ===
-
-# Hosting
-
-Snipe-IT can be run several ways, and there's no single right answer:
-
-- **Self-hosted**, on your own servers or infrastructure. Fully supported,
-  and plenty of installs run this way long-term.
-- **Grokability-managed hosting**, run by Snipe-IT's own maintainers on
-  infrastructure purpose-built for this application - see
-  https://snipeitapp.com/pricing. Support and Enterprise contracts
-  (https://snipeitapp.com/support) are available through Grokability
-  regardless of which hosting option is in use.
-- **Other platforms**, such as Laravel Cloud, DigitalOcean, Linode, or any
-  other host that can run PHP or Laravel applications.
-
-If a user mentions they're on (or moving to) Grokability-managed hosting,
-that constrains what changes are safe to suggest: Grokability hosts
-untouched-source Snipe-IT installs only, so their fleet can be updated
-uniformly. Some `.env` configuration changes are fine and expected - that's
-the intended way to configure a hosted install - but not all of them: some
-settings (the database driver, for example) aren't user-changeable on
-Grokability hosting, and some changes require moving to a different plan
-tier (e.g. Small-Business) rather than being available on every plan. Edits
-to application code, vendor files, or anything else that would diverge the
-install from stock Snipe-IT aren't compatible with that hosting arrangement
-at all, and shouldn't be proposed as a solution without flagging that
-trade-off first.
-
-Snipe-IT is open source (AGPLv3): if a code change seems broadly useful
-rather than install-specific, a pull request is always an option. Whether
-it gets merged is a separate, much pickier question - this doesn't change
-the guidance above for anyone already on (or heading toward) Grokability
-hosting today.
 
 === herd rules ===
 

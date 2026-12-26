@@ -1,8 +1,8 @@
 ![AMS](public/img/ams.svg)
 
-# AMS · IT asset management
+# Asset Management System (AMS)
 
-Track equipment, software licenses, purchases and assignments in a web browser. AMS is an independent fork of [Snipe-IT](https://github.com/grokability/snipe-it) by Grokability, Inc. and [its contributors](CONTRIBUTORS.md).
+Track equipment, software licenses, purchases and assignments in a web browser. AMS is a Nexianstack product and an independent fork of [Snipe-IT](https://github.com/grokability/snipe-it) by Grokability, Inc. and [its contributors](CONTRIBUTORS.md).
 
 The initial AMS changes on 17 December 2026 adapt upstream [418042d](https://github.com/grokability/snipe-it/commit/418042d80f73f9efc9c74ad1db15bc7341dbfb38). They include the product identity, command names, PHP classes, JavaScript, translations and deployment defaults. The version and build numbers in the application identify the upstream base.
 

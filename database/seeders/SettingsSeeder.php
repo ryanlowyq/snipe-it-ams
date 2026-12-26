@@ -15,7 +15,7 @@ class SettingsSeeder extends Seeder
         Setting::truncate();
         $settings = new Setting;
         $settings->per_page = 20;
-        $settings->site_name = 'AMS Demo';
+        $settings->site_name = 'Asset Management System (AMS) Demo';
         $settings->auto_increment_assets = 1;
         $settings->logo = 'ams-logo.png';
         $settings->alert_email = 'service@example.invalid';

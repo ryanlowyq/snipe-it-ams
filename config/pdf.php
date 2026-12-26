@@ -6,7 +6,7 @@ return [
     'author' => '',
     'subject' => '',
     'keywords' => '',
-    'creator' => 'AMS',
+    'creator' => 'Asset Management System (AMS)',
     'display_mode' => 'fullpage',
     'tempDir' => base_path('../temp/'),
     'pdf_a' => false,

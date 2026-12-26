@@ -106,7 +106,7 @@ return [
     'supplier' => 'Supplier',
     'tag' => 'Tag',
     'test_email' => 'Test Email from AMS',
-    'test_mail_text' => 'This is a test from the AMS Asset Management System. If you got this, mail is working :)',
+    'test_mail_text' => 'This is a test from the Asset Management System (AMS). If you got this, mail is working :)',
     'the_following_item' => 'The following item has been checked in: ',
     'to_reset' => 'To reset your :web password, complete this form:',
     'type' => 'प्रकार',
