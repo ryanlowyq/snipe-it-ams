@@ -836,7 +836,6 @@ return [
     'use_cloned_image' => 'मूल तस्बिरबाट प्रतिलिपि प्रयोग गर्नुहोस्',
     'use_cloned_image_help' => 'तपाईं मूल तस्बिर प्रतिलिपि गर्न सक्नुहुन्छ वा नयाँ तस्बिर अपलोड गर्न सक्नुहुन्छ।',
     'use_cloned_no_image_help' => 'यस वस्तुसँग तस्बिर छैन र यसले मोडेल वा वर्गबाट लिन्छ। यदि चाहनुहुन्छ भने नयाँ तस्बिर अपलोड गर्न सक्नुहुन्छ।',
-    'footer_credit' => '<a target="_blank" href="https://snipeitapp.com" rel="noopener">Snipe-IT</a> एक ओपन सोर्स सफ्टवेयर हो, Grokability, Inc. द्वारा बनाइएको।',
     'set_password' => 'पासवर्ड सेट गर्नुहोस्',
     'upload_deleted' => 'अपलोड मेटियो',
     'child_locations' => 'उप-स्थानहरू',

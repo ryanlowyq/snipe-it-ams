@@ -836,7 +836,6 @@ return [
     'use_cloned_image' => '从原始图像复制',
     'use_cloned_image_help' => '您可以克隆原始图片，也可以使用下方的上传区域上传一张新图片。',
     'use_cloned_no_image_help' => '此项目没有相关的图像，而是从它所属的模型或类别继承。 如果你想要使用特定的图像，你可以在下面上传一个新的图像。',
-    'footer_credit' => '<a target="_blank" href="https://snipeitapp.com" rel="noopener">Snipe-IT</a> 是开源软件，用 <i class="fa fa-heart" aria-hidden="true" style="color: #a94442; font-size: 10px" /></i><span class="sr-only">爱</span> 由 Grokability, Inc. 制作。',
     'set_password' => '设置密码',
     'upload_deleted' => '上传已删除',
     'child_locations' => '子位置',

@@ -31,7 +31,8 @@ class DashboardTest extends TestCase
             ->get(route('home'))
             ->assertOk()
             ->assertViewIs('dashboard')
-            ->assertSee(config('app.source_url'));
+            ->assertSee(config('app.source_url'))
+            ->assertDontSee('Snipe-IT');
 
         // Top-boxes row carries the counts array cells. The license
         // box uses number_format($counts['license']) so a rendered

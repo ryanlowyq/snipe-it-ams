@@ -9,7 +9,7 @@
  *   node .screenshotter/src/screenshotter.mjs
  *
  * Env overrides:
- *   BASE_URL         (default: https://snipe-it.test)
+ *   BASE_URL         (default: https://ams.test)
  *   USERNAME         (default: admin)
  *   PASSWORD         (default: password)
  *   OUT              (default: .screenshotter/screenshots, gitignored)
@@ -58,7 +58,7 @@ import {dirname, resolve} from 'node:path';
 import {spawnSync} from 'node:child_process';
 import {parseArgs} from 'node:util';
 
-const BASE_URL = process.env.BASE_URL ?? 'https://snipe-it.test';
+const BASE_URL = process.env.BASE_URL ?? 'https://ams.test';
 const USERNAME = process.env.USERNAME ?? 'admin';
 const PASSWORD = process.env.PASSWORD ?? 'password';
 const OUT = resolve(process.env.OUT ?? '.screenshotter/screenshots');

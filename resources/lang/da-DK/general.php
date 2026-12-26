@@ -836,7 +836,6 @@ return [
     'use_cloned_image' => 'Klon afbildning fra original',
     'use_cloned_image_help' => 'Den oprindelige afbildning kan klones, eller en ny kan uploades vha. upload-feltet nedenfor.',
     'use_cloned_no_image_help' => 'Dette emne har ikke en tilknyttet afbildning og arver i stedet fra den model eller kategori, den tilhører. Ønskes en bestemt afbildning brugt til dette emne, kan en ny afbildnung uploades nedenfor.',
-    'footer_credit' => '<a target="_blank" href="https://snipeitapp.com" rel="noopener">Snipe-IT</a> er open-source software skabt med <i class="fa fa-heart" aria-hidden="true" style="color: #a94442; font-size: 10px" /></i><span class="sr-only">passion</span> af Grokability, Inc.',
     'set_password' => 'Indstil en adgangskode',
     'upload_deleted' => 'Upload slettet',
     'child_locations' => 'Afkom-placeringer',

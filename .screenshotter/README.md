@@ -6,7 +6,7 @@ A Playwright-driven walkthrough of the AMS UI that produces PNG screenshots for 
 
 - Node 18+ (uses `node:util.parseArgs`).
 - Playwright and Chromium. Both are already installed as dev dependencies for this repo, so `npm install` is enough to have them available.
-- A running AMS install to point at. Herd or `php artisan serve` both work. Default target is `https://snipe-it.test`.
+- A running AMS install to point at. Herd or `php artisan serve` both work. Default target is `https://ams.test`.
 - Credentials for a superuser on that install. Default is `admin` / `password`, which is what the demo seeder creates.
 
 ## Data caution (read this)
@@ -31,7 +31,7 @@ npm run screenshotter
 At startup the script prints its config so you can see what mode you're in, and at the end it prints how long the run took:
 
 ```
-Base URL:  https://snipe-it.test
+Base URL:  https://ams.test
 Login as:  admin
 Output:    .screenshotter/screenshots
 Viewport:  1840x900
@@ -52,7 +52,7 @@ Full runs wipe the walkthrough shots at the start of every run so stale images n
 ## All environment overrides
 
 ```bash
-BASE_URL=https://staging.example.com    # default: https://snipe-it.test
+BASE_URL=https://staging.example.com    # default: https://ams.test
 USERNAME=ams                          # default: admin
 PASSWORD=secret                         # default: password
 OUT=/tmp/ams-shots                    # default: .screenshotter/screenshots

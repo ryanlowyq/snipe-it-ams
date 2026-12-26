@@ -836,7 +836,6 @@ return [
     'use_cloned_image' => 'Klonuoti atvaizdą iš originalo',
     'use_cloned_image_help' => 'Galite klonuoti originalų atvaizdą arba galite įkelti naują, naudodami žemiau pateiktą įkėlimo lauką.',
     'use_cloned_no_image_help' => 'Šis daiktas neturi susieto atvaizdo, o paveldi iš modelio arba kategorijos, kuriai jis priklauso. Jei norite šiam daiktui naudoti konkretų atvaizdą, jį galite įkelti žemiau.',
-    'footer_credit' => '<a target="_blank" href="https://snipeitapp.com" rel="noopener">Snipe-IT</a> yra atvirojo kodo programinė įranga, kurią su <i class="fa fa-heart" aria-hidden="true" style="color: #a94442; font-size: 10px" /></i><span class="sr-only">meile</span> sukūrė Grokability, Inc.',
     'set_password' => 'Sukurti slaptažodį',
     'upload_deleted' => 'Įkėlimas ištrintas',
     'child_locations' => 'Antrinės vietos',

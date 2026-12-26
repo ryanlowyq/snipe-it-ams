@@ -836,7 +836,6 @@ return [
     'use_cloned_image' => 'Klona bild från originalet',
     'use_cloned_image_help' => 'Du kan klona originalbilden eller ladda upp en ny med hjälp av uppladdningsfältet nedan.',
     'use_cloned_no_image_help' => 'Det här objektet har ingen tillhörande bild utan hämtar istället den från modellen eller kategorin som det tillhör. Om du vill använda en specifik bild för detta objekt kan du ladda upp en ny nedan.',
-    'footer_credit' => '<a target="_blank" href="https://snipeitapp.com" rel="noopener">Snipe-IT</a> är öppen källkod, skapad med <i class="fa fa-heart" aria-hidden="true" style="color: #a94442; font-size: 10px" /></i><span class="sr-only">kärlek</span> av Grokability, Inc.',
     'set_password' => 'Ange ett lösenord',
     'upload_deleted' => 'Ladda upp raderade',
     'child_locations' => 'Underliggande platser',

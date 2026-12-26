@@ -985,7 +985,6 @@
                 <div class="pull-left">
                     <div class="pull-left footer-links">
                         <a href="{{ config('app.source_url') }}" target="_blank" rel="noopener">{{ trans('general.source_code') }}</a>
-                        <span class="hidden-xs"> · {!! trans('general.footer_credit') !!}</span>
                     </div>
                     <div class="pull-right">
                     @if ($amsSettings->version_footer!='off')

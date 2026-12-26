@@ -43,7 +43,7 @@
 
 
                     <x-info-element icon_type="docs" title="Documentation">
-                        <a href="https://snipe-it.readme.io/reference/api-overview" target="_blank">https://snipe-it.readme.io/docs/mcp-server
+                        <a href="https://snipe-it.readme.io/reference/api-overview" target="_blank">{{ trans('general.documentation') }}
                             <x-icon type="external-link" class="fa-fw pull-right"/>
                         </a>
                     </x-info-element>
@@ -59,7 +59,7 @@
                     </x-info-element>
 
                     <x-info-element icon_type="docs" title="Documentation">
-                        <a href="https://snipe-it.readme.io/docs/mcp-server" target="_blank">https://snipe-it.readme.io/docs/mcp-server
+                        <a href="https://snipe-it.readme.io/docs/mcp-server" target="_blank">{{ trans('general.documentation') }}
                             <x-icon type="external-link" class="fa-fw pull-right"/>
                         </a>
                     </x-info-element>

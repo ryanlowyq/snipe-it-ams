@@ -50,7 +50,7 @@ class CreateMaintenanceTest extends TestCase
                 'image' => UploadedFile::fake()->image('test_image.png'),
                 'file' => [UploadedFile::fake()->create('maintenance.pdf', 64, 'application/pdf')],
                 'notes' => 'A note',
-                'url' => 'https://snipeitapp.com',
+                'url' => 'https://example.com',
             ])
             ->assertSessionHasNoErrors()
             ->assertRedirect(route('maintenances.index'));
@@ -82,7 +82,7 @@ class CreateMaintenanceTest extends TestCase
             'start_date' => '2021-01-01 00:00:00',
             'expected_completion_date' => '2021-01-10 00:00:00',
             'notes' => 'A note',
-            'url' => 'https://snipeitapp.com',
+            'url' => 'https://example.com',
             'cost' => '100.00',
             'image' => $maintenance->image,
             'created_by' => $actor->id,

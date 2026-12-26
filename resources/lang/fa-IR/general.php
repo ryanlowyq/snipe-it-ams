@@ -913,7 +913,6 @@ return [
     'use_cloned_image' => 'شبیه‌سازی تصویر از نسخه اصلی',
     'use_cloned_image_help' => 'می‌توانید تصویر اصلی را شبیه‌سازی کنید یا می‌توانید با استفاده از فیلد آپلود زیر تصویر جدیدی آپلود نمایید.',
     'use_cloned_no_image_help' => 'این قلم تصویری ندارد و به جای آن از مدل یا دسته‌ای که به آن تعلق دارد ارث‌بری می‌کند. اگر مایلید از تصویر خاصی برای این قلم استفاده کنید، می‌توانید تصویر جدیدی در زیر آپلود کنید.',
-    'footer_credit' => '<a target="_blank" href="https://snipeitapp.com" rel="noopener">Snipe-IT</a> نرم‌افزار متن‌باز است، ساخته شده با <i class="fa fa-heart" aria-hidden="true" style="color: #a94442; font-size: 10px" /></i><span class="sr-only">عشق</span> توسط Grokability, Inc.',
     'set_password' => 'تنظیم یک رمز عبور',
     'upload_deleted' => 'فایل آپلود شده حذف شد',
     'child_locations' => 'مکان‌های زیرمجموعه',

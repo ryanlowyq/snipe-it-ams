@@ -836,7 +836,6 @@ return [
     'use_cloned_image' => 'Klooni algne pilt',
     'use_cloned_image_help' => 'Võid kloonida algse pildi või laadida uue pildi üles alloleva üleslaadimisvälja kaudu.',
     'use_cloned_no_image_help' => 'Sellel kirjel pole oma pilti ning see pärib pildi mudelilt või kategoorialt, kuhu ta kuulub. Kui soovid selle kirje jaoks eraldi pilti kasutada, saad selle allpool üles laadida.',
-    'footer_credit' => '<a target="_blank" href="https://snipeitapp.com" rel="noopener">Snipe-IT</a> on avatud lähtekoodiga tarkvara, mille on loonud <i class="fa fa-heart" aria-hidden="true" style="color: #a94442; font-size: 10px" /></i><span class="sr-only">armastusega</span> Grokability, Inc.',
     'set_password' => 'Määra parool',
     'upload_deleted' => 'Üleslaaditud fail kustutatud',
     'child_locations' => 'Alam-asukohad',

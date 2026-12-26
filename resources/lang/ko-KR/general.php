@@ -836,7 +836,6 @@ return [
     'use_cloned_image' => '원본 이미지 복제',
     'use_cloned_image_help' => '원본 이미지를 복제하거나 아래 업로드 필드를 사용해 새 이미지를 업로드할 수 있음.',
     'use_cloned_no_image_help' => '이 항목에는 연결된 이미지가 없으며 소속된 모델 또는 카테고리에서 상속받음. 이 항목에 특정 이미지를 사용하려면 아래에서 새 이미지를 업로드할 수 있음.',
-    'footer_credit' => '<a target="_blank" href="https://snipeitapp.com" rel="noopener">Snipe-IT</a>는 Grokability, Inc.가 <i class="fa fa-heart" aria-hidden="true" style="color: #a94442; font-size: 10px" /></i><span class="sr-only">사랑</span>으로 만든 오픈 소스 소프트웨어입니다.',
     'set_password' => '비밀번호 설정',
     'upload_deleted' => '업로드 삭제됨',
     'child_locations' => '하위 위치',

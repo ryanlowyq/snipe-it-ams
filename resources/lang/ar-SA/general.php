@@ -836,7 +836,6 @@ return [
     'use_cloned_image' => 'نسخ الصورة من الأصل',
     'use_cloned_image_help' => 'يمكنك نسخ الصورة الأصلية أو رفع صورة جديدة باستخدام الحقل أدناه.',
     'use_cloned_no_image_help' => 'لا توجد صورة مرتبطة بهذا العنصر؛ فهو يرث صورة الطراز أو الفئة الذي ينتمي إليه. إذا أردت استخدام صورة خاصة به، فارفع صورة جديدة أدناه.',
-    'footer_credit' => '<a target="_blank" href="https://snipeitapp.com" rel="noopener">Snipe-IT</a> برنامج مفتوح المصدر، صنعته شركة Grokability, Inc. بكل <i class="fa fa-heart" aria-hidden="true" style="color: #a94442; font-size: 10px" /></i><span class="sr-only">حب</span>.',
     'set_password' => 'تعيين كلمة مرور',
     'upload_deleted' => 'تم حذف الملف المرفوع',
     'child_locations' => 'المواقع الفرعية',

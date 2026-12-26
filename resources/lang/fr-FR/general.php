@@ -836,7 +836,6 @@ return [
     'use_cloned_image' => 'Cloner l\'image de l\'original',
     'use_cloned_image_help' => 'Vous pouvez cloner l\'image originale ou en télécharger une nouvelle en utilisant le champ de téléchargement ci-dessous.',
     'use_cloned_no_image_help' => 'Cet élément n\'a pas d\'image associée et hérite à la place du modèle ou de la catégorie auquel il appartient. Si vous souhaitez utiliser une image spécifique pour cet élément, vous pouvez en télécharger une nouvelle ci-dessous.',
-    'footer_credit' => '<a target="_blank" href="https://snipeitapp.com" rel="noopener">Snipe-IT</a> is open source software, made with <i class="fa fa-heart" aria-hidden="true" style="color: #a94442; font-size: 10px" /></i><span class="sr-only">love</span> by Grokability, Inc.',
     'set_password' => 'Définir un mot de passe',
     'upload_deleted' => 'Envoi supprimé',
     'child_locations' => 'Emplacements enfants',

@@ -836,7 +836,6 @@ return [
     'use_cloned_image' => 'Kopiere Vorlage vom Original',
     'use_cloned_image_help' => 'Sie können das Originalbild klonen oder ein neues hochladen, indem Sie das untenstehende Upload-Feld benutzen.',
     'use_cloned_no_image_help' => 'Dieser Gegenstand hat kein zugehöriges Bild und erbt stattdessen vom Modell oder der Kategorie, zu der es gehört. Wenn Sie ein bestimmtes Bild für diesen Gegenstand verwenden möchten, können Sie unten ein neues hochladen.',
-    'footer_credit' => '<a target="_blank" href="https://snipeitapp.com" rel="noopener">Snipe-IT</a> ist eine Open-Source-Software, <i class="fa fa-heart" aria-hidden="true" style="color: #a94442; font-size: 10px" /></i><span class="sr-only">liebevoll</span> entwickelt von Grokability, Inc.',
     'set_password' => 'Passwort setzen',
     'upload_deleted' => 'Upload gelöscht',
     'child_locations' => 'Untergeordneter Standort',

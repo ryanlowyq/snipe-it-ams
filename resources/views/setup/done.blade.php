@@ -24,7 +24,7 @@
         <p>
             You can review the AMS source code, report fork-specific issues, and get release updates at
             <a href="{{ config('app.source_url') }}" target="_blank" rel="noopener">{{ config('app.source_url') }}</a>.
-            Asset Management System (AMS) is a Nexianstack product based on the upstream <a href="https://github.com/grokability/snipe-it" target="_blank" rel="noopener">Snipe-IT project</a> by Grokability, Inc.
+            Asset Management System (AMS) is a Nexianstack product.
         </p>
         <div class="well well-sm">
             <div class="row">

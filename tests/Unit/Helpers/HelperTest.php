@@ -348,7 +348,7 @@ test('same host as configured idp url accepts idp target off origin', function (
     // SP-configured IdP SLO response URL back to LoginController
     // even though it is off-origin. This is the gate that lets that
     // happen.
-    config(['app.url' => 'https://snipe-it.example.com']);
+    config(['app.url' => 'https://ams.example.com']);
     $expected = 'https://keycloak.example.net/realms/snipe/protocol/saml';
     $target = $expected.'?SAMLResponse=abc&RelayState=https%3A%2F%2Fapp.example.com%2Fdashboard';
 

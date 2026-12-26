@@ -836,7 +836,6 @@ return [
     'use_cloned_image' => '從原圖複製圖片',
     'use_cloned_image_help' => '您可以在下面欄位中，從原圖檔複製或是上傳新的圖檔。',
     'use_cloned_no_image_help' => '此項目沒有關聯的圖片，而是繼承其所屬型號或類別的圖片。若您希望為此項目使用特定圖片，可在下方上傳新圖片。',
-    'footer_credit' => '<a target="_blank" href="https://snipeitapp.com" rel="noopener">Snipe-IT</a> 是開源軟體，由 Grokability, Inc. 以<i class="fa fa-heart" aria-hidden="true" style="color: #a94442; font-size: 10px" /></i><span class="sr-only">愛</span>打造。',
     'set_password' => '設定密碼',
     'upload_deleted' => '上傳已刪除',
     'child_locations' => '子位置',

@@ -10,7 +10,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 ## Product Name and Upstream
 
 - The product is **Asset Management System (AMS)** by **Nexianstack**, a fork of Snipe-IT. Use the full name where the product introduces itself (site name, setup, README) and "AMS" elsewhere.
-- Keep the Snipe-IT and Grokability attribution, copyright, and license notices.
+- Do not show the Snipe-IT name in the application UI. Keep the Snipe-IT and Grokability attribution, copyright, and license notices in `README.md`, `LICENSE`, `CONTRIBUTORS.md`, `SECURITY.md`, and source files.
 - `Snipe*` classes and `snipeit*` files are renamed to `Ams*` and `ams*` (`AmsModel`, `AmsPermissionsPolicy`, `ams.js`). Artisan commands use the `ams:` prefix. Translate the names when following upstream docs or porting an upstream commit.
 - These `snipeit` names are kept for compatibility. Do not rename them: `_snipeit_*` custom field columns on existing installs, the mobile OAuth scheme, and the `create_snipeit_assets_on_pull` sync setting.
 - `config/version.php` holds the upstream base version, not an AMS version.
